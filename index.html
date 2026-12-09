@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Isolix – Ausmass, Arbeitszeit und Baustellen für Isolierfirmen</title>
+<meta name="description" content="Isolix: Ausmass, Arbeitszeit, Ferien und Baustellendokumente für Isolier- und Brandschutzfirmen. Auf dem Handy, auch ohne Empfang. Excel und PDF auf Knopfdruck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root { --ink: #1A1A1A; --ink2: #2C2C2C; --mute: #5F5F5A; --line: #E4E4DF; --ground: #F4F4F2; --y: #F5B700; --y2: #D99F00; --ylight: #FFF4CC; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: #fff; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.note { background: var(--ylight); border-bottom: 1px solid var(--y); font-size: 14px; padding: 10px 0; }
+.note .wrap { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.note b { font-weight: 700; }
+.lsw { margin-left: auto; display: inline-flex; border: 1px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.lsw button { border: 0; background: #fff; font: inherit; font-weight: 700; font-size: 13px; padding: 5px 12px; cursor: pointer; }
+.lsw button.on { background: var(--ink); color: #fff; }
+
+/* hlavička */
+header.top { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.4) blur(8px); border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 800; font-size: 20px; letter-spacing: -.01em; }
+.brand svg { width: 34px; height: 34px; }
+nav.menu { display: flex; gap: 24px; font-size: 15px; font-weight: 500; }
+nav.menu a { text-decoration: none; color: var(--mute); }
+nav.menu a:hover { color: var(--ink); }
+.top .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; font-weight: 700; font-size: 15px; padding: 12px 20px; text-decoration: none; border: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+.btn-y { background: var(--y); color: var(--ink); }
+.btn-y:hover { background: var(--y2); }
+.btn-o { border-color: var(--ink); color: var(--ink); background: transparent; }
+.btn-o:hover { background: var(--ink); color: #fff; }
+.btn-dark { background: var(--ink); color: #fff; }
+.login { font-weight: 600; font-size: 15px; text-decoration: none; }
+
+/* úvod */
+.hero { background: var(--ink); color: #fff; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.kicker { display: inline-block; font-size: 13px; font-weight: 700; color: var(--y); margin-bottom: 18px; }
+.hero h1 { font-size: 52px; line-height: 1.06; letter-spacing: -.025em; margin: 0 0 20px; font-weight: 800; }
+.hero h1 span { color: var(--y); }
+.hero p.lead { font-size: 19px; color: #CFCFCA; margin: 0 0 30px; max-width: 520px; }
+.hero .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero .btn-o { border-color: #fff; color: #fff; }
+.hero .btn-o:hover { background: #fff; color: var(--ink); }
+.hero .small { font-size: 14px; color: #A9A9A4; margin-top: 16px; }
+.trust { display: flex; gap: 28px; margin-top: 40px; padding-top: 28px; border-top: 1px solid #3A3A3A; flex-wrap: wrap; }
+.trust div { font-size: 14px; color: #CFCFCA; }
+.trust b { display: block; color: #fff; font-size: 22px; }
+
+/* telefon + PC */
+.devices { position: relative; height: 520px; }
+.pc { position: absolute; left: 90px; right: -90px; top: 20px; background: #fff; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; color: var(--ink); }
+.pc-bar { height: 28px; background: #E9E9E5; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.pc-bar i { width: 9px; height: 9px; border-radius: 50%; background: #CFCFCA; display: block; }
+.pc-in { display: grid; grid-template-columns: 120px 1fr; height: 360px; font-size: 11px; }
+.pc-side { background: var(--ink); color: #fff; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+.pc-side .it { padding: 5px 8px; border-radius: 6px; color: #BDBDB8; }
+.pc-side .it.on { background: var(--ink2); color: #fff; font-weight: 700; }
+.pc-main { padding: 14px 16px; background: var(--ground); }
+.pc-main h4 { margin: 0 0 10px; font-size: 14px; }
+.pc-tbl { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.pc-tbl div { display: grid; grid-template-columns: 1.6fr .7fr .6fr .6fr .5fr; padding: 6px 10px; border-top: 1px solid var(--line); }
+.pc-tbl div:first-child { border-top: 0; background: #FAFAF8; font-weight: 700; color: var(--mute); }
+.pc-tbl .r { text-align: right; padding-right: 8px; }
+.pc-tbl span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 7px; font-weight: 700; font-size: 10px; }
+.pill.g { background: #DCF2E3; color: #17643A; }
+.pill.o { background: #FFE9C7; color: #8A5300; }
+.phone { position: absolute; left: -20px; top: 60px; width: 236px; height: 470px; background: #111; border-radius: 34px; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.ph-in { background: var(--ground); border-radius: 26px; height: 100%; overflow: hidden; color: var(--ink); font-size: 11px; }
+.ph-hdr { background: var(--ink); color: #fff; padding: 22px 12px 10px; }
+.ph-hdr b { font-size: 14px; display: block; }
+.ph-hdr small { color: #BDBDB8; }
+.ph-tabs { display: flex; gap: 4px; margin-top: 8px; }
+.ph-tabs span { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--ink2); color: #BDBDB8; }
+.ph-tabs span.on { background: var(--y); color: var(--ink); }
+.ph-row { background: #fff; margin: 8px; border-radius: 10px; padding: 8px 10px; border-left: 3px solid var(--y); }
+.ph-row b { font-size: 12px; }
+.ph-row .meta { color: var(--mute); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chips span { background: var(--ground); border-radius: 6px; padding: 2px 6px; font-weight: 600; font-size: 10px; }
+.ph-fab { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; background: var(--y); color: var(--ink); font-weight: 800; font-size: 12px; border-radius: 999px; padding: 9px 16px; white-space: nowrap; }
+
+/* sekce */
+section { padding: 88px 0; }
+section, .final { scroll-margin-top: 68px; }
+section.alt { background: var(--ground); }
+.h2 { font-size: 38px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 800; max-width: 760px; }
+.sub { font-size: 18px; color: var(--mute); margin: 0 0 44px; max-width: 680px; }
+
+/* problém → řešení */
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.vs .box { border-radius: 16px; padding: 28px; }
+.vs .old { background: #fff; border: 1px solid var(--line); }
+.vs .new { background: var(--ink); color: #fff; }
+.vs h3 { margin: 0 0 16px; font-size: 18px; }
+.vs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.vs li { display: flex; gap: 12px; font-size: 16px; }
+.vs li::before { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; margin-top: 1px; }
+.vs .old li::before { content: '×'; background: #F1E1DE; color: #9A2B1C; }
+.vs .new li::before { content: '✓'; background: var(--y); color: var(--ink); }
+.vs .new li { color: #E6E6E1; }
+
+/* funkce */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.card .ic { width: 42px; height: 42px; border-radius: 10px; background: var(--ink); color: var(--y); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.card h3 { margin: 0 0 8px; font-size: 18px; }
+.card p { margin: 0; color: var(--mute); font-size: 15px; }
+
+/* kroky */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+.step { position: relative; padding: 28px 24px 24px; border-radius: 16px; background: #fff; border: 1px solid var(--line); }
+.step::before { counter-increment: s; content: counter(s); display: flex; width: 38px; height: 38px; border-radius: 10px; background: var(--y); font-weight: 800; align-items: center; justify-content: center; margin-bottom: 16px; }
+.step h3 { margin: 0 0 8px; font-size: 18px; }
+.step p { margin: 0; color: var(--mute); font-size: 15px; }
+
+/* pro koho */
+.who { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.who li { padding-left: 30px; position: relative; font-size: 17px; }
+.who li::before { content: ''; position: absolute; left: 0; top: 7px; width: 14px; height: 14px; background: var(--y); border-radius: 3px; }
+.quote { background: var(--ink); color: #fff; border-radius: 16px; padding: 32px; }
+.quote p { font-size: 20px; line-height: 1.4; margin: 0 0 18px; font-weight: 600; }
+.quote small { color: #BDBDB8; }
+
+/* ceny */
+.prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+.price { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; }
+.price.hot { border: 2px solid var(--ink); position: relative; }
+.price.hot .tag { position: absolute; top: -13px; left: 28px; background: var(--y); font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+.price h3 { margin: 0 0 4px; font-size: 20px; }
+.price .for { color: var(--mute); font-size: 14px; margin-bottom: 18px; }
+.price .amt { font-size: 40px; font-weight: 800; letter-spacing: -.02em; }
+.price .amt small { font-size: 15px; font-weight: 600; color: var(--mute); letter-spacing: 0; }
+.price ul { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 9px; font-size: 15px; flex: 1; }
+.price li::before { content: '✓ '; font-weight: 800; color: var(--y2); }
+.pnote { text-align: center; color: var(--mute); font-size: 14px; margin-top: 22px; }
+
+/* FAQ */
+.faq { max-width: 820px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq summary { font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::after { content: '+'; font-weight: 400; font-size: 24px; line-height: 1; }
+.faq details[open] summary::after { content: '–'; }
+.faq p { margin: 10px 0 0; color: var(--mute); font-size: 16px; }
+
+/* závěr */
+.final { background: var(--y); }
+.final .wrap { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; }
+.final h2 { font-size: 36px; margin: 0 0 8px; letter-spacing: -.02em; }
+.final p { margin: 0; font-size: 18px; }
+.final .btn-dark:hover { background: var(--ink2); }
+footer { background: var(--ink); color: #BDBDB8; padding: 44px 0; font-size: 14px; }
+footer .wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+footer .brand { color: #fff; font-size: 17px; }
+footer .brand svg { width: 28px; height: 28px; }
+footer nav { display: flex; gap: 20px; margin-left: auto; }
+footer a { text-decoration: none; }
+footer a:hover { color: #fff; }
+
+/* mobilní menu */
+.burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; }
+.burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+.burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.mmenu { display: none; }
+.mmenu.open { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding: 8px 16px 16px; background: #fff; }
+.mmenu a { text-decoration: none; font-weight: 600; font-size: 17px; padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.mmenu a:last-child { border-bottom: 0; color: var(--mute); }
+
+/* seznam s fajfkami */
+.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ticks li { position: relative; padding-left: 32px; font-size: 16px; }
+.ticks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: var(--y); font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.ticks.dark li::before { background: var(--ink); color: var(--y); }
+
+/* náhled Excelu */
+.xp { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.xp .sub { margin-bottom: 28px; }
+.sheet { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 24px 50px rgba(0,0,0,.12); padding: 22px 22px 26px; font-size: 12px; transform: rotate(1deg); }
+.sh-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.sh-top b { font-size: 15px; display: block; }
+.sh-top small { color: var(--mute); }
+.sh-logo { border: 1.5px dashed #BDBDB8; color: var(--mute); border-radius: 6px; padding: 8px 14px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+.sh-head { display: grid; grid-template-columns: auto 1fr; gap: 3px 14px; padding: 10px 0; color: var(--ink2); }
+.sh-head span:nth-child(odd) { color: var(--mute); }
+.sheet table { width: 100%; border-collapse: collapse; }
+.sheet th, .sheet td { border: 1px solid #D6D6D1; padding: 5px 7px; text-align: left; white-space: nowrap; }
+.sheet th { background: var(--ground); font-weight: 700; }
+.sheet .r { text-align: right; }
+.sheet tfoot td { font-weight: 800; background: var(--ylight); }
+.sh-sig { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 30px; color: var(--mute); font-size: 11px; }
+.sh-sig span { border-top: 1px solid var(--ink); padding-top: 4px; }
+.sh-files { position: absolute; right: -14px; bottom: -16px; display: flex; gap: 8px; transform: rotate(-1deg); }
+.sh-files span { font-weight: 800; font-size: 12px; border-radius: 8px; padding: 8px 12px; color: #fff; box-shadow: 0 8px 18px rgba(0,0,0,.2); }
+.f-x { background: #1D6F42; }
+.f-p { background: #B3261E; }
+
+/* kontakt */
+.final .wrap { grid-template-columns: 1fr 1fr; align-items: start; padding-top: 72px; padding-bottom: 72px; gap: 48px; }
+.final p { margin-bottom: 24px; }
+.form { background: #fff; border-radius: 16px; padding: 26px; display: grid; gap: 14px; box-shadow: 0 20px 40px rgba(0,0,0,.12); }
+.form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; border: 1px solid #CFCFCA; border-radius: 10px; padding: 11px 12px; background: #fff; color: var(--ink); width: 100%; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--y); outline-offset: 1px; border-color: var(--ink); }
+.form .bad { border-color: #B3261E; background: #FDF3F2; }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form .btn { width: 100%; padding: 14px 20px; }
+.form .fmsg { margin: 0; font-size: 14px; background: var(--ylight); border-radius: 10px; padding: 10px 12px; }
+.quote .qk { display: inline-block; font-size: 13px; font-weight: 700; color: var(--y); margin-bottom: 12px; }
+
+@media (max-width: 900px) {
+  nav.menu { display: none; }
+  .burger { display: flex; }
+  .xp { grid-template-columns: 1fr; gap: 40px; }
+  .sheet { transform: none; overflow-x: auto; }
+  .sh-files { position: static; justify-content: flex-end; margin-top: 16px; transform: none; }
+  .sh-files span { box-shadow: none; }
+  .form .two { grid-template-columns: 1fr; }
+  .hero .wrap, .who, .vs, .final .wrap { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 38px; }
+  .devices { height: 480px; }
+  .pc { display: none; }
+  .phone { left: 50%; transform: translateX(-50%); top: 0; }
+  .grid, .steps, .prices { grid-template-columns: 1fr; }
+  .h2 { font-size: 30px; }
+  .login { display: none; }
+  .top .btn { padding: 9px 14px; font-size: 14px; }
+  header.top .wrap { gap: 12px; }
+  .wrap { padding: 0 16px; }
+  section { padding: 64px 0; }
+  .hero .wrap { padding-top: 48px; padding-bottom: 48px; }
+  .final h2 { font-size: 30px; }
+  .final .wrap { padding-top: 56px; padding-bottom: 56px; }
+}
+@media (max-width: 420px) {
+  .top .btn-y { display: none; }
+  .hero h1 { font-size: 34px; }
+  .sheet { font-size: 11px; padding: 16px; }
+  .sheet th, .sheet td { padding: 4px 5px; }
+}
+</style>
+</head>
+<body>
+
+<div class="note"><div class="wrap">
+  <span><b>Rozpracovaný prodejní web (nic se neodesílá).</b> Texty německy pro švýcarské firmy, ceny jen příklad. Přepínač vpravo = český překlad pro tebe. Tenhle žlutý pruh na ostrém webu nebude.</span>
+  <div class="lsw"><button class="on" data-l="de">DE</button><button data-l="cs">CZ</button></div>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
+  <nav class="menu"><a href="#funktionen" data-i="n1">Funktionen</a><a href="#export" data-i="n7">Excel und PDF</a><a href="#ablauf" data-i="n2">So funktioniert's</a><a href="#preise" data-i="n3">Preise</a><a href="#faq" data-i="n4">Fragen</a></nav>
+  <span class="sp"></span>
+  <a class="login" href="#" data-i="n5">Anmelden</a>
+  <a class="btn btn-y" href="#kontakt" data-i="n6">Gratis testen</a>
+  <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+</div>
+<nav class="mmenu"><a href="#funktionen" data-i="n1m">Funktionen</a><a href="#export" data-i="n7m">Excel und PDF</a><a href="#ablauf" data-i="n2m">So funktioniert's</a><a href="#preise" data-i="n3m">Preise</a><a href="#faq" data-i="n4m">Fragen</a><a href="#kontakt" data-i="n8m">Kontakt</a><a href="#" data-i="n5m">Anmelden</a></nav>
+</header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <span class="kicker" data-i="h0">Für Isolier- und Brandschutzfirmen</span>
+    <h1 data-i="h1">Ausmass und Arbeitszeit <span>direkt von der Baustelle.</span></h1>
+    <p class="lead" data-i="h2">Die Isolierer erfassen Meter, Bögen und Stunden auf dem Handy. Das Büro hat das fertige Ausmass als Excel und PDF – ohne Abtippen.</p>
+    <div class="cta"><a class="btn btn-y" href="#kontakt" data-i="h3">30 Tage gratis testen</a><a class="btn btn-o" href="#kontakt" data-i="h4">Demo anfragen</a></div>
+    <div class="small" data-i="h5">Keine Kreditkarte nötig · Daten in Europa (Frankfurt)</div>
+    <div class="trust">
+      <div data-i="t1"><b>Offline</b>auch im Keller ohne Empfang</div>
+      <div data-i="t2"><b>Excel + PDF</b>mit Ihrem Firmenlogo</div>
+      <div data-i="t3"><b>4 Sprachen</b>DE · IT · CZ · BHS</div>
+    </div>
+  </div>
+  <div class="devices" aria-hidden="true">
+    <div class="pc"><div class="pc-bar"><i></i><i></i><i></i></div><div class="pc-in">
+      <div class="pc-side"><div class="it" data-i="p1">Übersicht</div><div class="it on" data-i="p2">Baustellen</div><div class="it" data-i="p3">Material</div><div class="it" data-i="p4">Arbeitszeit</div><div class="it" data-i="p5">Kalender</div><div class="it" data-i="p6">Mitarbeiter</div></div>
+      <div class="pc-main"><h4 data-i="p7">Baustellen in Arbeit</h4>
+        <div class="pc-tbl">
+          <div><span data-i="p8">Baustelle</span><span data-i="p9">Ausmass</span><span class="r">m</span><span data-i="p10">Stunden</span><span></span></div>
+          <div><span>Schulhaus Rosenau</span><span>42 Zeilen</span><span class="r">512.4</span><span class="r">186</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Wohnüberbauung Seefeld</span><span>27 Zeilen</span><span class="r">318.0</span><span class="r">121</span><span><i class="pill o">Material</i></span></div>
+          <div><span>Spital Haus C</span><span>Brandschutz</span><span class="r">–</span><span class="r">74</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Werkhof Erweiterung</span><span>12 Zeilen</span><span class="r">137.4</span><span class="r">48</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Altersheim Lindenhof</span><span>8 Zeilen</span><span class="r">96.2</span><span class="r">31</span><span><i class="pill g">OK</i></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="phone"><div class="ph-in" style="position:relative">
+      <div class="ph-hdr"><b>Schulhaus Rosenau</b><small>UG Technik · Heizung</small><div class="ph-tabs"><span class="on">Ausmass</span><span>Fotos</span><span>Pläne</span><span>Info</span></div></div>
+      <div class="ph-row"><b>KW · 28 × 30</b><div class="meta">PIR+PVC · 24.5 m</div><div class="chips"><span>Bogen 90° 6</span><span>T-Stück 2</span><span>Abschluss 4</span></div></div>
+      <div class="ph-row"><b>Heizung · 42 × 40</b><div class="meta">PIR+PVC · 18.0 m</div><div class="chips"><span>Bogen 90° 4</span><span>Häne 3</span><span>STA 1</span></div></div>
+      <div class="ph-row"><b>WW+Zirk. · 22 × 20</b><div class="meta">Armaflex · 31.2 m</div><div class="chips"><span>Bogen 45° 8</span><span>Reduktion 1</span></div></div>
+      <div class="ph-fab" data-i="p11">+ Zeile hinzufügen</div>
+    </div></div>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="h2" data-i="v0">Schluss mit Zetteln, Fotos von Notizen und Abtippen im Büro.</h2>
+  <p class="sub" data-i="v1">Isolix ersetzt den Papierkram zwischen Baustelle und Büro – ohne dass sich Ihr Team umstellen muss.</p>
+  <div class="vs">
+    <div class="box old"><h3 data-i="v2">Heute</h3><ul>
+      <li data-i="v3">Ausmass auf Papier, Wochen später abgetippt</li>
+      <li data-i="v4">Stundenzettel gehen verloren oder kommen zu spät</li>
+      <li data-i="v5">Pläne per WhatsApp, niemand findet die aktuelle Version</li>
+      <li data-i="v6">Ferienanträge mündlich, Überstunden im Kopf</li>
+    </ul></div>
+    <div class="box new"><h3 data-i="v7">Mit Isolix</h3><ul>
+      <li data-i="v8">Ausmass direkt am Rohr erfasst – fertig als Excel und PDF</li>
+      <li data-i="v9">Arbeitszeit täglich auf dem Handy, Saldo automatisch</li>
+      <li data-i="v10">Pläne und Dokumente pro Baustelle, auch offline</li>
+      <li data-i="v11">Ferien beantragen und bewilligen mit einem Klick</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="alt" id="funktionen"><div class="wrap">
+  <h2 class="h2" data-i="f0">Alles, was eine Isolierfirma braucht.</h2>
+  <p class="sub" data-i="f1">Gebaut zusammen mit Isolierern aus der Praxis – nicht von einem Softwarehaus, das noch nie eine Baustelle gesehen hat.</p>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></div><h3 data-i="f2">Ausmass PIR, PVC, Armaflex</h3><p data-i="f3">Systeme, Dimensionen, Meter, Bögen, T-Stücke, Häne – mit Vorschlägen, damit es schnell geht. Positionen, Einheiten und Kopfzeile stellen Sie selbst ein.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z"/></svg></div><h3 data-i="f4">Brandschutz</h3><p data-i="f5">Abschottungen mit Bereich, Lage, Abmessungen und Schott-Nummer. Spalten umbenennen oder ausblenden, wie es Ihr Formular verlangt.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i="f6">Arbeitszeit und Saldo</h3><p data-i="f7">Standardtag mit einem Tipp, Pausen, Reisezeit, Baustelle. Überstunden-Saldo nach Ihren Regeln, Wochen sperren, Monat abschliessen.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3 data-i="f8">Ferien</h3><p data-i="f9">Antrag im Kalender, Bewilligung im Büro mit einem Klick. Restferien rechnet Isolix automatisch.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12h8M8 16h5"/></svg></div><h3 data-i="f10">Pläne und Dokumente</h3><p data-i="f11">Das Büro lädt Pläne hoch, die Isolierer werden benachrichtigt und haben sie offline auf dem Handy.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></div><h3 data-i="f12">Fotos und Regiearbeit</h3><p data-i="f13">Fotos pro Baustelle, Regiearbeiten mit Stunden und Material – sauber dokumentiert für die Abrechnung.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12l4 5M12 12l-4 5"/></svg></div><h3 data-i="f14">Excel und PDF mit Ihrem Logo</h3><p data-i="f15">Ausmass, Brandschutz, Materialbestellung und Übersichten – mit Ihrem Firmenlogo, Kopfzeile und Unterschriftsfeldern.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M2 2l20 20"/></svg></div><h3 data-i="f16">Funktioniert ohne Empfang</h3><p data-i="f17">Im Keller, im Technikraum, im Tunnel: Alles wird gespeichert und automatisch übertragen, sobald wieder Netz da ist.</p></div>
+    <div class="card"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3 data-i="f18">Benachrichtigungen</h3><p data-i="f19">Neue Baustelle, Material fehlt, Ferien bewilligt – jeder bekommt nur, was ihn betrifft.</p></div>
+  </div>
+</div></section>
+
+<section id="export"><div class="wrap xp">
+  <div>
+    <h2 class="h2" data-i="x10">Das Ausmass ist fertig, wenn die Baustelle fertig ist.</h2>
+    <p class="sub" data-i="x11">Ein Klick im Büro oder auf dem Handy – und Sie haben das Ausmass als Excel oder PDF, bereit für den Bauleiter.</p>
+    <ul class="ticks">
+      <li data-i="x12">Ihr Firmenlogo und Ihre Kopfzeile: Adresse, Objekt, Auftraggeber</li>
+      <li data-i="x13">Nur die Positionen, die Sie wirklich verwenden</li>
+      <li data-i="x14">Summen pro System und Dimension automatisch</li>
+      <li data-i="x15">Unterschriftsfelder für Bauleitung und Unternehmer</li>
+      <li data-i="x16">Brandschutz, Regie und Materialbestellung im gleichen Stil</li>
+    </ul>
+  </div>
+  <div class="sheet" aria-hidden="true">
+    <div class="sh-top"><div><b>Ausmass Isolierung</b><small>Schulhaus Rosenau · UG Technik</small></div><div class="sh-logo" data-i="x17">Ihr Logo</div></div>
+    <div class="sh-head"><span>Adresse</span><span>Rosenauweg 4, 9000 St. Gallen</span><span>Auftraggeber</span><span>Muster Haustechnik AG</span></div>
+    <table>
+      <thead><tr><th>System</th><th>Dim.</th><th>Iso</th><th class="r">m</th><th class="r">Bogen</th><th class="r">T-St.</th><th class="r">Abschl.</th></tr></thead>
+      <tbody>
+        <tr><td>KW</td><td>28</td><td>30</td><td class="r">24.5</td><td class="r">6</td><td class="r">2</td><td class="r">4</td></tr>
+        <tr><td>KW</td><td>35</td><td>30</td><td class="r">12.0</td><td class="r">3</td><td class="r">1</td><td class="r">2</td></tr>
+        <tr><td>Heizung</td><td>42</td><td>40</td><td class="r">18.0</td><td class="r">4</td><td class="r">–</td><td class="r">2</td></tr>
+        <tr><td>Heizung</td><td>54</td><td>50</td><td class="r">9.6</td><td class="r">2</td><td class="r">1</td><td class="r">2</td></tr>
+        <tr><td>WW+Zirk.</td><td>22</td><td>20</td><td class="r">31.2</td><td class="r">8</td><td class="r">3</td><td class="r">4</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="3" data-i="x18">Total</td><td class="r">95.3</td><td class="r">23</td><td class="r">7</td><td class="r">14</td></tr></tfoot>
+    </table>
+    <div class="sh-sig"><span data-i="x19">Bauleitung</span><span data-i="x20">Unternehmer</span></div>
+    <div class="sh-files"><span class="f-x">XLSX</span><span class="f-p">PDF</span></div>
+  </div>
+</div></section>
+
+<section id="ablauf" class="alt"><div class="wrap">
+  <h2 class="h2" data-i="s0">In einem Nachmittag startklar.</h2>
+  <p class="sub" data-i="s1">Keine Installation, kein App Store, keine Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p>
+  <div class="steps">
+    <div class="step"><h3 data-i="s2">Firma einrichten</h3><p data-i="s3">Wir legen Ihre Firma an. Sie laden Ihr Logo hoch und stellen Ausmass-Positionen und Arbeitszeiten ein.</p></div>
+    <div class="step"><h3 data-i="s4">Team einladen</h3><p data-i="s5">Jeder Isolierer bekommt einen persönlichen Link – per E-Mail oder WhatsApp – und legt die App mit zwei Tipps auf den Startbildschirm.</p></div>
+    <div class="step"><h3 data-i="s6">Loslegen</h3><p data-i="s7">Baustelle anlegen, Leute zuteilen – ab dann kommt alles von selbst ins Büro.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap who">
+  <div>
+    <h2 class="h2" data-i="w0">Für wen ist Isolix?</h2>
+    <ul>
+      <li data-i="w1">Isolierfirmen für Heizung, Sanitär und Lüftung</li>
+      <li data-i="w2">Brandschutz- und Abschottungsfirmen</li>
+      <li data-i="w3">Teams von 3 bis 50 Mitarbeitern</li>
+      <li data-i="w4">Mehrsprachige Teams – jeder in seiner Sprache, das Ausmass bleibt Deutsch</li>
+    </ul>
+  </div>
+  <div class="quote"><span class="qk" data-i="w7">Aus der Praxis</span><p data-i="w5">Isolix ist auf echten Baustellen entstanden – zusammen mit Isolierern, die das Ausmass jeden Tag selbst aufnehmen.</p><small data-i="w6">Jede Funktion wird zuerst im eigenen Betrieb getestet, bevor sie zu Ihnen kommt.</small></div>
+</div></section>
+
+<section id="preise" class="alt"><div class="wrap">
+  <h2 class="h2" data-i="c0">Einfache Preise. Monatlich kündbar.</h2>
+  <p class="sub" data-i="c1">Alle Funktionen in jedem Paket. Sie zahlen nur nach Teamgrösse.</p>
+  <div class="prices">
+    <div class="price"><h3>Start</h3><div class="for" data-i="c2">bis 5 Mitarbeiter</div><div class="amt">CHF 49<small data-i="c3"> / Monat</small></div><ul><li data-i="c4">Alle Funktionen</li><li data-i="c5">Unbegrenzt Baustellen</li><li data-i="c6">Excel und PDF mit Logo</li></ul><a class="btn btn-o" href="#kontakt" data-i="c7">Gratis testen</a></div>
+    <div class="price hot"><span class="tag" data-i="c8">Am beliebtesten</span><h3>Team</h3><div class="for" data-i="c9">bis 15 Mitarbeiter</div><div class="amt">CHF 119<small data-i="c3b"> / Monat</small></div><ul><li data-i="c4b">Alle Funktionen</li><li data-i="c10">Ausmass nach Ihrer Vorlage</li><li data-i="c11">Persönlicher Support</li></ul><a class="btn btn-y" href="#kontakt" data-i="c7b">Gratis testen</a></div>
+    <div class="price"><h3 data-i="c12">Firma</h3><div class="for" data-i="c13">ab 16 Mitarbeitern</div><div class="amt" data-i="c14">auf Anfrage</div><ul><li data-i="c4c">Alle Funktionen</li><li data-i="c15">Einführung vor Ort</li><li data-i="c16">Eigene Excel-Vorlagen</li></ul><a class="btn btn-o" href="#kontakt" data-i="c17">Kontakt</a></div>
+  </div>
+  <p class="pnote" data-i="c18">Preise exkl. MWST. 30 Tage gratis, danach monatlich kündbar. Ihre Daten können Sie jederzeit als Excel exportieren.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2 class="h2" data-i="q0">Häufige Fragen</h2>
+  <div class="faq">
+    <details><summary data-i="q1">Brauchen meine Isolierer ein neues Handy?</summary><p data-i="q1a">Nein. Isolix läuft auf jedem iPhone und Android-Handy der letzten Jahre. Installiert wird direkt aus dem Browser – ohne App Store.</p></details>
+    <details><summary data-i="q2">Was passiert ohne Empfang?</summary><p data-i="q2a">Alles wird auf dem Handy gespeichert und automatisch übertragen, sobald wieder Netz da ist. Auch Pläne sind offline verfügbar.</p></details>
+    <details><summary data-i="q3">Wo liegen unsere Daten?</summary><p data-i="q3a">Auf Servern in Frankfurt (EU), verschlüsselt übertragen. Jede Firma sieht nur ihre eigenen Daten, Isolierer nur ihre eigenen Baustellen und Stunden.</p></details>
+    <details><summary data-i="q4">Können wir unser eigenes Ausmass-Formular verwenden?</summary><p data-i="q4a">Positionen, Einheiten, Systeme, Materialien, Kopfzeile und Unterschriften stellen Sie selbst ein. Für spezielle Vorlagen helfen wir beim Einrichten.</p></details>
+    <details><summary data-i="q5">Was, wenn wir aufhören wollen?</summary><p data-i="q5a">Monatlich kündbar. Vorher exportieren Sie alles als Excel – Ihre Daten gehören Ihnen.</p></details>
+  </div>
+</div></section>
+
+<div class="final" id="kontakt"><div class="wrap">
+  <div>
+    <h2 data-i="e0">Testen Sie Isolix 30 Tage gratis.</h2>
+    <p data-i="e1">Schreiben Sie uns – wir richten Ihre Firma ein und zeigen Ihnen Isolix in 20 Minuten, am Telefon oder vor Ort.</p>
+    <ul class="ticks dark">
+      <li data-i="e4">Keine Kreditkarte nötig</li>
+      <li data-i="e5">Nach 30 Tagen entscheiden Sie – ohne automatische Verlängerung</li>
+      <li data-i="e6">Ihre Daten können Sie jederzeit als Excel exportieren</li>
+    </ul>
+  </div>
+  <form class="form" novalidate>
+    <label><span data-i="k1">Firma</span><input name="firma" required autocomplete="organization"></label>
+    <label><span data-i="k2">Name</span><input name="name" required autocomplete="name"></label>
+    <div class="two">
+      <label><span data-i="k3">Telefon</span><input name="tel" type="tel" autocomplete="tel"></label>
+      <label><span data-i="k4">E-Mail</span><input name="mail" type="email" required autocomplete="email"></label>
+    </div>
+    <label><span data-i="k5">Anzahl Mitarbeiter</span><select name="size"><option>1–5</option><option selected>6–15</option><option>16–50</option><option data-i="k6">mehr als 50</option></select></label>
+    <label><span data-i="k7">Nachricht (optional)</span><textarea name="msg" rows="3"></textarea></label>
+    <button class="btn btn-dark" type="submit" data-i="e2">Gratis-Test anfragen</button>
+    <p class="fmsg" hidden></p>
+  </form>
+</div></div>
+
+<footer><div class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#fff" d="M40 40H107V104H40Z"/><path fill="#fff" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#fff" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#fff" d="M152 149H216V216H152Z"/></svg>Isolix</a>
+  <span>© 2026 Isolix · Schweiz</span>
+  <nav><a href="#" data-i="x1">Impressum</a><a href="#" data-i="x2">Datenschutz</a><a href="#" data-i="x3">AGB</a><a href="#kontakt" data-i="x4">Kontakt</a></nav>
+</div></footer>
+
+<script>
+// jen pro ukázku: český překlad, ať Libor ví, co tam je
+const CS = {
+  n1: 'Funkce', n2: 'Jak to funguje', n3: 'Ceny', n4: 'Otázky', n5: 'Přihlásit', n6: 'Vyzkoušet zdarma', n7: 'Excel a PDF',
+  n1m: 'Funkce', n2m: 'Jak to funguje', n3m: 'Ceny', n4m: 'Otázky', n5m: 'Přihlásit', n7m: 'Excel a PDF', n8m: 'Kontakt',
+  h0: 'Pro izolatérské a protipožární firmy', h1: 'Ausmass a docházka <span>přímo ze stavby.</span>',
+  h2: 'Izolatéři zapisují metry, oblouky a hodiny v mobilu. Kancelář má hotový Ausmass v Excelu a PDF – bez přepisování.',
+  h3: '30 dní zdarma', h4: 'Domluvit ukázku', h5: 'Bez platební karty · Data v Evropě (Frankfurt)',
+  t1: '<b>Offline</b>i ve sklepě bez signálu', t2: '<b>Excel + PDF</b>s logem vaší firmy', t3: '<b>4 jazyky</b>DE · IT · CZ · BHS',
+  x10: 'Ausmass je hotový, když je hotová stavba.', x11: 'Jeden klik v kanceláři nebo v mobilu – a máte Ausmass v Excelu nebo PDF, připravený pro stavbyvedoucího.',
+  x12: 'Vaše logo a hlavička: adresa, objekt, zadavatel', x13: 'Jen položky, které opravdu používáte', x14: 'Součty po systémech a dimenzích automaticky',
+  x15: 'Políčka pro podpis stavbyvedoucího a firmy', x16: 'Brandschutz, Regie a objednávka materiálu ve stejném stylu',
+  x17: 'Vaše logo', x18: 'Celkem', x19: 'Stavbyvedoucí', x20: 'Firma',
+  w7: 'Z praxe',
+  e4: 'Bez platební karty', e5: 'Po 30 dnech se rozhodnete – nic se samo neprodlužuje', e6: 'Data si kdykoli vyexportujete do Excelu',
+  k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet zaměstnanců', k6: 'víc než 50', k7: 'Zpráva (nepovinné)',
+  p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Ausmass', p10: 'Hodiny', p11: '+ Přidat řádek',
+  v0: 'Konec papírků, fotek poznámek a přepisování v kanceláři.', v1: 'Isolix nahradí papírování mezi stavbou a kanceláří – a tým se nemusí nic složitě učit.',
+  v2: 'Dnes', v3: 'Ausmass na papíře, přepsaný o týdny později', v4: 'Výkazy hodin se ztrácí nebo chodí pozdě', v5: 'Plány přes WhatsApp, nikdo neví, která verze platí', v6: 'Dovolená ústně, přesčasy v hlavě',
+  v7: 'S Isolixem', v8: 'Ausmass zapsaný přímo u trubky – hotový Excel a PDF', v9: 'Docházka denně v mobilu, saldo automaticky', v10: 'Plány a dokumenty u každé stavby, i offline', v11: 'Žádost o dovolenou a schválení jedním klikem',
+  f0: 'Všechno, co izolatérská firma potřebuje.', f1: 'Vzniklo společně s izolatéry z praxe – ne v softwarové firmě, která nikdy neviděla stavbu.',
+  f2: 'Ausmass PIR, PVC, Armaflex', f3: 'Systémy, dimenze, metry, oblouky, T-kusy, Häne – s našeptáváním, ať to jde rychle. Položky, jednotky a hlavičku si nastavíte sami.',
+  f4: 'Brandschutz', f5: 'Protipožární ucpávky s oblastí, polohou, rozměry a číslem Schott. Sloupce přejmenovat nebo skrýt podle vašeho formuláře.',
+  f6: 'Docházka a saldo', f7: 'Standardní den jedním klepnutím, pauzy, cesta, stavba. Saldo přesčasů podle vašich pravidel, zamykání týdnů, uzavření měsíce.',
+  f8: 'Dovolená', f9: 'Žádost v kalendáři, schválení v kanceláři jedním klikem. Zbývající dny Isolix spočítá sám.',
+  f10: 'Plány a dokumenty', f11: 'Kancelář nahraje plány, izolatéři dostanou upozornění a mají je offline v mobilu.',
+  f12: 'Fotky a Regiearbeit', f13: 'Fotky ke stavbě, práce navíc s hodinami a materiálem – čistě zdokumentované pro vyúčtování.',
+  f14: 'Excel a PDF s vaším logem', f15: 'Ausmass, Brandschutz, objednávka materiálu a přehledy – s logem firmy, hlavičkou a podpisy.',
+  f16: 'Funguje bez signálu', f17: 'Ve sklepě, v technické místnosti, v tunelu: vše se uloží a samo odešle, jakmile je signál.',
+  f18: 'Upozornění', f19: 'Nová stavba, chybí materiál, dovolená schválena – každý dostane jen to, co se ho týká.',
+  s0: 'Připraveno za jedno odpoledne.', s1: 'Žádná instalace, žádný App Store, žádné školení. Isolix běží v prohlížeči na PC a jako appka v každém mobilu – iPhone i Android.',
+  s2: 'Nastavit firmu', s3: 'Firmu vám založíme my. Vy nahrajete logo a nastavíte položky Ausmassu a pracovní dobu.', s4: 'Pozvat tým', s5: 'Každý izolatér dostane osobní odkaz – e-mailem nebo přes WhatsApp – a dvěma klepnutími si dá appku na plochu.', s6: 'Začít', s7: 'Založit stavbu, přiřadit lidi – od té chvíle chodí vše do kanceláře samo.',
+  w0: 'Pro koho je Isolix?', w1: 'Izolatérské firmy (topení, sanita, vzduchotechnika)', w2: 'Protipožární firmy (ucpávky)', w3: 'Týmy od 3 do 50 lidí', w4: 'Vícejazyčné týmy – každý ve svém jazyce, Ausmass zůstává německy',
+  w5: 'Isolix vznikl na skutečných stavbách – spolu s izolatéry, kteří Ausmass sami každý den zapisují.', w6: 'Každá funkce se nejdřív vyzkouší ve vlastní firmě, než se dostane k vám.',
+  c0: 'Jednoduché ceny. Měsíční výpověď.', c1: 'Všechny funkce v každém balíčku. Platí se jen podle velikosti týmu.',
+  c2: 'do 5 lidí', c3: ' / měsíc', c3b: ' / měsíc', c4: 'Všechny funkce', c4b: 'Všechny funkce', c4c: 'Všechny funkce', c5: 'Neomezeně staveb', c6: 'Excel a PDF s logem', c7: 'Vyzkoušet zdarma', c7b: 'Vyzkoušet zdarma',
+  c8: 'Nejoblíbenější', c9: 'do 15 lidí', c10: 'Ausmass podle vaší předlohy', c11: 'Osobní podpora', c12: 'Firma', c13: 'od 16 lidí', c14: 'na dotaz', c15: 'Zaškolení na místě', c16: 'Vlastní šablony Excelu', c17: 'Kontakt',
+  c18: 'Ceny bez DPH (MWST). 30 dní zdarma, pak měsíční výpověď. Data si kdykoli vyexportujete do Excelu.',
+  q0: 'Časté otázky', q1: 'Potřebují izolatéři nový mobil?', q1a: 'Ne. Isolix běží na každém iPhonu a Androidu z posledních let. Instaluje se přímo z prohlížeče – bez App Store.',
+  q2: 'Co když není signál?', q2a: 'Vše se uloží v mobilu a samo odešle, jakmile je signál. I plány jsou dostupné offline.',
+  q3: 'Kde jsou naše data?', q3a: 'Na serverech ve Frankfurtu (EU), přenos šifrovaný. Každá firma vidí jen svá data, izolatér jen své stavby a hodiny.',
+  q4: 'Můžeme použít vlastní formulář Ausmassu?', q4a: 'Položky, jednotky, systémy, materiály, hlavičku a podpisy si nastavíte sami. Se speciálními šablonami pomůžeme.',
+  q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
+  e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
+  x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
+};
+const DE = {};
+document.querySelectorAll('[data-i]').forEach(el => { DE[el.dataset.i] = el.innerHTML; });
+document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => {
+  const L = b.dataset.l === 'cs' ? CS : DE;
+  document.querySelectorAll('[data-i]').forEach(el => { if (L[el.dataset.i] !== undefined) el.innerHTML = L[el.dataset.i]; });
+  document.querySelectorAll('.lsw button').forEach(x => x.classList.toggle('on', x === b));
+});
+document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// mobilní menu
+const burger = document.querySelector('.burger'), mmenu = document.querySelector('.mmenu');
+burger.onclick = () => { const o = mmenu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
+mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mmenu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+// formulář – zatím se nikam neodesílá
+const form = document.querySelector('.form'), fmsg = form.querySelector('.fmsg');
+form.onsubmit = e => {
+  e.preventDefault();
+  let ok = true;
+  form.querySelectorAll('[required]').forEach(el => {
+    const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
+    el.classList.toggle('bad', bad); if (bad) ok = false;
+  });
+  const cs = document.querySelector('.lsw .on').dataset.l === 'cs';
+  fmsg.hidden = false;
+  fmsg.textContent = !ok
+    ? (cs ? 'Vyplň prosím firmu, jméno a platný e-mail.' : 'Bitte Firma, Name und eine gültige E-Mail angeben.')
+    : (cs ? 'Ukázka: formulář se zatím nikam neodesílá.' : 'Vorschau: Das Formular wird noch nicht gesendet.');
+};
+</script>
+</body>
+</html>
