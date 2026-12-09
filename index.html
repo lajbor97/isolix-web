@@ -5,10 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Isolix – Ausmass, Arbeitszeit und Baustellen für Isolierfirmen</title>
 <meta name="description" content="Isolix: Ausmass, Arbeitszeit, Ferien und Baustellendokumente für Isolier- und Brandschutzfirmen. Auf dem Handy, auch ohne Empfang. Excel und PDF auf Knopfdruck.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/InterVariable.woff2) format('woff2'); }
 :root { --ink: #1A1A1A; --ink2: #2C2C2C; --mute: #5F5F5A; --line: #E4E4DF; --ground: #F4F4F2; --y: #F5B700; --y2: #D99F00; --ylight: #FFF4CC; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -224,6 +223,11 @@ footer a:hover { color: #fff; }
 .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form .btn { width: 100%; padding: 14px 20px; }
 .form .fmsg { margin: 0; font-size: 14px; background: var(--ylight); border-radius: 10px; padding: 10px 12px; }
+.form .fmsg.ok { background: #E3F4E6; color: #1E5A2B; font-weight: 600; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form .fpriv { margin: 0; font-size: 12.5px; color: var(--mute); }
+.form .fpriv a { color: inherit; text-decoration: underline; }
+.form button:disabled { opacity: .6; cursor: default; }
 .quote .qk { display: inline-block; font-size: 13px; font-weight: 700; color: var(--y); margin-bottom: 12px; }
 
 @media (max-width: 900px) {
@@ -378,7 +382,7 @@ footer a:hover { color: #fff; }
 
 <section id="ablauf" class="alt"><div class="wrap">
   <h2 class="h2" data-i="s0">In einem Nachmittag startklar.</h2>
-  <p class="sub" data-i="s1">Keine Installation, kein App Store, keine Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p>
+  <p class="sub" data-i="s1">Keine Installation, kein App Store, keine lange Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p>
   <div class="steps">
     <div class="step"><h3 data-i="s2">Firma einrichten</h3><p data-i="s3">Wir legen Ihre Firma an. Sie laden Ihr Logo hoch und stellen Ausmass-Positionen und Arbeitszeiten ein.</p></div>
     <div class="step"><h3 data-i="s4">Team einladen</h3><p data-i="s5">Jeder Isolierer bekommt einen persönlichen Link – per E-Mail oder WhatsApp – und legt die App mit zwei Tipps auf den Startbildschirm.</p></div>
@@ -438,15 +442,17 @@ footer a:hover { color: #fff; }
     </ul>
   </div>
   <form class="form" novalidate>
-    <label><span data-i="k1">Firma</span><input name="firma" required autocomplete="organization"></label>
-    <label><span data-i="k2">Name</span><input name="name" required autocomplete="name"></label>
+    <label><span data-i="k1">Firma</span><input name="firma" required maxlength="120" autocomplete="organization"></label>
+    <label><span data-i="k2">Name</span><input name="name" required maxlength="120" autocomplete="name"></label>
     <div class="two">
-      <label><span data-i="k3">Telefon</span><input name="tel" type="tel" autocomplete="tel"></label>
-      <label><span data-i="k4">E-Mail</span><input name="mail" type="email" required autocomplete="email"></label>
+      <label><span data-i="k3">Telefon</span><input name="tel" type="tel" maxlength="40" autocomplete="tel"></label>
+      <label><span data-i="k4">E-Mail</span><input name="mail" type="email" required maxlength="160" autocomplete="email"></label>
     </div>
-    <label><span data-i="k5">Anzahl Mitarbeiter</span><select name="size"><option>1–5</option><option selected>6–15</option><option>16–50</option><option data-i="k6">mehr als 50</option></select></label>
-    <label><span data-i="k7">Nachricht (optional)</span><textarea name="msg" rows="3"></textarea></label>
+    <label><span data-i="k5">Anzahl Benutzer</span><select name="size"><option value="1–5">1–5</option><option value="6–15" selected>6–15</option><option value="16–30">16–30</option><option value="31+" data-i="k6">mehr als 30</option></select></label>
+    <label><span data-i="k7">Nachricht (optional)</span><textarea name="msg" rows="3" maxlength="2000"></textarea></label>
+    <label class="hp" aria-hidden="true">Bitte leer lassen<input name="url2" tabindex="-1" autocomplete="off"></label>
     <button class="btn btn-dark" type="submit" data-i="e2">Gratis-Test anfragen</button>
+    <p class="fpriv"><span data-i="k8">Ihre Angaben verwenden wir nur, um Sie wegen des Tests zu kontaktieren.</span> <a href="datenschutz.html" data-i="k9">Datenschutz</a></p>
     <p class="fmsg" hidden></p>
   </form>
 </div></div>
@@ -454,7 +460,7 @@ footer a:hover { color: #fff; }
 <footer><div class="wrap">
   <a class="brand" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#fff" d="M40 40H107V104H40Z"/><path fill="#fff" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#fff" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#fff" d="M152 149H216V216H152Z"/></svg>Isolix</a>
   <span>© 2026 Isolix · Schweiz</span>
-  <nav><a href="#" data-i="x1">Impressum</a><a href="#" data-i="x2">Datenschutz</a><a href="#" data-i="x3">AGB</a><a href="#kontakt" data-i="x4">Kontakt</a></nav>
+  <nav><a href="impressum.html" data-i="x1">Impressum</a><a href="datenschutz.html" data-i="x2">Datenschutz</a><a href="agb.html" data-i="x3">AGB</a><a href="#kontakt" data-i="x4">Kontakt</a></nav>
 </div></footer>
 
 <script>
@@ -518,7 +524,7 @@ const EN = {
   x12: 'Your company logo and header: address, project, client', x13: 'Only the items you actually use', x14: 'Totals per system and dimension, automatically',
   x15: 'Signature fields for site management and contractor', x16: 'Fire stopping, extra work and material orders in the same style',
   x17: 'Your logo', x18: 'Total', x19: 'Site manager', x20: 'Contractor',
-  s0: 'Up and running in one afternoon.', s1: 'No installation, no app store, no training. Isolix runs in the browser on your PC and as an app on every phone – iPhone and Android.',
+  s0: 'Up and running in one afternoon.', s1: 'No installation, no app store, no long training. Isolix runs in the browser on your PC and as an app on every phone – iPhone and Android.',
   s2: 'Set up your company', s3: 'We create your company account. You upload your logo and set up measurement report items and working hours.', s4: 'Invite your team', s5: 'Each installer gets a personal link – by email or WhatsApp – and adds the app to their home screen with two taps.', s6: 'Get started', s7: 'Create a job site, assign people – from then on everything reaches the office by itself.',
   w0: 'Who is Isolix for?', w1: 'Insulation companies for heating, plumbing and ventilation', w2: 'Fire-stopping and penetration-seal companies', w3: 'Teams of 3 to 50 employees', w4: 'Multilingual teams – everyone in their own language, the measurement report stays in German',
   w7: 'From the field', w5: 'Isolix was born on real job sites – together with installers who take measurements themselves every day.', w6: 'Every feature is tested in our own company first, before it reaches you.',
@@ -534,7 +540,7 @@ const EN = {
   q5: 'What if we want to stop?', q5a: 'Cancel monthly. Before that, export everything to Excel – your data belongs to you.',
   e0: 'Try Isolix free for 30 days.', e1: 'Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.', e2: 'Request free trial',
   e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time',
-  k1: 'Company', k2: 'Name', k3: 'Phone', k4: 'Email', k5: 'Number of employees', k6: 'more than 50', k7: 'Message (optional)',
+  k1: 'Company', k2: 'Name', k3: 'Phone', k4: 'Email', k5: 'Number of users', k6: 'more than 30', k8: 'We only use your details to contact you about the trial.', k9: 'Privacy policy', k7: 'Message (optional)',
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
 };
 const CS = {
@@ -585,7 +591,7 @@ const CS = {
   x17: 'Vaše logo', x18: 'Celkem', x19: 'Stavbyvedoucí', x20: 'Firma',
   w7: 'Z praxe',
   e4: 'Bez platební karty', e5: 'Po 30 dnech se rozhodnete – nic se samo neprodlužuje', e6: 'Data si kdykoli vyexportujete do Excelu',
-  k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet zaměstnanců', k6: 'víc než 50', k7: 'Zpráva (nepovinné)',
+  k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet uživatelů', k6: 'víc než 30', k8: 'Údaje použijeme jen k tomu, abychom vás kvůli testu kontaktovali.', k9: 'Ochrana osobních údajů', k7: 'Zpráva (nepovinné)',
   p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Ausmass', p10: 'Hodiny', p11: '+ Přidat řádek',
   v0: 'Konec papírků, fotek poznámek a přepisování v kanceláři.', v1: 'Isolix nahradí papírování mezi stavbou a kanceláří – a tým se nemusí nic složitě učit.',
   v2: 'Dnes', v3: 'Výkaz výměr na papíře, přepsaný o týdny později', v4: 'Výkazy hodin se ztrácí nebo chodí pozdě', v5: 'Plány přes WhatsApp, nikdo neví, která verze platí', v6: 'Dovolená ústně, přesčasy v hlavě',
@@ -600,7 +606,7 @@ const CS = {
   f14: 'Excel a PDF s vaším logem', f15: 'Výkaz výměr, Brandschutz, objednávka materiálu a přehledy – s logem firmy, hlavičkou a podpisy.',
   f16: 'Funguje bez signálu', f17: 'Ve sklepě, v technické místnosti, v tunelu: vše se uloží a samo odešle, jakmile je signál.',
   f18: 'Upozornění', f19: 'Nová stavba, chybí materiál, dovolená schválena – každý dostane jen to, co se ho týká.',
-  s0: 'Připraveno za jedno odpoledne.', s1: 'Žádná instalace, žádný App Store, žádné školení. Isolix běží v prohlížeči na PC a jako appka v každém mobilu – iPhone i Android.',
+  s0: 'Připraveno za jedno odpoledne.', s1: 'Žádná instalace, žádný App Store, žádné dlouhé školení. Isolix běží v prohlížeči na PC a jako appka v každém mobilu – iPhone i Android.',
   s2: 'Nastavit firmu', s3: 'Firmu vám založíme my. Vy nahrajete logo a nastavíte položky výkazu výměr a pracovní dobu.', s4: 'Pozvat tým', s5: 'Každý izolatér dostane osobní odkaz – e-mailem nebo přes WhatsApp – a dvěma klepnutími si dá appku na plochu.', s6: 'Začít', s7: 'Založit stavbu, přiřadit lidi – od té chvíle chodí vše do kanceláře samo.',
   w0: 'Pro koho je Isolix?', w1: 'Izolatérské firmy (topení, sanita, vzduchotechnika)', w2: 'Protipožární firmy (ucpávky)', w3: 'Týmy od 3 do 50 lidí', w4: 'Vícejazyčné týmy – každý ve svém jazyce, výkaz výměr zůstává německy',
   w5: 'Isolix vznikl na skutečných stavbách – spolu s izolatéry, kteří výkaz výměr sami každý den zapisují.', w6: 'Každá funkce se nejdřív vyzkouší ve vlastní firmě, než se dostane k vám.',
@@ -628,7 +634,7 @@ function setLang(l) {
   document.title = L.title || DE.title;
   document.documentElement.lang = HTML_LANG[l];
   document.querySelectorAll('.lsw button').forEach(x => x.classList.toggle('on', x.dataset.l === l));
-  if (!fmsg.hidden) form.requestSubmit();
+  if (fState >= 0) fShow(fState);
   try { localStorage.setItem('isolix.web.lang', l); } catch (e) {}
 }
 document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => setLang(b.dataset.l));
@@ -639,22 +645,35 @@ const burger = document.querySelector('.burger'), mmenu = document.querySelector
 burger.onclick = () => { const o = mmenu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
 mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mmenu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
 
-// formulář – zatím se nikam neodesílá
-const form = document.querySelector('.form'), fmsg = form.querySelector('.fmsg');
-form.onsubmit = e => {
+// formulář → Supabase funkce `lead` (uloží poptávku a pošle Liborovi upozornění)
+const LEAD_URL = 'https://siuwsxziurmncxjduswm.supabase.co/functions/v1/lead';
+const form = document.querySelector('.form'), fmsg = form.querySelector('.fmsg'), fbtn = form.querySelector('button[type=submit]');
+const FM = {
+  de: ['Bitte Firma, Name und eine gültige E-Mail angeben.', 'Danke! Wir melden uns innert 1–2 Arbeitstagen.', 'Senden fehlgeschlagen. Bitte später nochmals versuchen oder direkt eine E-Mail schreiben.', 'Zu viele Anfragen. Bitte in einer Stunde nochmals versuchen.', 'Wird gesendet …'],
+  en: ['Please enter company, name and a valid email.', 'Thank you! We will get back to you within 1–2 working days.', 'Sending failed. Please try again later or write us an email.', 'Too many requests. Please try again in an hour.', 'Sending …'],
+  cs: ['Vyplňte prosím firmu, jméno a platný e-mail.', 'Děkujeme! Ozveme se do 1–2 pracovních dnů.', 'Odeslání se nepovedlo. Zkuste to prosím později nebo napište e-mail.', 'Příliš mnoho poptávek. Zkuste to prosím za hodinu.', 'Odesílám …'],
+};
+let fState = -1, sending = false;
+// klíč jednoho vyplnění: opakované odeslání po výpadku sítě nevytvoří druhou poptávku
+const fKey = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+const fShow = k => { fState = k; fmsg.hidden = k < 0; fmsg.classList.toggle('ok', k === 1); if (k >= 0) fmsg.textContent = FM[LANG][k]; };
+form.onsubmit = async e => {
   e.preventDefault();
+  if (sending || fState === 1) return;
   let ok = true;
   form.querySelectorAll('[required]').forEach(el => {
     const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim()));
     el.classList.toggle('bad', bad); if (bad) ok = false;
   });
-  const M = {
-    de: ['Bitte Firma, Name und eine gültige E-Mail angeben.', 'Vorschau: Das Formular wird noch nicht gesendet.'],
-    en: ['Please enter company, name and a valid email.', 'Preview: the form is not sent yet.'],
-    cs: ['Vyplňte prosím firmu, jméno a platný e-mail.', 'Ukázka: formulář se zatím nikam neodesílá.'],
-  }[LANG];
-  fmsg.hidden = false;
-  fmsg.textContent = M[ok ? 1 : 0];
+  if (!ok) return fShow(0);
+  const d = Object.fromEntries(new FormData(form)); d.lang = LANG; d.key = fKey;
+  sending = true; fbtn.disabled = true; fShow(4);
+  try {
+    const r = await fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
+    if (r.ok) { fShow(1); form.querySelectorAll('input,select,textarea').forEach(el => el.disabled = true); return; }
+    fShow(r.status === 429 ? 3 : r.status === 400 ? 0 : 2);
+  } catch (err) { fShow(2); }
+  finally { sending = false; if (fState !== 1) fbtn.disabled = false; }
 };
 
 // výchozí jazyk: uložená volba, jinak jazyk prohlížeče (cs/sk → CZ, en → EN), jinak DE
