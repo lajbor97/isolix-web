@@ -35,6 +35,19 @@ nav.menu a:hover { color: var(--ink); }
 .btn-o:hover { background: var(--ink); color: #fff; }
 .btn-dark { background: var(--ink); color: #fff; }
 .login { font-weight: 600; font-size: 15px; text-decoration: none; }
+/* přihlášení: volba appka / kancelář */
+.lgd { position: fixed; inset: 0; z-index: 100; background: rgba(26,26,26,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.lgd[hidden] { display: none; }
+.lgd-box { background: #fff; color: var(--ink); border-radius: 16px; width: 100%; max-width: 440px; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.lgd-box h3 { margin: 0 0 16px; font-size: 22px; }
+.lgd-opt { display: block; text-decoration: none; color: var(--ink); border: 2px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.lgd-opt:hover { border-color: var(--ink); }
+.lgd-opt b { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.lgd-opt span { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; }
+.lgd-opt.rec { border-color: var(--y); background: #FFF8E1; }
+.lgd-opt em { font-style: normal; font-size: 12px; font-weight: 700; background: var(--y); color: var(--ink); border-radius: 6px; padding: 2px 7px; }
+.lgd-opt:not(.rec) em { display: none; }
+.lgd-x { margin-top: 6px; width: 100%; border: 0; background: none; color: var(--mute); font: inherit; font-weight: 600; padding: 8px; cursor: pointer; }
 
 /* úvod */
 .hero { background: var(--ink); color: #fff; overflow: hidden; }
@@ -295,6 +308,12 @@ footer span a { text-decoration: underline; }
 </div>
 <nav class="mmenu"><a href="#funktionen" data-i="n1m">Funktionen</a><a href="#export" data-i="n7m">Excel und PDF</a><a href="#ablauf" data-i="n2m">So funktioniert's</a><a href="#preise" data-i="n3m">Preise</a><a href="#faq" data-i="n4m">Fragen</a><a href="#kontakt" data-i="n8m">Kontakt</a><a href="https://app.isolix.ch/" data-i="n5m">Anmelden</a></nav>
 </header>
+<div class="lgd" id="lgd" hidden role="dialog" aria-modal="true" aria-labelledby="lgd-t"><div class="lgd-box">
+  <h3 id="lgd-t" data-i="lg0">Anmelden</h3>
+  <a class="lgd-opt" id="lgd-app" href="https://app.isolix.ch/"><b><span data-i="lg1">Mitarbeiter-App</span> <em data-i="lg9">Für dieses Gerät</em></b><span data-i="lg1s">Für das Handy: Ausmass, Arbeitszeit, Fotos, Pläne.</span></a>
+  <a class="lgd-opt" id="lgd-off" href="https://app.isolix.ch/kancelar/"><b><span data-i="lg2">Büro</span> <em data-i="lg9b">Für dieses Gerät</em></b><span data-i="lg2s">Für den PC: Übersicht, Baustellen, Excel und PDF, Einstellungen.</span></a>
+  <button type="button" class="lgd-x" data-i="lgx">Schliessen</button>
+</div></div>
 
 <div class="hero"><div class="wrap">
   <div>
@@ -543,6 +562,7 @@ const EN = {
   prYearT: 'Annual plan: 1 month free',
   prYear: 'Pay yearly and you only pay for 11 months.',
   title: 'Isolix – Measurements, time tracking and job sites for insulation companies',
+  lg0: 'Log in', lg1: 'Crew app', lg1s: 'For the phone: measurements, hours, photos, plans.', lg2: 'Office', lg2s: 'For the PC: overview, job sites, Excel and PDF, settings.', lg9: 'For this device', lg9b: 'For this device', lgx: 'Close',
   n1: 'Features', n2: 'How it works', n3: 'Pricing', n4: 'FAQ', n5: 'Log in', n6: 'Try for free', n7: 'Excel and PDF',
   n1m: 'Features', n2m: 'How it works', n3m: 'Pricing', n4m: 'FAQ', n5m: 'Log in', n7m: 'Excel and PDF', n8m: 'Contact',
   h0: 'For insulation and fire-stopping contractors', h1: 'Measurements and working hours <span>straight from the job site.</span>',
@@ -666,6 +686,7 @@ const CS = {
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
   e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
   x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
+  lg0: 'Přihlásit', lg1: 'Appka pro zaměstnance', lg1s: 'Do mobilu: Ausmass, docházka, fotky, plány.', lg2: 'Kancelář', lg2s: 'Na počítač: přehled, stavby, Excel a PDF, nastavení.', lg9: 'Pro toto zařízení', lg9b: 'Pro toto zařízení', lgx: 'Zavřít',
 };
 const DE = { title: document.title };
 document.querySelectorAll('[data-i]').forEach(el => { DE[el.dataset.i] = el.innerHTML; });
@@ -701,6 +722,24 @@ document.querySelectorAll('.btabs button').forEach(b => b.onclick = () => {
 const burger = document.querySelector('.burger'), mmenu = document.querySelector('.mmenu');
 burger.onclick = () => { const o = mmenu.classList.toggle('open'); burger.setAttribute('aria-expanded', o); };
 mmenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mmenu.classList.remove('open'); burger.setAttribute('aria-expanded', false); }));
+
+// přihlášení: volba appka (mobil) / kancelář (PC); doporučená podle zařízení
+const lgd = document.getElementById('lgd'), lgApp = document.getElementById('lgd-app'), lgOff = document.getElementById('lgd-off');
+const isPhone = () => matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
+function lgOpen(e) {
+  e.preventDefault();
+  mmenu.classList.remove('open'); burger.setAttribute('aria-expanded', false);
+  const ph = isPhone();
+  lgApp.classList.toggle('rec', ph); lgOff.classList.toggle('rec', !ph);
+  if (!ph) lgOff.parentNode.insertBefore(lgOff, lgApp); else lgApp.parentNode.insertBefore(lgApp, lgOff);
+  lgd.hidden = false;
+  (ph ? lgApp : lgOff).focus();
+}
+const lgClose = () => { lgd.hidden = true; };
+document.querySelectorAll('a.login, .mmenu a[data-i="n5m"]').forEach(a => a.addEventListener('click', lgOpen));
+lgd.querySelector('.lgd-x').onclick = lgClose;
+lgd.addEventListener('click', e => { if (e.target === lgd) lgClose(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lgd.hidden) lgClose(); });
 
 // formulář → Supabase funkce `lead` (uloží poptávku a pošle Liborovi upozornění)
 const LEAD_URL = 'https://siuwsxziurmncxjduswm.supabase.co/functions/v1/lead';
