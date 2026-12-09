@@ -89,6 +89,12 @@ nav.menu a:hover { color: var(--ink); }
 section { padding: 88px 0; }
 section, .final { scroll-margin-top: 68px; }
 section.alt { background: var(--ground); }
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.phones figure { margin: 0; }
+.hshot { background: #111; border-radius: 32px; padding: 8px; box-shadow: 0 20px 40px rgba(0,0,0,.22); }
+.hshot img { display: block; width: 100%; height: auto; border-radius: 25px; }
+.phones figcaption { margin-top: 16px; color: var(--mute); font-size: 15px; line-height: 1.45; }
+.phones figcaption b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 2px; }
 section.dark { background: var(--ink); color: #fff; }
 section.dark .sub { color: #C9C9C9; }
 .btabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -255,6 +261,7 @@ footer a:hover { color: #fff; }
   .pc { display: none; }
   .phone { left: 50%; transform: translateX(-50%); top: 0; }
   .grid, .steps { grid-template-columns: 1fr; }
+  .phones { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .h2 { font-size: 30px; }
   .login { display: none; }
   .top .btn { padding: 9px 14px; font-size: 14px; }
@@ -391,6 +398,17 @@ footer a:hover { color: #fff; }
   </div>
 </div></section>
 
+<section id="handy"><div class="wrap">
+  <h2 class="h2" data-i="m0">So sieht es auf der Baustelle aus.</h2>
+  <p class="sub" data-i="m1">Grosse Knöpfe, wenig Tippen – gemacht für Handschuhe, Staub und Keller ohne Empfang.</p>
+  <div class="phones">
+    <figure><div class="hshot"><img src="img/handy-start.png" width="1170" height="2532" alt="" loading="lazy"></div><figcaption data-i="m2"><b>Start</b>Eigene Baustellen auf einen Blick, Materialstatus inklusive.</figcaption></figure>
+    <figure><div class="hshot"><img src="img/handy-ausmass.png" width="1170" height="2532" alt="" loading="lazy"></div><figcaption data-i="m3"><b>Ausmass</b>Zeilen nach Bereich und System, mit Metern und Formstücken.</figcaption></figure>
+    <figure><div class="hshot"><img src="img/handy-zeile.png" width="1170" height="2532" alt="" loading="lazy"></div><figcaption data-i="m4"><b>Neue Zeile</b>Dimension, Meter, dann mit + und − zählen. Fertig.</figcaption></figure>
+    <figure><div class="hshot"><img src="img/handy-arbeitszeit.png" width="1170" height="2532" alt="" loading="lazy"></div><figcaption data-i="m5"><b>Arbeitszeit</b>Standardtag mit einem Klick, Pausen und Heimfahrt inklusive.</figcaption></figure>
+  </div>
+</div></section>
+
 <section id="buero" class="dark"><div class="wrap">
   <h2 class="h2" data-i="b0">So sieht es im Büro aus.</h2>
   <p class="sub" data-i="b1">Was auf der Baustelle erfasst wird, sehen Sie sofort am PC – ohne Abtippen, ohne Zettel.</p>
@@ -488,6 +506,7 @@ footer a:hover { color: #fff; }
 <script>
 // Jazyky webu: DE je přímo v HTML, EN a CS tady. Klíč = data-i.
 const EN = {
+  m0: 'This is what the crew sees on site.', m1: 'Big buttons, little typing – made for gloves, dust and basements without signal.', m2: '<b>Start</b>Your own job sites at a glance, material status included.', m3: '<b>Measurement report</b>Lines by area and system, with metres and fittings.', m4: '<b>New line</b>Dimension, metres, then count with + and −. Done.', m5: '<b>Working time</b>Standard day in one tap, breaks and travel home included.',
   b0: 'This is what the office sees.', b1: 'Whatever is recorded on site shows up on the PC right away – no retyping, no paper.', b2: 'Overview', b3: 'Measurement report', b4: 'Fire protection', b5: 'Job sites', b6: 'What is running today, who is working, where material is missing – at a glance.', b7: 'Every line from the job site, grouped by area, with totals – ready for Excel and PDF.', b8: 'Fire stopping with area, position, size and seal number.', b9: 'All job sites with client, dates, material status and metres.', b10: 'Sample company with made-up data. Screens shown in German – the app speaks 5 languages.',
   pr1: 'Small',
   pr1f: 'up to 5 users',
@@ -567,6 +586,7 @@ const EN = {
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
 };
 const CS = {
+  m0: 'Takhle to vidí parta na stavbě.', m1: 'Velká tlačítka, málo psaní – pro rukavice, prach a sklep bez signálu.', m2: '<b>Start</b>Moje stavby na jeden pohled, včetně stavu materiálu.', m3: '<b>Výkaz výměr</b>Řádky po částech a systémech, s metry a tvarovkami.', m4: '<b>Nový řádek</b>Dimenze, metry, pak počítat přes + a −. Hotovo.', m5: '<b>Docházka</b>Standardní den jedním klepnutím, pauzy a cesta domů v ceně.',
   b0: 'Takhle to vidí kancelář.', b1: 'Co se zapíše na stavbě, vidíte hned na PC – bez přepisování, bez papírů.', b2: 'Přehled', b3: 'Výkaz výměr', b4: 'Brandschutz', b5: 'Stavby', b6: 'Co dnes běží, kdo pracuje, kde chybí materiál – na jeden pohled.', b7: 'Každý řádek ze stavby, po částech, se součty – připravené pro Excel a PDF.', b8: 'Protipožární ucpávky: oblast, poloha, rozměr a číslo Schott.', b9: 'Všechny stavby s objednatelem, termínem, stavem materiálu a metry.', b10: 'Ukázková firma s vymyšlenými daty. Obrazovky v němčině – appka umí 5 jazyků.',
   pr1: 'Malý',
   pr1f: 'do 5 uživatelů',
