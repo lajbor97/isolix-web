@@ -89,6 +89,17 @@ nav.menu a:hover { color: var(--ink); }
 section { padding: 88px 0; }
 section, .final { scroll-margin-top: 68px; }
 section.alt { background: var(--ground); }
+section.dark { background: var(--ink); color: #fff; }
+section.dark .sub { color: #C9C9C9; }
+.btabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+.btabs button { font: inherit; font-weight: 600; font-size: 15px; padding: 9px 16px; border-radius: 999px; border: 1px solid #4A4A4A; background: transparent; color: #fff; cursor: pointer; }
+.btabs button.on { background: var(--y); border-color: var(--y); color: var(--ink); }
+.shot { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,.45); }
+.shot .bar { height: 30px; background: #E9E9E6; display: flex; gap: 7px; align-items: center; padding: 0 12px; }
+.shot .bar i { width: 11px; height: 11px; border-radius: 50%; background: #C9C9C4; }
+.shot img { display: block; width: 100%; height: auto; }
+.bcap { color: #fff; margin: 16px 0 0; font-size: 16px; font-weight: 500; }
+.bnote { color: #8F8F8A; margin: 6px 0 0; font-size: 13px; }
 .h2 { font-size: 38px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 14px; font-weight: 800; max-width: 760px; }
 .sub { font-size: 18px; color: var(--mute); margin: 0 0 44px; max-width: 680px; }
 
@@ -380,6 +391,17 @@ footer a:hover { color: #fff; }
   </div>
 </div></section>
 
+<section id="buero" class="dark"><div class="wrap">
+  <h2 class="h2" data-i="b0">So sieht es im Büro aus.</h2>
+  <p class="sub" data-i="b1">Was auf der Baustelle erfasst wird, sehen Sie sofort am PC – ohne Abtippen, ohne Zettel.</p>
+  <div class="btabs" role="tablist">
+    <button class="on" data-shot="0" data-i="b2">Übersicht</button><button data-shot="1" data-i="b3">Ausmass</button><button data-shot="2" data-i="b4">Brandschutz</button><button data-shot="3" data-i="b5">Baustellen</button>
+  </div>
+  <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img id="shot-img" src="img/buero-uebersicht.png" width="2560" height="902" alt="Isolix Büro: Übersicht" loading="lazy"></div>
+  <p class="bcap" id="shot-cap" data-i="b6">Was heute läuft, wer arbeitet, wo Material fehlt – auf einen Blick.</p>
+  <p class="bnote" data-i="b10">Beispielfirma mit erfundenen Daten.</p>
+</div></section>
+
 <section id="ablauf" class="alt"><div class="wrap">
   <h2 class="h2" data-i="s0">In einem Nachmittag startklar.</h2>
   <p class="sub" data-i="s1">Keine Installation, kein App Store, keine lange Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p>
@@ -466,6 +488,7 @@ footer a:hover { color: #fff; }
 <script>
 // Jazyky webu: DE je přímo v HTML, EN a CS tady. Klíč = data-i.
 const EN = {
+  b0: 'This is what the office sees.', b1: 'Whatever is recorded on site shows up on the PC right away – no retyping, no paper.', b2: 'Overview', b3: 'Measurement report', b4: 'Fire protection', b5: 'Job sites', b6: 'What is running today, who is working, where material is missing – at a glance.', b7: 'Every line from the job site, grouped by area, with totals – ready for Excel and PDF.', b8: 'Fire stopping with area, position, size and seal number.', b9: 'All job sites with client, dates, material status and metres.', b10: 'Sample company with made-up data. Screens shown in German – the app speaks 5 languages.',
   pr1: 'Small',
   pr1f: 'up to 5 users',
   pr2: 'Medium',
@@ -544,6 +567,7 @@ const EN = {
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
 };
 const CS = {
+  b0: 'Takhle to vidí kancelář.', b1: 'Co se zapíše na stavbě, vidíte hned na PC – bez přepisování, bez papírů.', b2: 'Přehled', b3: 'Výkaz výměr', b4: 'Brandschutz', b5: 'Stavby', b6: 'Co dnes běží, kdo pracuje, kde chybí materiál – na jeden pohled.', b7: 'Každý řádek ze stavby, po částech, se součty – připravené pro Excel a PDF.', b8: 'Protipožární ucpávky: oblast, poloha, rozměr a číslo Schott.', b9: 'Všechny stavby s objednatelem, termínem, stavem materiálu a metry.', b10: 'Ukázková firma s vymyšlenými daty. Obrazovky v němčině – appka umí 5 jazyků.',
   pr1: 'Malý',
   pr1f: 'do 5 uživatelů',
   pr2: 'Střední',
@@ -639,6 +663,18 @@ function setLang(l) {
 }
 document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
+
+// sekce Büro: přepínání snímků
+const SHOTS = [['buero-uebersicht', 902, 'b6'], ['buero-ausmass', 1680, 'b7'], ['buero-brandschutz', 946, 'b8'], ['buero-baustellen', 682, 'b9']];
+const DE_CAP = { b6: 'Was heute läuft, wer arbeitet, wo Material fehlt – auf einen Blick.', b7: 'Jede Zeile von der Baustelle, nach Bereichen, mit Summen – bereit für Excel und PDF.', b8: 'Brandabschottungen mit Bereich, Lage, Grösse und Schott-Nummer.', b9: 'Alle Baustellen mit Auftraggeber, Termin, Materialstatus und Metern.' };
+Object.assign(DE, DE_CAP);
+const shotImg = document.getElementById('shot-img'), shotCap = document.getElementById('shot-cap');
+document.querySelectorAll('.btabs button').forEach(b => b.onclick = () => {
+  const [f, h, k] = SHOTS[+b.dataset.shot];
+  document.querySelectorAll('.btabs button').forEach(x => x.classList.toggle('on', x === b));
+  shotImg.src = 'img/' + f + '.png'; shotImg.height = h; shotImg.alt = 'Isolix: ' + b.textContent;
+  shotCap.dataset.i = k; shotCap.textContent = DICT[LANG][k] !== undefined ? DICT[LANG][k] : DE[k];
+});
 
 // mobilní menu
 const burger = document.querySelector('.burger'), mmenu = document.querySelector('.mmenu');
