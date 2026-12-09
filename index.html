@@ -140,6 +140,16 @@ section.alt { background: var(--ground); }
 .price .amt small { font-size: 15px; font-weight: 600; color: var(--mute); letter-spacing: 0; }
 .price ul { list-style: none; padding: 0; margin: 20px 0 24px; display: grid; gap: 9px; font-size: 15px; flex: 1; }
 .price li::before { content: '✓ '; font-weight: 800; color: var(--y2); }
+.prices { grid-template-columns: repeat(4, 1fr); }
+.price .amt { line-height: 1.1; }
+.price .amt small { display: block; margin-top: 4px; }
+.price .amt.amt-txt { font-size: 24px; line-height: 1.6; padding-bottom: 22px; }
+.pextra { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+.pextra div { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; display: grid; gap: 4px; }
+.pextra b { font-size: 16px; }
+.pextra span { color: var(--mute); font-size: 15px; }
+@media (max-width: 1100px) { .prices { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .prices, .pextra { grid-template-columns: 1fr; } }
 .pnote { text-align: center; color: var(--mute); font-size: 14px; margin-top: 22px; }
 
 /* FAQ */
@@ -229,7 +239,7 @@ footer a:hover { color: #fff; }
   .devices { height: 480px; }
   .pc { display: none; }
   .phone { left: 50%; transform: translateX(-50%); top: 0; }
-  .grid, .steps, .prices { grid-template-columns: 1fr; }
+  .grid, .steps { grid-template-columns: 1fr; }
   .h2 { font-size: 30px; }
   .login { display: none; }
   .top .btn { padding: 9px 14px; font-size: 14px; }
@@ -393,9 +403,14 @@ footer a:hover { color: #fff; }
   <h2 class="h2" data-i="c0">Einfache Preise. Monatlich kündbar.</h2>
   <p class="sub" data-i="c1">Alle Funktionen in jedem Paket. Sie zahlen nur nach Teamgrösse.</p>
   <div class="prices">
-    <div class="price"><h3>Start</h3><div class="for" data-i="c2">bis 5 Mitarbeiter</div><div class="amt">CHF 49<small data-i="c3"> / Monat</small></div><ul><li data-i="c4">Alle Funktionen</li><li data-i="c5">Unbegrenzt Baustellen</li><li data-i="c6">Excel und PDF mit Logo</li></ul><a class="btn btn-o" href="#kontakt" data-i="c7">Gratis testen</a></div>
-    <div class="price hot"><span class="tag" data-i="c8">Am beliebtesten</span><h3>Team</h3><div class="for" data-i="c9">bis 15 Mitarbeiter</div><div class="amt">CHF 119<small data-i="c3b"> / Monat</small></div><ul><li data-i="c4b">Alle Funktionen</li><li data-i="c10">Ausmass nach Ihrer Vorlage</li><li data-i="c11">Persönlicher Support</li></ul><a class="btn btn-y" href="#kontakt" data-i="c7b">Gratis testen</a></div>
-    <div class="price"><h3 data-i="c12">Firma</h3><div class="for" data-i="c13">ab 16 Mitarbeitern</div><div class="amt" data-i="c14">auf Anfrage</div><ul><li data-i="c4c">Alle Funktionen</li><li data-i="c15">Einführung vor Ort</li><li data-i="c16">Eigene Excel-Vorlagen</li></ul><a class="btn btn-o" href="#kontakt" data-i="c17">Kontakt</a></div>
+    <div class="price"><h3 data-i="pr1">Klein</h3><div class="for" data-i="pr1f">bis 5 Isolierer</div><div class="amt">CHF&nbsp;49<small data-i="prm1">pro Monat</small></div><ul><li data-i="prA1">Alle Funktionen</li><li data-i="prB1">Unbegrenzt Baustellen</li><li data-i="prC1">Excel und PDF mit Logo</li></ul><a class="btn btn-o" href="#kontakt" data-i="prT1">Gratis testen</a></div>
+    <div class="price hot"><span class="tag" data-i="prHot">Am beliebtesten</span><h3 data-i="pr2">Mittel</h3><div class="for" data-i="pr2f">bis 15 Isolierer</div><div class="amt">CHF&nbsp;89<small data-i="prm2">pro Monat</small></div><ul><li data-i="prA2">Alle Funktionen</li><li data-i="prB2">Unbegrenzt Baustellen</li><li data-i="prC2">Excel und PDF mit Logo</li></ul><a class="btn btn-y" href="#kontakt" data-i="prT2">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr3">Gross</h3><div class="for" data-i="pr3f">bis 30 Isolierer</div><div class="amt">CHF&nbsp;149<small data-i="prm3">pro Monat</small></div><ul><li data-i="prA3">Alle Funktionen</li><li data-i="prB3">Unbegrenzt Baustellen</li><li data-i="prC3">Excel und PDF mit Logo</li></ul><a class="btn btn-o" href="#kontakt" data-i="prT3">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr4">Individuell</h3><div class="for" data-i="pr4f">mehr als 30 Isolierer</div><div class="amt amt-txt" data-i="pr4a">nach Absprache</div><ul><li data-i="prA4">Alle Funktionen</li><li data-i="prB4">Einführung vor Ort</li><li data-i="prC4">Eigene Excel-Vorlagen</li></ul><a class="btn btn-o" href="#kontakt" data-i="prT4">Kontakt</a></div>
+  </div>
+  <div class="pextra">
+    <div><b data-i="prSetT">Einrichtung einmalig CHF 250</b><span data-i="prSet">Wir richten Ihre Firma, Arbeitszeiten und Feiertage ein und schulen Ihr Team.</span></div>
+    <div><b data-i="prYearT">Jahresabo: 1 Monat gratis</b><span data-i="prYear">Bei jährlicher Zahlung zahlen Sie nur 11 Monate.</span></div>
   </div>
   <p class="pnote" data-i="c18">Preise exkl. MWST. 30 Tage gratis, danach monatlich kündbar. Ihre Daten können Sie jederzeit als Excel exportieren.</p>
 </div></section>
@@ -445,44 +460,77 @@ footer a:hover { color: #fff; }
 <script>
 // Jazyky webu: DE je přímo v HTML, EN a CS tady. Klíč = data-i.
 const EN = {
+  pr1: 'Small',
+  pr1f: 'up to 5 installers',
+  pr2: 'Medium',
+  pr2f: 'up to 15 installers',
+  pr3: 'Large',
+  pr3f: 'up to 30 installers',
+  pr4: 'Custom',
+  pr4f: 'more than 30 installers',
+  pr4a: 'by arrangement',
+  prm1: 'per month',
+  prm2: 'per month',
+  prm3: 'per month',
+  prHot: 'Most popular',
+  prT1: 'Try for free',
+  prT2: 'Try for free',
+  prT3: 'Try for free',
+  prT4: 'Contact',
+  prA1: 'All features',
+  prA2: 'All features',
+  prA3: 'All features',
+  prA4: 'All features',
+  prB1: 'Unlimited job sites',
+  prB2: 'Unlimited job sites',
+  prB3: 'Unlimited job sites',
+  prB4: 'On-site onboarding',
+  prC1: 'Excel and PDF with logo',
+  prC2: 'Excel and PDF with logo',
+  prC3: 'Excel and PDF with logo',
+  prC4: 'Custom Excel templates',
+  prSetT: 'One-time setup CHF 250',
+  prSet: 'We set up your company, working hours and public holidays and train your team.',
+  prYearT: 'Annual plan: 1 month free',
+  prYear: 'Pay yearly and you only pay for 11 months.',
   title: 'Isolix – Measurements, time tracking and job sites for insulation companies',
   n1: 'Features', n2: 'How it works', n3: 'Pricing', n4: 'FAQ', n5: 'Log in', n6: 'Try for free', n7: 'Excel and PDF',
   n1m: 'Features', n2m: 'How it works', n3m: 'Pricing', n4m: 'FAQ', n5m: 'Log in', n7m: 'Excel and PDF', n8m: 'Contact',
   h0: 'For insulation and fire-stopping contractors', h1: 'Measurements and working hours <span>straight from the job site.</span>',
-  h2: 'Your installers record metres, bends and hours on their phone. The office gets the finished Ausmass as Excel and PDF – no retyping.',
+  h2: 'Your installers record metres, bends and hours on their phone. The office gets the finished measurement report as Excel and PDF – no retyping.',
   h3: 'Try 30 days free', h4: 'Request a demo', h5: 'No credit card required · Data stored in Europe (Frankfurt)',
   t1: '<b>Offline</b>even in the basement with no signal', t2: '<b>Excel + PDF</b>with your company logo', t3: '<b>5 languages</b>DE · EN · IT · CZ · BHS',
   p1: 'Overview', p2: 'Job sites', p3: 'Material', p4: 'Working hours', p5: 'Calendar', p6: 'Employees', p7: 'Active job sites', p8: 'Job site', p9: 'Ausmass', p10: 'Hours', p11: '+ Add row',
   v0: 'No more paper notes, photos of scribbles and retyping in the office.', v1: 'Isolix replaces the paperwork between job site and office – without your team having to learn anything complicated.',
   v2: 'Today', v3: 'Measurements on paper, typed up weeks later', v4: 'Timesheets get lost or arrive late', v5: 'Plans sent via WhatsApp, nobody knows which version is current', v6: 'Holiday requests by word of mouth, overtime kept in someone’s head',
-  v7: 'With Isolix', v8: 'Ausmass recorded right on the job site – ready as Excel and PDF', v9: 'Daily time entry on the phone, overtime balance calculated automatically', v10: 'Plans and documents for every site, available offline', v11: 'Request and approve holidays with one click',
+  v7: 'With Isolix', v8: 'Measurement report recorded right on the job site – ready as Excel and PDF', v9: 'Daily time entry on the phone, overtime balance calculated automatically', v10: 'Plans and documents for every site, available offline', v11: 'Request and approve holidays with one click',
   f0: 'Everything an insulation company needs.', f1: 'Built together with insulation installers from the field – not by a software house that has never seen a job site.',
-  f2: 'Ausmass for PIR, PVC, Armaflex', f3: 'Systems, dimensions, metres, bends, T-pieces, valves – with suggestions so it goes fast. You set up items, units and the header yourself.',
+  f2: 'Measurement report for PIR, PVC, Armaflex', f3: 'Systems, dimensions, metres, bends, T-pieces, valves – with suggestions so it goes fast. You set up items, units and the header yourself.',
   f4: 'Fire stopping', f5: 'Penetration seals with area, location, dimensions and seal number. Rename or hide columns to match your form.',
   f6: 'Working hours and overtime', f7: 'Standard day with one tap, breaks, travel time, job site. Overtime balance by your rules, lock weeks, close the month.',
   f8: 'Holidays', f9: 'Request in the calendar, approve in the office with one click. Isolix calculates the remaining days automatically.',
   f10: 'Plans and documents', f11: 'The office uploads plans, installers get notified and have them offline on their phone.',
   f12: 'Photos and extra work', f13: 'Photos per job site, extra work (Regie) with hours and material – properly documented for invoicing.',
-  f14: 'Excel and PDF with your logo', f15: 'Ausmass, fire stopping, material orders and overviews – with your company logo, header and signature fields.',
+  f14: 'Excel and PDF with your logo', f15: 'Measurement reports, fire stopping, material orders and overviews – with your company logo, header and signature fields.',
   f16: 'Works without signal', f17: 'In the basement, the plant room, the tunnel: everything is saved and sent automatically as soon as there is a connection again.',
   f18: 'Notifications', f19: 'New job site, material missing, holiday approved – everyone gets only what concerns them.',
-  x10: 'The Ausmass is done when the job is done.', x11: 'One click in the office or on the phone – and you have the Ausmass as Excel or PDF, ready for the site manager.',
+  x10: 'The measurement report is done when the job is done.', x11: 'One click in the office or on the phone – and you have the measurement report as Excel or PDF, ready for the site manager.',
   x12: 'Your company logo and header: address, project, client', x13: 'Only the items you actually use', x14: 'Totals per system and dimension, automatically',
   x15: 'Signature fields for site management and contractor', x16: 'Fire stopping, extra work and material orders in the same style',
   x17: 'Your logo', x18: 'Total', x19: 'Site manager', x20: 'Contractor',
   s0: 'Up and running in one afternoon.', s1: 'No installation, no app store, no training. Isolix runs in the browser on your PC and as an app on every phone – iPhone and Android.',
-  s2: 'Set up your company', s3: 'We create your company account. You upload your logo and set up Ausmass items and working hours.', s4: 'Invite your team', s5: 'Each installer gets a personal link – by email or WhatsApp – and adds the app to their home screen with two taps.', s6: 'Get started', s7: 'Create a job site, assign people – from then on everything reaches the office by itself.',
-  w0: 'Who is Isolix for?', w1: 'Insulation companies for heating, plumbing and ventilation', w2: 'Fire-stopping and penetration-seal companies', w3: 'Teams of 3 to 50 employees', w4: 'Multilingual teams – everyone in their own language, the Ausmass stays in German',
+  s2: 'Set up your company', s3: 'We create your company account. You upload your logo and set up measurement report items and working hours.', s4: 'Invite your team', s5: 'Each installer gets a personal link – by email or WhatsApp – and adds the app to their home screen with two taps.', s6: 'Get started', s7: 'Create a job site, assign people – from then on everything reaches the office by itself.',
+  w0: 'Who is Isolix for?', w1: 'Insulation companies for heating, plumbing and ventilation', w2: 'Fire-stopping and penetration-seal companies', w3: 'Teams of 3 to 50 employees', w4: 'Multilingual teams – everyone in their own language, the measurement report stays in German',
   w7: 'From the field', w5: 'Isolix was born on real job sites – together with installers who take measurements themselves every day.', w6: 'Every feature is tested in our own company first, before it reaches you.',
   c0: 'Simple pricing. Cancel monthly.', c1: 'All features in every plan. You only pay by team size.',
   c2: 'up to 5 employees', c3: ' / month', c3b: ' / month', c4: 'All features', c4b: 'All features', c4c: 'All features', c5: 'Unlimited job sites', c6: 'Excel and PDF with logo', c7: 'Try for free', c7b: 'Try for free',
-  c8: 'Most popular', c9: 'up to 15 employees', c10: 'Ausmass based on your template', c11: 'Personal support', c12: 'Company', c13: 'from 16 employees', c14: 'on request', c15: 'On-site onboarding', c16: 'Custom Excel templates', c17: 'Contact',
+  c8: 'Most popular', c9: 'up to 15 employees', c10: 'Measurement report based on your template', c11: 'Personal support', c12: 'Company', c13: 'from 16 employees', c14: 'on request', c15: 'On-site onboarding', c16: 'Custom Excel templates', c17: 'Contact',
   c18: 'Prices excl. VAT. 30 days free, then cancel monthly. You can export your data to Excel at any time.',
   q0: 'Frequently asked questions', q1: 'Do my installers need a new phone?', q1a: 'No. Isolix runs on any iPhone or Android phone from the last few years. It is installed straight from the browser – no app store.',
   q2: 'What happens without signal?', q2a: 'Everything is saved on the phone and sent automatically as soon as there is a connection. Plans are available offline too.',
   q3: 'Where is our data stored?', q3a: 'On servers in Frankfurt (EU), with encrypted transfer. Each company sees only its own data, installers only their own job sites and hours.',
-  q4: 'Can we use our own Ausmass form?', q4a: 'You set up items, units, systems, materials, header and signatures yourself. We help with special templates.',
-  q6: 'Which languages does Isolix support?', q6a: 'The app is available in German, English, Italian, Czech and Bosnian/Croatian/Serbian – each employee picks their own. Ausmass, Excel and PDF always stay in German so the site manager understands everything.',
+  q4: 'Can we use our own measurement report form?', q4a: 'You set up items, units, systems, materials, header and signatures yourself. We help with special templates.',
+  q6: 'Which languages does Isolix support?', q6a: 'The app is available in German, English, Italian, Czech and Bosnian/Croatian/Serbian – each employee picks their own. Measurement reports, Excel and PDF always stay in German so the site manager understands everything.',
   q5: 'What if we want to stop?', q5a: 'Cancel monthly. Before that, export everything to Excel – your data belongs to you.',
   e0: 'Try Isolix free for 30 days.', e1: 'Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.', e2: 'Request free trial',
   e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time',
@@ -490,15 +538,48 @@ const EN = {
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
 };
 const CS = {
+  pr1: 'Malý',
+  pr1f: 'do 5 izolatérů',
+  pr2: 'Střední',
+  pr2f: 'do 15 izolatérů',
+  pr3: 'Větší',
+  pr3f: 'do 30 izolatérů',
+  pr4: 'Na míru',
+  pr4f: 'víc než 30 izolatérů',
+  pr4a: 'po domluvě',
+  prm1: 'měsíčně',
+  prm2: 'měsíčně',
+  prm3: 'měsíčně',
+  prHot: 'Nejoblíbenější',
+  prT1: 'Vyzkoušet zdarma',
+  prT2: 'Vyzkoušet zdarma',
+  prT3: 'Vyzkoušet zdarma',
+  prT4: 'Kontakt',
+  prA1: 'Všechny funkce',
+  prA2: 'Všechny funkce',
+  prA3: 'Všechny funkce',
+  prA4: 'Všechny funkce',
+  prB1: 'Neomezeně staveb',
+  prB2: 'Neomezeně staveb',
+  prB3: 'Neomezeně staveb',
+  prB4: 'Zaškolení na místě',
+  prC1: 'Excel a PDF s logem',
+  prC2: 'Excel a PDF s logem',
+  prC3: 'Excel a PDF s logem',
+  prC4: 'Vlastní šablony Excelu',
+  prSetT: 'Zavedení jednorázově CHF 250',
+  prSet: 'Nastavíme firmu, pracovní dobu a svátky a zaškolíme váš tým.',
+  prYearT: 'Roční předplatné: 1 měsíc zdarma',
+  prYear: 'Při roční platbě zaplatíte jen 11 měsíců.',
   n1: 'Funkce', n2: 'Jak to funguje', n3: 'Ceny', n4: 'Otázky', n5: 'Přihlásit', n6: 'Vyzkoušet zdarma', n7: 'Excel a PDF',
   n1m: 'Funkce', n2m: 'Jak to funguje', n3m: 'Ceny', n4m: 'Otázky', n5m: 'Přihlásit', n7m: 'Excel a PDF', n8m: 'Kontakt',
-  h0: 'Pro izolatérské a protipožární firmy', h1: 'Ausmass a docházka <span>přímo ze stavby.</span>',
-  h2: 'Izolatéři zapisují metry, oblouky a hodiny v mobilu. Kancelář má hotový Ausmass v Excelu a PDF – bez přepisování.',
+  h0: 'Pro izolatérské a protipožární firmy', h1: 'Výkaz výměr a docházka <span>přímo ze stavby.</span>',
+  h2: 'Izolatéři zapisují metry, oblouky a hodiny v mobilu. Kancelář má hotový výkaz výměr v Excelu a PDF – bez přepisování.',
   h3: '30 dní zdarma', h4: 'Domluvit ukázku', h5: 'Bez platební karty · Data v Evropě (Frankfurt)',
   t1: '<b>Offline</b>i ve sklepě bez signálu', t2: '<b>Excel + PDF</b>s logem vaší firmy', t3: '<b>5 jazyků</b>DE · EN · IT · CZ · BHS',
-  q6: 'V jakých jazycích Isolix je?', q6a: 'Aplikace je v němčině, angličtině, italštině, češtině a bosenštině/chorvatštině/srbštině – každý si jazyk vybere sám. Ausmass, Excel a PDF zůstávají vždy německy, aby jim stavbyvedoucí rozuměl.',
-  title: 'Isolix – Ausmass, docházka a stavby pro izolatérské firmy',
-  x10: 'Ausmass je hotový, když je hotová stavba.', x11: 'Jeden klik v kanceláři nebo v mobilu – a máte Ausmass v Excelu nebo PDF, připravený pro stavbyvedoucího.',
+  q6: 'V jakých jazycích Isolix je?', q6a: 'Aplikace je v němčině, angličtině, italštině, češtině a bosenštině/chorvatštině/srbštině – každý si jazyk vybere sám. Výkaz výměr, Excel a PDF zůstávají vždy německy, aby jim stavbyvedoucí rozuměl.',
+  title: 'Isolix – výkaz výměr, docházka a stavby pro izolatérské firmy',
+  x10: 'Výkaz výměr je hotový, když je hotová stavba.', x11: 'Jeden klik v kanceláři nebo v mobilu – a máte výkaz výměr v Excelu nebo PDF, připravený pro stavbyvedoucího.',
   x12: 'Vaše logo a hlavička: adresa, objekt, zadavatel', x13: 'Jen položky, které opravdu používáte', x14: 'Součty po systémech a dimenzích automaticky',
   x15: 'Políčka pro podpis stavbyvedoucího a firmy', x16: 'Brandschutz, Regie a objednávka materiálu ve stejném stylu',
   x17: 'Vaše logo', x18: 'Celkem', x19: 'Stavbyvedoucí', x20: 'Firma',
@@ -507,30 +588,30 @@ const CS = {
   k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet zaměstnanců', k6: 'víc než 50', k7: 'Zpráva (nepovinné)',
   p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Ausmass', p10: 'Hodiny', p11: '+ Přidat řádek',
   v0: 'Konec papírků, fotek poznámek a přepisování v kanceláři.', v1: 'Isolix nahradí papírování mezi stavbou a kanceláří – a tým se nemusí nic složitě učit.',
-  v2: 'Dnes', v3: 'Ausmass na papíře, přepsaný o týdny později', v4: 'Výkazy hodin se ztrácí nebo chodí pozdě', v5: 'Plány přes WhatsApp, nikdo neví, která verze platí', v6: 'Dovolená ústně, přesčasy v hlavě',
-  v7: 'S Isolixem', v8: 'Ausmass zapsaný přímo na stavbě – hotový Excel a PDF', v9: 'Docházka denně v mobilu, saldo automaticky', v10: 'Plány a dokumenty u každé stavby, i offline', v11: 'Žádost o dovolenou a schválení jedním klikem',
+  v2: 'Dnes', v3: 'Výkaz výměr na papíře, přepsaný o týdny později', v4: 'Výkazy hodin se ztrácí nebo chodí pozdě', v5: 'Plány přes WhatsApp, nikdo neví, která verze platí', v6: 'Dovolená ústně, přesčasy v hlavě',
+  v7: 'S Isolixem', v8: 'Výkaz výměr zapsaný přímo na stavbě – hotový Excel a PDF', v9: 'Docházka denně v mobilu, saldo automaticky', v10: 'Plány a dokumenty u každé stavby, i offline', v11: 'Žádost o dovolenou a schválení jedním klikem',
   f0: 'Všechno, co izolatérská firma potřebuje.', f1: 'Vzniklo společně s izolatéry z praxe – ne v softwarové firmě, která nikdy neviděla stavbu.',
-  f2: 'Ausmass PIR, PVC, Armaflex', f3: 'Systémy, dimenze, metry, oblouky, T-kusy, Häne – s našeptáváním, ať to jde rychle. Položky, jednotky a hlavičku si nastavíte sami.',
+  f2: 'Výkaz výměr PIR, PVC, Armaflex', f3: 'Systémy, dimenze, metry, oblouky, T-kusy, Häne – s našeptáváním, ať to jde rychle. Položky, jednotky a hlavičku si nastavíte sami.',
   f4: 'Brandschutz', f5: 'Protipožární ucpávky s oblastí, polohou, rozměry a číslem Schott. Sloupce přejmenovat nebo skrýt podle vašeho formuláře.',
   f6: 'Docházka a saldo', f7: 'Standardní den jedním klepnutím, pauzy, cesta, stavba. Saldo přesčasů podle vašich pravidel, zamykání týdnů, uzavření měsíce.',
   f8: 'Dovolená', f9: 'Žádost v kalendáři, schválení v kanceláři jedním klikem. Zbývající dny Isolix spočítá sám.',
   f10: 'Plány a dokumenty', f11: 'Kancelář nahraje plány, izolatéři dostanou upozornění a mají je offline v mobilu.',
   f12: 'Fotky a Regiearbeit', f13: 'Fotky ke stavbě, práce navíc s hodinami a materiálem – čistě zdokumentované pro vyúčtování.',
-  f14: 'Excel a PDF s vaším logem', f15: 'Ausmass, Brandschutz, objednávka materiálu a přehledy – s logem firmy, hlavičkou a podpisy.',
+  f14: 'Excel a PDF s vaším logem', f15: 'Výkaz výměr, Brandschutz, objednávka materiálu a přehledy – s logem firmy, hlavičkou a podpisy.',
   f16: 'Funguje bez signálu', f17: 'Ve sklepě, v technické místnosti, v tunelu: vše se uloží a samo odešle, jakmile je signál.',
   f18: 'Upozornění', f19: 'Nová stavba, chybí materiál, dovolená schválena – každý dostane jen to, co se ho týká.',
   s0: 'Připraveno za jedno odpoledne.', s1: 'Žádná instalace, žádný App Store, žádné školení. Isolix běží v prohlížeči na PC a jako appka v každém mobilu – iPhone i Android.',
-  s2: 'Nastavit firmu', s3: 'Firmu vám založíme my. Vy nahrajete logo a nastavíte položky Ausmassu a pracovní dobu.', s4: 'Pozvat tým', s5: 'Každý izolatér dostane osobní odkaz – e-mailem nebo přes WhatsApp – a dvěma klepnutími si dá appku na plochu.', s6: 'Začít', s7: 'Založit stavbu, přiřadit lidi – od té chvíle chodí vše do kanceláře samo.',
-  w0: 'Pro koho je Isolix?', w1: 'Izolatérské firmy (topení, sanita, vzduchotechnika)', w2: 'Protipožární firmy (ucpávky)', w3: 'Týmy od 3 do 50 lidí', w4: 'Vícejazyčné týmy – každý ve svém jazyce, Ausmass zůstává německy',
-  w5: 'Isolix vznikl na skutečných stavbách – spolu s izolatéry, kteří Ausmass sami každý den zapisují.', w6: 'Každá funkce se nejdřív vyzkouší ve vlastní firmě, než se dostane k vám.',
+  s2: 'Nastavit firmu', s3: 'Firmu vám založíme my. Vy nahrajete logo a nastavíte položky výkazu výměr a pracovní dobu.', s4: 'Pozvat tým', s5: 'Každý izolatér dostane osobní odkaz – e-mailem nebo přes WhatsApp – a dvěma klepnutími si dá appku na plochu.', s6: 'Začít', s7: 'Založit stavbu, přiřadit lidi – od té chvíle chodí vše do kanceláře samo.',
+  w0: 'Pro koho je Isolix?', w1: 'Izolatérské firmy (topení, sanita, vzduchotechnika)', w2: 'Protipožární firmy (ucpávky)', w3: 'Týmy od 3 do 50 lidí', w4: 'Vícejazyčné týmy – každý ve svém jazyce, výkaz výměr zůstává německy',
+  w5: 'Isolix vznikl na skutečných stavbách – spolu s izolatéry, kteří výkaz výměr sami každý den zapisují.', w6: 'Každá funkce se nejdřív vyzkouší ve vlastní firmě, než se dostane k vám.',
   c0: 'Jednoduché ceny. Měsíční výpověď.', c1: 'Všechny funkce v každém balíčku. Platí se jen podle velikosti týmu.',
   c2: 'do 5 lidí', c3: ' / měsíc', c3b: ' / měsíc', c4: 'Všechny funkce', c4b: 'Všechny funkce', c4c: 'Všechny funkce', c5: 'Neomezeně staveb', c6: 'Excel a PDF s logem', c7: 'Vyzkoušet zdarma', c7b: 'Vyzkoušet zdarma',
-  c8: 'Nejoblíbenější', c9: 'do 15 lidí', c10: 'Ausmass podle vaší předlohy', c11: 'Osobní podpora', c12: 'Firma', c13: 'od 16 lidí', c14: 'na dotaz', c15: 'Zaškolení na místě', c16: 'Vlastní šablony Excelu', c17: 'Kontakt',
+  c8: 'Nejoblíbenější', c9: 'do 15 lidí', c10: 'Výkaz výměr podle vaší předlohy', c11: 'Osobní podpora', c12: 'Firma', c13: 'od 16 lidí', c14: 'na dotaz', c15: 'Zaškolení na místě', c16: 'Vlastní šablony Excelu', c17: 'Kontakt',
   c18: 'Ceny bez DPH (MWST). 30 dní zdarma, pak měsíční výpověď. Data si kdykoli vyexportujete do Excelu.',
   q0: 'Časté otázky', q1: 'Potřebují izolatéři nový mobil?', q1a: 'Ne. Isolix běží na každém iPhonu a Androidu z posledních let. Instaluje se přímo z prohlížeče – bez App Store.',
   q2: 'Co když není signál?', q2a: 'Vše se uloží v mobilu a samo odešle, jakmile je signál. I plány jsou dostupné offline.',
   q3: 'Kde jsou naše data?', q3a: 'Na serverech ve Frankfurtu (EU), přenos šifrovaný. Každá firma vidí jen svá data, izolatér jen své stavby a hodiny.',
-  q4: 'Můžeme použít vlastní formulář Ausmassu?', q4a: 'Položky, jednotky, systémy, materiály, hlavičku a podpisy si nastavíte sami. Se speciálními šablonami pomůžeme.',
+  q4: 'Můžeme použít vlastní formulář výkazu výměr?', q4a: 'Položky, jednotky, systémy, materiály, hlavičku a podpisy si nastavíte sami. Se speciálními šablonami pomůžeme.',
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
   e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
   x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
