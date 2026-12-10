@@ -1,0 +1,12 @@
+{
+  "name": "isolix-hero-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "record": "node record.mjs",
+    "cut": "node cut.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}
