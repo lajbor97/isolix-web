@@ -64,18 +64,39 @@ nav.menu a:hover { color: var(--ink); }
 .trust div { font-size: 14px; color: #CFCFCA; }
 .trust b { display: block; color: #fff; font-size: 22px; }
 
-/* video z appky (vpravo v hero) – bez zvuku, smyčka; video/record = skript na záznam */
-.hv { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--ink); box-shadow: 0 0 0 1px #2C2C2C, 0 30px 60px rgba(0,0,0,.45); }
-.hv video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hv-btn { position: absolute; right: 14px; bottom: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; background: rgba(26,26,26,.78); color: #fff; display: grid; place-items: center; transition: background .2s; }
-.hv-btn:hover, .hv-btn:focus-visible { background: var(--y); color: var(--ink); }
-.hv-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.hv-btn svg { width: 18px; height: 18px; fill: currentColor; }
-.hv-btn .i-play { display: none; }
-.hv.paused .hv-btn .i-play { display: block; }
-.hv.paused .hv-btn .i-pause { display: none; }
-.hv.paused .hv-btn { width: 64px; height: 64px; right: 50%; bottom: 50%; transform: translate(50%, 50%); background: var(--y); color: var(--ink); }
-.hv.paused .hv-btn svg { width: 26px; height: 26px; }
+/* telefon + PC */
+.devices { position: relative; height: 520px; }
+.pc { position: absolute; left: 90px; right: -90px; top: 20px; background: #fff; border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; color: var(--ink); }
+.pc-bar { height: 28px; background: #E9E9E5; display: flex; align-items: center; gap: 6px; padding: 0 10px; }
+.pc-bar i { width: 9px; height: 9px; border-radius: 50%; background: #CFCFCA; display: block; }
+.pc-in { display: grid; grid-template-columns: 120px 1fr; height: 360px; font-size: 11px; }
+.pc-side { background: var(--ink); color: #fff; padding: 12px 10px; display: flex; flex-direction: column; gap: 6px; }
+.pc-side .it { padding: 5px 8px; border-radius: 6px; color: #BDBDB8; }
+.pc-side .it.on { background: var(--ink2); color: #fff; font-weight: 700; }
+.pc-main { padding: 14px 16px; background: var(--ground); }
+.pc-main h4 { margin: 0 0 10px; font-size: 14px; }
+.pc-tbl { background: #fff; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); }
+.pc-tbl div { display: grid; grid-template-columns: 1.6fr .7fr .6fr .6fr .5fr; padding: 6px 10px; border-top: 1px solid var(--line); }
+.pc-tbl div:first-child { border-top: 0; background: #FAFAF8; font-weight: 700; color: var(--mute); }
+.pc-tbl .r { text-align: right; padding-right: 8px; }
+.pc-tbl span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pill { display: inline-block; border-radius: 999px; padding: 1px 7px; font-weight: 700; font-size: 10px; }
+.pill.g { background: #DCF2E3; color: #17643A; }
+.pill.o { background: #FFE9C7; color: #8A5300; }
+.phone { position: absolute; left: -20px; top: 60px; width: 236px; height: 470px; background: #111; border-radius: 34px; padding: 9px; box-shadow: 0 30px 60px rgba(0,0,0,.5); }
+.ph-in { background: var(--ground); border-radius: 26px; height: 100%; overflow: hidden; color: var(--ink); font-size: 11px; }
+.ph-hdr { background: var(--ink); color: #fff; padding: 22px 12px 10px; }
+.ph-hdr b { font-size: 14px; display: block; }
+.ph-hdr small { color: #BDBDB8; }
+.ph-tabs { display: flex; gap: 4px; margin-top: 8px; }
+.ph-tabs span { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; background: var(--ink2); color: #BDBDB8; }
+.ph-tabs span.on { background: var(--y); color: var(--ink); }
+.ph-row { background: #fff; margin: 8px; border-radius: 10px; padding: 8px 10px; border-left: 3px solid var(--y); }
+.ph-row b { font-size: 12px; }
+.ph-row .meta { color: var(--mute); margin-top: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.chips span { background: var(--ground); border-radius: 6px; padding: 2px 6px; font-weight: 600; font-size: 10px; }
+.ph-fab { position: absolute; left: 50%; transform: translateX(-50%); bottom: 22px; background: var(--y); color: var(--ink); font-weight: 800; font-size: 12px; border-radius: 999px; padding: 9px 16px; white-space: nowrap; }
 
 /* sekce */
 section { padding: 88px 0; }
@@ -250,7 +271,9 @@ footer span a { text-decoration: underline; }
   .form .two { grid-template-columns: 1fr; }
   .hero .wrap, .who, .vs, .final .wrap { grid-template-columns: 1fr; }
   .hero h1 { font-size: 38px; }
-  .hv { max-width: 560px; margin: 0 auto; width: 100%; }
+  .devices { height: 480px; }
+  .pc { display: none; }
+  .phone { left: 50%; transform: translateX(-50%); top: 0; }
   .grid, .steps { grid-template-columns: 1fr; }
   .phones { grid-template-columns: repeat(2, 1fr); gap: 20px; }
   .h2 { font-size: 30px; }
@@ -305,25 +328,28 @@ footer span a { text-decoration: underline; }
       <div data-i="t3"><b>5 Sprachen</b>DE · EN · IT · CZ · BHS</div>
     </div>
   </div>
-  <div class="hv" id="hv">
-    <video id="hv-v" autoplay muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" aria-label="Isolix: Baustelle öffnen, Ausmass erfassen, Stunden eintragen, im Büro sehen und als Excel/PDF exportieren">
-      <source src="video/hero-de.webm" type="video/webm">
-      <source src="video/hero-de.mp4" type="video/mp4">
-    </video>
-    <button class="hv-btn" id="hv-btn" type="button" aria-label="Video anhalten"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+  <div class="devices" aria-hidden="true">
+    <div class="pc"><div class="pc-bar"><i></i><i></i><i></i></div><div class="pc-in">
+      <div class="pc-side"><div class="it" data-i="p1">Übersicht</div><div class="it on" data-i="p2">Baustellen</div><div class="it" data-i="p3">Material</div><div class="it" data-i="p4">Arbeitszeit</div><div class="it" data-i="p5">Kalender</div><div class="it" data-i="p6">Mitarbeiter</div></div>
+      <div class="pc-main"><h4 data-i="p7">Baustellen in Arbeit</h4>
+        <div class="pc-tbl">
+          <div><span data-i="p8">Baustelle</span><span data-i="p9">Ausmass</span><span class="r">m</span><span data-i="p10">Stunden</span><span></span></div>
+          <div><span>Schulhaus Rosenau</span><span>42 Zeilen</span><span class="r">512.4</span><span class="r">186</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Wohnüberbauung Seefeld</span><span>27 Zeilen</span><span class="r">318.0</span><span class="r">121</span><span><i class="pill o">Material</i></span></div>
+          <div><span>Spital Haus C</span><span>Brandschutz</span><span class="r">–</span><span class="r">74</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Werkhof Erweiterung</span><span>12 Zeilen</span><span class="r">137.4</span><span class="r">48</span><span><i class="pill g">OK</i></span></div>
+          <div><span>Altersheim Lindenhof</span><span>8 Zeilen</span><span class="r">96.2</span><span class="r">31</span><span><i class="pill g">OK</i></span></div>
+        </div>
+      </div>
+    </div></div>
+    <div class="phone"><div class="ph-in" style="position:relative">
+      <div class="ph-hdr"><b>Schulhaus Rosenau</b><small>UG Technik · Heizung</small><div class="ph-tabs"><span class="on">Ausmass</span><span>Fotos</span><span>Pläne</span><span>Info</span></div></div>
+      <div class="ph-row"><b>KW · 28 × 30</b><div class="meta">PIR+PVC · 24.5 m</div><div class="chips"><span>Bogen 90° 6</span><span>T-Stück 2</span><span>Abschluss 4</span></div></div>
+      <div class="ph-row"><b>Heizung · 42 × 40</b><div class="meta">PIR+PVC · 18.0 m</div><div class="chips"><span>Bogen 90° 4</span><span>Häne 3</span><span>STA 1</span></div></div>
+      <div class="ph-row"><b>WW+Zirk. · 22 × 20</b><div class="meta">Armaflex · 31.2 m</div><div class="chips"><span>Bogen 45° 8</span><span>Reduktion 1</span></div></div>
+      <div class="ph-fab" data-i="p11">+ Zeile hinzufügen</div>
+    </div></div>
   </div>
-  <script>
-  (() => {
-    const box = document.getElementById('hv'), v = document.getElementById('hv-v'), b = document.getElementById('hv-btn');
-    const set = p => { box.classList.toggle('paused', p); b.setAttribute('aria-label', p ? 'Video abspielen' : 'Video anhalten'); };
-    // weniger Bewegung gewünscht → nur Poster, Start per Klick
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); v.load(); set(true); }
-    else { const p = v.play(); if (p) p.catch(() => set(true)); } // Autoplay blockiert → großer Play-Knopf
-    v.addEventListener('play', () => set(false));
-    v.addEventListener('pause', () => set(true));
-    b.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
-  })();
-  </script>
 </div></div>
 
 <section><div class="wrap">

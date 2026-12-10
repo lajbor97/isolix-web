@@ -22,7 +22,7 @@ list += `file '${times[times.length - 1][0]}'\n`;
 fs.writeFileSync(path.join(FR, 'list.txt'), list);
 const dur = end - times[0][1];
 
-const vf = `scale=1200:900:flags=lanczos,fps=30,fade=t=out:st=${(dur - 0.5).toFixed(2)}:d=0.5:color=0x1A1A1A,format=yuv420p`;
+const vf = `scale=1280:800:flags=lanczos,fps=30,fade=t=out:st=${(dur - 0.5).toFixed(2)}:d=0.5:color=0x1A1A1A,format=yuv420p`;
 const run = args => execFileSync(FF, ['-y', '-loglevel', 'error', ...args], { stdio: 'inherit', cwd: FR });
 const inp = ['-f', 'concat', '-safe', '0', '-i', 'list.txt'];
 
@@ -35,7 +35,7 @@ run([...inp, '-vf', vf, '-an', '-c:v', 'libvpx-vp9', '-b:v', '0', '-crf', proces
 const tPoster = (marks.ch3 - 0.6) - times[0][1];
 let pf = times[0][0];
 for (const [n, t] of times) if (t - times[0][1] <= tPoster) pf = n;
-run(['-i', pf, '-vf', 'scale=1200:900:flags=lanczos', '-q:v', '4', path.join(VID, 'hero-poster.jpg')]);
+run(['-i', pf, '-vf', 'scale=1280:800:flags=lanczos', '-q:v', '4', path.join(VID, 'hero-poster.jpg')]);
 
 for (const f of ['hero-de.mp4', 'hero-de.webm', 'hero-poster.jpg']) {
   console.log(f, (fs.statSync(path.join(VID, f)).size / 1048576).toFixed(2), 'MB');

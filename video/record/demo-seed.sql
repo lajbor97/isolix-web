@@ -90,6 +90,20 @@ begin
     ('demo_r14', 'demo_s_buelach', 'demo_p_bu_c', v_co, 'WW', '42/30', 59.50, '{"b90":17,"t":6,"absch":6}', 'PIR', v_w2, v_w2, now() - interval '12 days', now() - interval '12 days'),
     ('demo_r15', 'demo_s_buelach', 'demo_p_bu_c', v_co, 'HZ', '22/20', 88.00, '{"b90":24,"b45":6,"red":4}', 'Armaflex', v_w3, v_w3, now() - interval '11 days', now() - interval '11 days');
 
+  -- Brandschutz
+  insert into public.sites (id, company_id, name, objekt, auftraggeber, adresa, datum, kind, created_by, plan_from, plan_to) values
+    ('demo_s_spital', v_co, 'Spital Limmattal Trakt B', 'Brandabschottungen UG–2. OG', 'Elektro Brunner AG', 'Urdorferstrasse 100, 8952 Schlieren', current_date - 10, 'bs', v_boss, current_date - 10, current_date + 25);
+  insert into public.site_members (site_id, user_id, company_id, added_by) values ('demo_s_spital', v_w1, v_co, v_boss), ('demo_s_spital', v_w2, v_co, v_boss);
+  insert into public.bs_rows (id, site_id, company_id, bereich, e, d, lage, inhalt, laenge, breite, o, stk, schott, sort, created_by, updated_by, created_at, updated_at) values
+    ('demo_b01','demo_s_spital',v_co,'UG Technik',true,false,'W','Kabeltrasse','40','10','','1','S-001',1,v_w1,v_w1,now()-interval '6 days',now()-interval '6 days'),
+    ('demo_b02','demo_s_spital',v_co,'UG Technik',true,false,'D','Kabelbündel','20','15','','2','S-002',2,v_w1,v_w1,now()-interval '6 days',now()-interval '6 days'),
+    ('demo_b03','demo_s_spital',v_co,'UG Technik',false,true,'W','Rohr PP','','','110','3','S-003',3,v_w2,v_w2,now()-interval '5 days',now()-interval '5 days'),
+    ('demo_b04','demo_s_spital',v_co,'EG Korridor',true,false,'D','Kabeltrasse','60','10','','1','S-004',4,v_w2,v_w2,now()-interval '4 days',now()-interval '4 days'),
+    ('demo_b05','demo_s_spital',v_co,'EG Korridor',false,true,'W','Rohr Stahl','','','54','2','S-005',5,v_w1,v_w1,now()-interval '3 days',now()-interval '3 days'),
+    ('demo_b06','demo_s_spital',v_co,'1. OG Station',true,false,'W','Leerrohre','30','30','','1','S-006',6,v_w1,v_w1,now()-interval '2 days',now()-interval '2 days'),
+    ('demo_b07','demo_s_spital',v_co,'1. OG Station',false,true,'B','Rohr PE','','','90','2','S-007',7,v_w2,v_w2,now()-interval '1 days',now()-interval '1 days'),
+    ('demo_b08','demo_s_spital',v_co,'2. OG Labor',true,false,'D','Kabeltrasse','50','10','','1','S-008',8,v_w1,v_w1,now()-interval '1 days',now()-interval '1 days');
+
   -- hodiny: poslední 2 týdny (Po–Pá, bez dneška)
   insert into public.work_days (user_id, day, company_id, type, time_from, time_to, travel_from, travel_to, site_id)
   select w.uid, d::date, v_co, 'work', '07:00', '16:45', '16:50', '17:25', w.site

@@ -1,0 +1,31 @@
+{
+  "video": "hero-de.mp4 / hero-de.webm",
+  "size": "1280x800 (16:10)",
+  "total": 38.5,
+  "chapters": [
+    {
+      "n": 1,
+      "name": "Baustellen",
+      "start": 0,
+      "duration": 6.8
+    },
+    {
+      "n": 2,
+      "name": "Ausmass",
+      "start": 6.8,
+      "duration": 12.6
+    },
+    {
+      "n": 3,
+      "name": "Arbeitszeit",
+      "start": 19.4,
+      "duration": 8.2
+    },
+    {
+      "n": 4,
+      "name": "Brandschutz",
+      "start": 27.6,
+      "duration": 10.9
+    }
+  ]
+}
