@@ -3,284 +3,388 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isolix – Ausmass, Arbeitszeit und Baustellen für Isolierfirmen</title>
-<meta name="description" content="Isolix: Ausmass, Arbeitszeit, Ferien und Baustellendokumente für Isolier- und Brandschutzfirmen. Auf dem Handy, auch ohne Empfang. Excel und PDF auf Knopfdruck.">
+<title>Isolix – Aufmass, Arbeitszeit und Baustellen für Isolierfirmen</title>
+<meta name="description" content="Isolix: Aufmass, Arbeitszeit, Ferien und Baustellendokumente für Isolier- und Brandschutzfirmen. Auf dem Handy, auch ohne Empfang. Excel und PDF auf Knopfdruck.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isolix.ch/">
+<meta property="og:title" content="Isolix – Aufmass vom Handy direkt ins Büro">
+<meta property="og:description" content="App für Isolier- und Brandschutzfirmen: Aufmass, Arbeitszeit, Ferien und Pläne auf dem Handy, auch ohne Empfang. Excel und PDF für das Büro.">
+<meta property="og:image" content="https://isolix.ch/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="vendor/three/three.module.min.js">
 <style>
+/* SMĚR: Isolix = appka pro izolatéry. Charakter: řemeslný, přesný, klidně sebevědomý.
+   Svět: technická místnost – tmavo, měď, žlutá izolace, šedý plášť, hliník.
+   Bohaté momenty: 3D diorama v úvodu a video z appky. Jinak klidné plochy, jedna žlutá.
+   Podpis: kótovací čára (Masslinie) jako značka sekcí a kroků. */
 @font-face { font-family: Inter; font-style: normal; font-weight: 100 900; font-display: swap; src: url(fonts/InterVariable.woff2) format('woff2'); }
 :root {
-  --bg: #ffffff; --soft: #f6f6f3; --soft2: #efeee9;
-  --ink: #16150f; --ink2: #4d4b45; --mute: #6f6c64; --line: #e6e4de;
-  --y: #f5b700; --y2: #e2a800; --ytint: #fff6d6; --yink: #7a5a00;
-  --dark: #17160f;
+  --bg: #fff; --soft: #f6f5f1; --soft2: #edebe5;
+  --ink: #16150f; --ink2: #4d4b45; --mute: #76736a; --line: rgba(22,21,15,.1); --line2: rgba(22,21,15,.16);
+  --y: #f5b700; --y2: #e2a800; --ytint: #fff4cf; --yink: #7a5a00;
+  --d0: #14130e; --d1: #1c1b15; --d2: #26251e; --dline: rgba(255,255,255,.1); --dtxt: #cbc8be; --dmute: #918e84;
   --ease: cubic-bezier(.22,1,.36,1);
-  --shadow: 0 1px 2px rgba(22,21,15,.05), 0 12px 32px rgba(22,21,15,.07);
+  --shadow: 0 1px 2px rgba(22,21,15,.05), 0 12px 32px rgba(22,21,15,.08);
 }
 * { box-sizing: border-box; min-width: 0; }
-html { scroll-padding-top: 80px; }
+html { scroll-padding-top: 76px; scroll-behavior: smooth; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; }
 img, video { display: block; max-width: 100%; height: auto; }
-.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1248px; margin: 0 auto; padding: 0 24px; }
 svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 svg.ck { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 60px; line-height: 1.03; letter-spacing: -.035em; font-weight: 600; }
+h2 { font-size: 40px; line-height: 1.1; letter-spacing: -.028em; font-weight: 600; text-wrap: balance; }
+h3 { font-size: 18px; line-height: 1.3; letter-spacing: -.01em; font-weight: 600; }
+.num { font-variant-numeric: tabular-nums; }
 
-/* horní lišta */
-.topbar { background: var(--soft); font-size: 13px; color: var(--ink2); }
+/* podpis: kótovací čára */
+.dim { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; margin-bottom: 20px; }
+.dim::before, .dim::after { content: ""; width: 28px; height: 9px; border-inline: 1.5px solid var(--y2); background: linear-gradient(var(--y2), var(--y2)) center / 100% 1.5px no-repeat; }
+.dk .dim { color: var(--dmute); }
+.dk .dim::before, .dk .dim::after { border-color: var(--y); background-image: linear-gradient(var(--y), var(--y)); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 48px; padding: 0 22px; border-radius: 10px; font: 600 15px/1 Inter, sans-serif; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
+.btn:active { transform: scale(.98); }
+.btn-sm { height: 40px; padding: 0 16px; font-size: 14px; }
+.btn-y { background: var(--y); color: var(--ink); }
+.btn-y:hover { background: var(--y2); }
+.btn-w { background: #fff; color: var(--ink); border-color: var(--line2); }
+.btn-w:hover { background: var(--soft); }
+.btn-g { background: rgba(255,255,255,.07); color: #fff; border-color: rgba(255,255,255,.2); }
+.btn-g:hover { background: rgba(255,255,255,.13); }
+.btn-d { background: var(--ink); color: #fff; }
+.btn-d:hover { background: #2b2a22; }
+.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
+
+/* hlavička */
+.topbar { background: #0e0d09; font-size: 13px; color: var(--dmute); }
 .topbar .wrap { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; text-align: center; }
 .flag { width: 14px; height: 14px; border-radius: 3px; background: #da291c; position: relative; flex: none; }
 .flag::before, .flag::after { content: ""; position: absolute; background: #fff; }
 .flag::before { left: 6px; top: 3px; width: 2px; height: 8px; }
 .flag::after { left: 3px; top: 6px; width: 8px; height: 2px; }
-
-/* hlavička */
-header.top { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-header.top > .wrap { display: flex; align-items: center; gap: 28px; height: 68px; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -.01em; flex: none; }
-.brand svg { width: 30px; height: 30px; }
-nav.menu { display: flex; gap: 26px; font-size: 15px; font-weight: 500; color: var(--ink2); }
+header.top { position: sticky; top: 0; z-index: 20; background: rgba(20,19,14,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--dline); color: #fff; }
+header.top > .wrap { display: flex; align-items: center; gap: 32px; height: 68px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 20px; letter-spacing: -.01em; flex: none; }
+.brand svg { width: 28px; height: 28px; }
+nav.menu { display: flex; gap: 28px; font-size: 15px; font-weight: 500; color: var(--dtxt); }
 nav.menu a { text-decoration: none; transition: color .15s var(--ease); }
-nav.menu a:hover { color: var(--ink); }
+nav.menu a:hover { color: #fff; }
 .sp { flex: 1; }
-.lsw { display: inline-flex; gap: 2px; flex: none; }
-.lsw button { border: 0; background: none; font: 600 13px/1 Inter, sans-serif; padding: 6px 8px; border-radius: 6px; color: var(--mute); cursor: pointer; transition: color .15s var(--ease), background-color .15s var(--ease); }
-.lsw button:hover { color: var(--ink); }
-.lsw button.on { background: var(--soft2); color: var(--ink); }
-.login { font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink2); flex: none; }
-.login:hover { color: var(--ink); }
-.burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 10px; background: #fff; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; flex: none; }
-.burger span { display: block; width: 18px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .2s var(--ease), opacity .2s var(--ease); }
+.lsw { display: inline-flex; gap: 2px; }
+.lsw button { border: 0; background: none; font: 600 13px/1 Inter, sans-serif; padding: 6px 8px; border-radius: 6px; color: var(--dmute); cursor: pointer; }
+.lsw button.on { background: var(--d2); color: #fff; }
+.login { font-size: 15px; font-weight: 500; text-decoration: none; color: var(--dtxt); }
+.login:hover { color: #fff; }
+.burger { display: none; width: 40px; height: 40px; border: 1px solid var(--dline); border-radius: 10px; background: none; cursor: pointer; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 0; }
+.burger span { display: block; width: 18px; height: 2px; background: #fff; border-radius: 2px; }
+.mmenu { display: none; }
+.mmenu.open { display: flex; flex-direction: column; border-top: 1px solid var(--dline); padding: 8px 24px 16px; }
+.mmenu a { text-decoration: none; font-weight: 500; font-size: 17px; padding: 12px 0; border-bottom: 1px solid var(--dline); color: #fff; }
+.mmenu a:last-child { border-bottom: 0; color: var(--dtxt); }
+
+/* úvod: tmavá technická místnost */
+.hero { position: relative; background: var(--d0); color: #fff; padding: 88px 0 80px; overflow: hidden; }
+.hero > .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px 4px 6px; border-radius: 999px; background: rgba(245,183,0,.14); color: #f7d466; font-size: 13px; font-weight: 500; margin-bottom: 24px; }
+.pill i { width: 20px; height: 20px; border-radius: 50%; background: var(--y); display: grid; place-items: center; color: var(--ink); }
+.pill i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; }
+h1 .u { position: relative; white-space: nowrap; z-index: 0; }
+h1 .u::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .14em; background: var(--y); border-radius: 4px; z-index: -1; }
+.lead { font-size: 19px; line-height: 1.55; color: var(--dtxt); margin: 24px 0 32px; max-width: 31rem; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.quiet { margin-top: 24px; font-size: 14px; color: var(--dmute); }
+.vis-g { position: relative; aspect-ratio: 1 / .9; margin: -44px -40px -44px -70px; }
+.vis-g::before { content: ""; position: absolute; inset: 6% 2% 0 6%; background: radial-gradient(closest-side, rgba(255,224,160,.08), transparent); pointer-events: none; }
+.gl { position: absolute; inset: 0; }
+.gl canvas { display: block; width: 100% !important; height: 100% !important; }
+.grab { cursor: grab; touch-action: pan-y; } .grab:active { cursor: grabbing; }
+.lbl { position: absolute; z-index: 3; left: 0; top: 0; pointer-events: none; white-space: nowrap; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; font-variant-numeric: tabular-nums; opacity: 0; transition: opacity .6s var(--ease); background: #fff; color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.lbl.on { opacity: 1; }
+.lbl small { color: var(--mute); font-weight: 500; margin-left: 4px; }
+.d-card { position: absolute; z-index: 3; right: -24px; bottom: -24px; width: 292px; border-radius: 14px; background: rgba(28,27,21,.8); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.12); color: #fff; padding: 8px 14px 10px; font-size: 13px; }
+.d-r { display: grid; grid-template-columns: 46px 1fr auto; gap: 8px; align-items: center; padding: 5px 0; border-top: 1px solid rgba(255,255,255,.08); opacity: .35; transition: opacity .4s var(--ease); }
+.d-r:first-of-type { border-top: 0; }
+.d-r.on { opacity: 1; }
+.d-r .n { color: #d9d6cc; white-space: nowrap; } .d-r b { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tg { font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 0; text-align: center; }
+.tg.kw { background: #dbe7fd; color: #1d4ed8; } .tg.ww { background: #fde2df; color: #b3261e; } .tg.hz { background: #ffedc2; color: #8a5a00; }
+.d-t { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.2); margin-top: 2px; padding-top: 8px; }
+.d-t span { color: var(--dmute); } .d-t b { font-size: 20px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--y); font-weight: 600; }
+
+.d-x { position: absolute; right: calc(100% + 12px); bottom: 0; display: flex; align-items: center; gap: 8px; white-space: nowrap; padding: 6px 12px 6px 6px; border-radius: 8px; background: #fff; color: #16150f; font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,.35); opacity: 0; transform: translateY(6px); transition: opacity .4s cubic-bezier(.22,1,.36,1), transform .4s cubic-bezier(.22,1,.36,1); }
+.d-x.on { opacity: 1; transform: none; }
+.d-x i { width: 20px; height: 20px; border-radius: 50%; background: #f5b700; display: grid; place-items: center; }
+.d-x i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* pás oborů */
+.mq { background: var(--d0); border-block: 1px solid var(--dline); overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.mq-t { display: flex; width: max-content; animation: mq 44s linear infinite; padding: 18px 0; }
+.mq-t span { display: inline-flex; align-items: center; font-size: 16px; font-weight: 500; color: var(--dtxt); white-space: nowrap; }
+.mq-t span::after { content: ""; width: 7px; height: 7px; border-radius: 2px; background: var(--y); transform: rotate(45deg); margin: 0 28px; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* video z appky: tmavé pódium, přehrávač přesahuje do světlé části */
+.stage { background: linear-gradient(var(--d0) calc(100% - 200px), var(--bg) 0); color: #fff; padding: 96px 0 0; }
+.stage .head { margin-bottom: 40px; }
+.stage .head p { color: var(--dtxt); }
+.player { position: relative; border-radius: 16px; background: var(--d1); border: 1px solid rgba(255,255,255,.14); padding: 0 10px 10px; box-shadow: 0 40px 80px -32px rgba(0,0,0,.6); }
+.chs { display: grid; grid-template-columns: repeat(4, 1fr); }
+.chs button { position: relative; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; text-align: left; padding: 14px 14px 16px; border: 0; background: none; color: var(--dmute); font: 500 16px/1.3 Inter, sans-serif; cursor: pointer; transition: color .15s var(--ease); }
+.chs button + button { border-left: 1px solid var(--dline); }
+.chs button b { grid-row: span 2; font-weight: 500; font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 3px; }
+.chs button small { font-size: 13px; font-weight: 400; color: var(--dmute); }
+.chs button:hover, .chs button.on { color: #fff; }
+.chs button.on b { color: var(--y); }
+.chs button i { position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--y); }
+.player video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: #f6f6f3; }
+.play { position: absolute; right: 26px; bottom: 26px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(22,21,15,.78); color: #fff; display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 16px; height: 16px; fill: currentColor; }
+.play .i-play { display: none; } .paused .play .i-play { display: block; } .paused .play .i-pause { display: none; }
+.vnote { margin: 12px 0 0; font-size: 13px; color: var(--mute); text-align: right; }
+
+/* sekce */
+section { padding: 112px 0; }
+section.soft { background: var(--soft); }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 56px; align-items: end; margin-bottom: 56px; }
+.head .dim { grid-column: 1 / -1; margin-bottom: 4px; }
+.head p { font-size: 18px; color: var(--ink2); max-width: 34rem; }
+
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); padding: 56px 0 0; }
+.facts > div { padding: 4px 24px; border-left: 1px solid var(--line); display: flex; gap: 14px; align-items: flex-start; }
+.facts > div:first-child { border-left: 0; padding-left: 0; }
+.facts svg { color: var(--yink); margin-top: 3px; }
+.facts p { font-size: 15px; color: var(--ink2); line-height: 1.45; }
+.facts b { display: block; font-size: 17px; font-weight: 600; color: var(--ink); }
+.sec-facts { padding: 0 0 112px; }
+
+.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.vs .box { border-radius: 16px; padding: 32px; }
+.vs .old { background: #fff; border: 1px solid var(--line); }
+.vs .new { background: var(--d0); color: #fff; }
+.vs h3 { margin-bottom: 16px; font-size: 20px; }
+.vfig { height: 232px; border-radius: 12px; display: grid; place-items: center; overflow: hidden; margin-bottom: 20px; }
+.old .vfig { background: var(--soft); }
+.new .vfig { background: var(--d1); border: 1px solid var(--dline); padding: 0 20px; }
+.zettel { width: min(310px, 88%); padding: 14px 18px 18px; background-color: #fffdf4; background-image: linear-gradient(rgba(60,110,170,.17) 1px, transparent 1px), linear-gradient(90deg, rgba(60,110,170,.17) 1px, transparent 1px); background-size: 16px 16px; transform: rotate(-2.5deg); box-shadow: 0 1px 2px rgba(22,21,15,.1), 0 14px 28px -10px rgba(22,21,15,.28); font: 400 17px/32px "Segoe Print", "Bradley Hand", "Chalkboard SE", "Comic Sans MS", cursive; color: #23408e; display: grid; grid-template-columns: auto 1fr auto; gap: 0 14px; }
+.zettel span { white-space: nowrap; }
+.zettel u { grid-column: 1 / -1; text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.zettel s { text-decoration-thickness: 2px; opacity: .7; }
+.vapp { width: 100%; max-width: 360px; font-size: 14px; }
+.vrow { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--dline); }
+.vrow:first-child { border-top: 0; }
+.vrow .n { color: #d9d6cc; white-space: nowrap; } .vrow b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.vsum { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid rgba(255,255,255,.2); padding-top: 10px; color: var(--dmute); }
+.vsum b { font-size: 20px; letter-spacing: -.02em; font-weight: 600; color: var(--y); font-variant-numeric: tabular-nums; }
+.vs ul { margin: 0; padding: 0; list-style: none; }
+.vs li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.vs .new li { border-color: var(--dline); color: #e9e7e0; }
+.vs .old li { color: var(--ink2); }
+.vs li svg { margin-top: 4px; }
+.vs .old li svg { color: #b9463e; } .vs .new li svg { color: var(--y); }
+
+/* funkce: mřížka dělená vlasovými linkami */
+.feat { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+.feat > div { padding: 32px 32px 32px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 20px 1fr; gap: 6px 16px; align-content: start; }
+.feat > div:not(:nth-child(3n+1)) { padding-left: 32px; border-left: 1px solid var(--line); }
+.feat svg { color: var(--yink); margin-top: 2px; }
+.feat p { grid-column: 2; font-size: 15px; color: var(--ink2); }
+.feat .who { grid-column: 2; font-size: 13px; color: var(--mute); margin-top: 6px; }
+
+.more { display: none; width: 100%; margin-top: 24px; }
+.mbar { display: none; }
+.show { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.show + .show { margin-top: 112px; }
+.show.rev .txt { order: 2; }
+.show h2 { font-size: 36px; }
+.show .txt > p { color: var(--ink2); font-size: 17px; margin: 16px 0 24px; }
+.ticks { margin: 0; padding: 0; list-style: none; }
+.ticks li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ticks svg { margin-top: 4px; color: var(--yink); }
+.phones { display: flex; justify-content: center; gap: 20px; background: var(--soft2); border-radius: 20px; padding: 40px 24px 0; overflow: hidden; height: 500px; }
+.phones div { width: 212px; padding: 7px 7px 0; border-radius: 34px 34px 0 0; background: #16150f; box-shadow: 0 24px 48px -16px rgba(22,21,15,.35); }
+.phones div:nth-child(2) { margin-top: 56px; }
+.phones img { border-radius: 27px 27px 0 0; }
+.browser { border-radius: 14px; background: #fff; border: 1px solid var(--line2); box-shadow: var(--shadow); overflow: hidden; }
+.browser .bar { height: 34px; display: flex; align-items: center; gap: 6px; padding: 0 14px; background: var(--soft); border-bottom: 1px solid var(--line); }
+.browser .bar i { width: 9px; height: 9px; border-radius: 50%; background: #d6d3ca; }
+section.dark { background: var(--d0); color: #fff; }
+.dark .show .txt > p { color: var(--dtxt); }
+.dark .ticks li { border-color: var(--dline); color: #e3e0d8; }
+.dark .ticks svg { color: var(--y); }
+.dark .browser { border-color: transparent; box-shadow: 0 40px 80px -32px rgba(0,0,0,.6); }
+.browser .bar span { margin-left: 12px; font-size: 12px; color: var(--mute); background: #fff; border-radius: 6px; padding: 2px 12px; }
+
+/* kroky na kótovací čáře */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 32px; position: relative; padding-top: 44px; }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 1.5px; background: var(--line2); }
+.step { position: relative; }
+.step .n { position: absolute; top: -44px; left: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-weight: 600; font-size: 14px; box-shadow: 0 0 0 6px var(--bg); }
+.step::after { content: ""; position: absolute; top: -36px; right: -17px; width: 1.5px; height: 11px; background: var(--line2); }
+.step:last-child::after { right: 0; }
+.step h3 { font-size: 20px; margin-bottom: 8px; }
+.step p { color: var(--ink2); font-size: 15px; max-width: 22rem; }
+
+.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.price { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px 24px 24px; display: flex; flex-direction: column; }
+.price .for { font-size: 14px; color: var(--mute); margin-bottom: 24px; }
+.price .amt { font-size: 40px; font-weight: 600; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.price .amt small { display: block; margin-top: 8px; font-size: 14px; font-weight: 400; color: var(--mute); letter-spacing: 0; }
+.price .amt.t { font-size: 24px; line-height: 40px; }
+.price .amt.t small { line-height: 1; }
+.price .per { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.price .per b { font-weight: 600; color: var(--ink); }
+.price.hot .per { border-color: var(--dline); color: var(--dtxt); } .price.hot .per b { color: #fff; }
+.price .per + ul { margin-top: 16px; }
+.price ul { margin: 24px 0 28px; padding: 0; list-style: none; flex: 1; }
+.price li { display: flex; gap: 10px; padding: 6px 0; font-size: 15px; color: var(--ink2); }
+.price li svg { margin-top: 3px; color: var(--yink); }
+.price.hot { background: var(--d0); color: #fff; border-color: var(--d0); }
+.price.hot .for, .price.hot .amt small { color: var(--dmute); }
+.price.hot li { color: #e3e0d8; } .price.hot li svg { color: var(--y); }
+.pextra { display: grid; grid-template-columns: 1fr 1fr; margin-top: 32px; border-top: 1px solid var(--line); }
+.pextra > div { display: flex; gap: 16px; padding: 24px 32px 0 0; }
+.pextra > div + div { padding-left: 32px; border-left: 1px solid var(--line); }
+.pextra svg { color: var(--yink); margin-top: 3px; }
+.pextra b { display: block; font-weight: 600; } .pextra span { font-size: 15px; color: var(--ink2); }
+.pnote { font-size: 14px; color: var(--mute); margin-top: 32px; }
+
+.faqw { display: grid; grid-template-columns: 340px 1fr; gap: 56px; align-items: start; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 500; font-size: 18px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--mute); flex: none; transition: transform .2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 0 0 20px; color: var(--ink2); max-width: 40rem; }
+
+/* závěr: tmavý pás s formulářem, navazuje patička */
+.final { background: var(--d0); color: #fff; padding: 112px 0 96px; }
+.final > .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.final h2 { font-size: 44px; }
+.final .txt > p { color: var(--dtxt); font-size: 18px; margin: 16px 0 24px; max-width: 30rem; }
+.final .ticks li { border-color: var(--dline); color: #e3e0d8; } .final .ticks svg { color: var(--y); }
+.form { background: #fff; color: var(--ink); border-radius: 16px; padding: 28px; display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-weight: 500; font-size: 14px; }
+.form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; border: 1px solid #cfccc4; border-radius: 10px; padding: 11px 12px; background: #fff; color: var(--ink); width: 100%; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--y); outline-offset: 1px; border-color: var(--ink); }
+.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form .fpriv { font-size: 13px; color: var(--mute); }
+footer { background: var(--d0); color: var(--dmute); border-top: 1px solid var(--dline); padding: 32px 0 40px; font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
+footer .brand { color: #fff; font-size: 17px; } footer .brand svg { width: 24px; height: 24px; }
+footer nav { display: flex; gap: 24px; margin-left: auto; }
+footer a { text-decoration: none; } footer a:hover { color: #fff; }
+.wh path[fill="#1A1A1A"] { fill: #fff; }
+
+
+/* převzato ze stávajícího webu: přihlášení, formulář */
 .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
 .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
 .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
-.mmenu { display: none; }
-.mmenu.open { display: flex; flex-direction: column; border-top: 1px solid var(--line); padding: 8px 24px 16px; background: #fff; }
-.mmenu a { text-decoration: none; font-weight: 600; font-size: 17px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-.mmenu a:last-child { border-bottom: 0; color: var(--mute); }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 24px; border-radius: 12px; font: 600 15px/1 Inter, sans-serif; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: background-color .15s var(--ease), border-color .15s var(--ease), transform .12s var(--ease); }
-.btn:active { transform: scale(.98); }
-.btn-sm { height: 42px; padding: 0 18px; border-radius: 10px; font-size: 14px; }
-.btn-y { background: var(--y); color: var(--ink); box-shadow: 0 1px 0 rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.35); }
-.btn-y:hover { background: var(--y2); }
-.btn-w { background: #fff; color: var(--ink); border-color: var(--line); }
-.btn-w:hover { border-color: #cfccc4; background: var(--soft); }
-.btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-a:focus-visible, .btn:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-/* přihlášení */
-.lgd { position: fixed; inset: 0; z-index: 100; background: rgba(22,21,15,.55); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.burger span { transition: transform .2s var(--ease), opacity .2s var(--ease); }
+.lsw button:hover { color: #fff; }
+.lgd { position: fixed; inset: 0; z-index: 100; background: rgba(14,13,9,.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
 .lgd[hidden] { display: none; }
-.lgd-box { background: #fff; color: var(--ink); border-radius: 20px; width: 100%; max-width: 440px; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
+.lgd-box { background: #fff; color: var(--ink); border-radius: 16px; width: 100%; max-width: 440px; padding: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
 .lgd-box h3 { margin: 0 0 16px; font-size: 22px; }
-.lgd-opt { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; transition: border-color .15s var(--ease); }
+.lgd-opt { display: block; text-decoration: none; color: var(--ink); border: 1px solid var(--line2); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; transition: border-color .15s var(--ease); }
 .lgd-opt:hover { border-color: var(--ink); }
-.lgd-opt b { display: flex; align-items: center; gap: 8px; font-size: 17px; }
+.lgd-opt b { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
 .lgd-opt span { display: block; font-size: 14px; color: var(--mute); margin-top: 3px; }
 .lgd-opt.rec { border-color: var(--y); background: var(--ytint); }
 .lgd-opt em { font-style: normal; font-size: 12px; font-weight: 600; background: var(--y); color: var(--ink); border-radius: 6px; padding: 2px 7px; }
 .lgd-opt:not(.rec) em { display: none; }
 .lgd-x { margin-top: 6px; width: 100%; border: 0; background: none; color: var(--mute); font: inherit; font-weight: 600; padding: 8px; cursor: pointer; }
-
-/* úvod */
-.hero { padding: 64px 0 48px; background: linear-gradient(180deg, #fffdf6 0%, #fff 70%); }
-.hero > .wrap { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
-.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 4px 14px 4px 6px; border-radius: 999px; background: var(--ytint); color: var(--yink); font-size: 13px; font-weight: 600; margin-bottom: 24px; }
-.pill i { width: 20px; height: 20px; border-radius: 50%; background: var(--y); display: grid; place-items: center; color: var(--ink); flex: none; }
-.pill i svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-h1 { font-size: 58px; line-height: 1.04; letter-spacing: -.035em; font-weight: 700; margin: 0 0 20px; position: relative; z-index: 0; }
-h1 .u { position: relative; white-space: nowrap; }
-h1 .u::after { content: ""; position: absolute; left: 0; right: 0; bottom: .02em; height: .16em; background: var(--y); border-radius: 4px; z-index: -1; }
-.lead { font-size: 19px; color: var(--ink2); margin: 0 0 32px; max-width: 32rem; }
-.cta { display: flex; gap: 12px; flex-wrap: wrap; }
-.checks { display: flex; flex-wrap: wrap; gap: 10px 20px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink2); }
-.checks li { display: inline-flex; align-items: center; gap: 8px; }
-.checks svg { color: #1f8f4e; }
-
-/* video s kapitolami */
-.player { position: relative; }
-.screen { position: relative; border-radius: 20px; background: var(--soft2); padding: 12px; box-shadow: var(--shadow); }
-.screen-in { position: relative; border-radius: 12px; overflow: hidden; background: #f6f6f3; aspect-ratio: 16 / 10; border: 1px solid var(--line); }
-.screen-in video { width: 100%; height: 100%; object-fit: cover; }
-.chapter { position: absolute; left: 24px; top: -18px; z-index: 3; display: flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px; border-radius: 12px; background: #fff; box-shadow: var(--shadow); }
-.chapter b { width: 28px; height: 28px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-size: 13px; flex: none; }
-.chapter span { font-size: 14px; font-weight: 600; line-height: 1.2; }
-.chapter small { display: block; font-size: 12px; font-weight: 400; color: var(--mute); }
-.play { position: absolute; right: 24px; bottom: 24px; z-index: 3; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(22,21,15,.78); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background-color .15s var(--ease); }
-.play:hover { background: var(--ink); }
-.play svg { width: 16px; height: 16px; fill: currentColor; }
-.play .i-play { display: none; }
-.paused .play .i-play { display: block; }
-.paused .play .i-pause { display: none; }
-.tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; }
-.tabs button { position: relative; overflow: hidden; text-align: left; padding: 10px 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font: 600 14px/1.3 Inter, sans-serif; color: var(--ink2); cursor: pointer; transition: border-color .15s var(--ease), color .15s var(--ease); }
-.tabs button small { display: block; font-weight: 500; font-size: 12px; color: var(--mute); }
-.tabs button:hover { border-color: #d7d4cc; }
-.tabs button.on { color: var(--ink); border-color: #d7d4cc; }
-.tabs button i { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--y); }
-.vnote { margin: 10px 0 0; font-size: 12px; color: var(--mute); }
-
-/* pás oborů */
-.mq { border-block: 1px solid var(--line); overflow: hidden; background: #fff; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.mq-t { display: flex; width: max-content; animation: mq 40s linear infinite; padding: 20px 0; }
-.mq-t span { display: inline-flex; align-items: center; font-size: 18px; font-weight: 600; color: var(--ink2); white-space: nowrap; }
-.mq-t span::after { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--y); transform: rotate(45deg); margin: 0 32px; }
-@keyframes mq { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .mq-t { animation: none; } }
-
-/* sekce */
-section { padding: 104px 0; }
-section.soft { background: var(--soft); }
-.head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
-.eyebrow { display: inline-block; font-size: 14px; font-weight: 600; color: var(--yink); background: var(--ytint); padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; }
-h2 { font-size: 42px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin: 0 0 16px; }
-.head p { font-size: 18px; color: var(--ink2); margin: 0; }
-
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.stat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
-.stat .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--ytint); color: var(--yink); display: grid; place-items: center; margin-bottom: 16px; }
-.stat p { margin: 0; font-size: 15px; color: var(--ink2); }
-.stat p b { display: block; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
-
-.vs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.vs .box { border-radius: 20px; padding: 32px; }
-.vs .old { background: #fff; border: 1px solid var(--line); }
-.vs .new { background: var(--dark); color: #fff; }
-.vs h3 { margin: 0 0 20px; font-size: 20px; }
-.vs ul { margin: 0; padding: 0; list-style: none; }
-.vs li { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.vs .new li { border-color: rgba(255,255,255,.1); color: #e9e7e0; }
-.vs .old li { color: var(--ink2); }
-.vs li svg { width: 20px; height: 20px; margin-top: 2px; }
-.vs .old li svg { color: #c8423a; }
-.vs .new li svg { color: var(--y); }
-
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; align-items: flex-start; transition: box-shadow .2s var(--ease), border-color .2s var(--ease); }
-.card:hover { box-shadow: var(--shadow); border-color: #dcd9d1; }
-.card .ic { width: 48px; height: 48px; border-radius: 14px; background: var(--ytint); color: var(--yink); display: grid; place-items: center; margin-bottom: 20px; }
-.card h3 { margin: 0 0 8px; font-size: 19px; letter-spacing: -.01em; }
-.card p { margin: 0 0 16px; color: var(--ink2); font-size: 15px; flex: 1; }
-.card .who { font-size: 12px; font-weight: 600; color: var(--mute); background: var(--soft); padding: 3px 10px; border-radius: 999px; }
-
-.show { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.show + .show { margin-top: 96px; }
-.show.rev .txt { order: 2; }
-.show h2 { font-size: 36px; }
-.show p { color: var(--ink2); font-size: 17px; margin: 0 0 24px; }
-.ticks { margin: 0; padding: 0; list-style: none; }
-.ticks li { display: flex; gap: 12px; padding: 8px 0; font-size: 16px; }
-.ticks svg { width: 22px; height: 22px; color: var(--ink); background: var(--ytint); border-radius: 50%; padding: 4px; }
-.frame { background: var(--soft2); border-radius: 24px; padding: 24px; }
-.frame img { border-radius: 12px; box-shadow: var(--shadow); }
-.phones2 { display: flex; justify-content: center; gap: 16px; background: var(--soft2); border-radius: 24px; padding: 32px 24px 0; overflow: hidden; height: 460px; }
-.phones2 div { width: 200px; padding: 6px 6px 0; border-radius: 32px 32px 0 0; background: #121210; }
-.phones2 div:nth-child(2) { margin-top: 48px; }
-.phones2 img { border-radius: 26px 26px 0 0; }
-
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.step { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
-.step .n { width: 40px; height: 40px; border-radius: 50%; background: var(--y); display: grid; place-items: center; font-weight: 700; margin-bottom: 20px; }
-.step h3 { margin: 0 0 8px; font-size: 19px; }
-.step p { margin: 0; color: var(--ink2); font-size: 15px; }
-
-.prices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
-.price { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; }
-.price h3 { margin: 0; font-size: 18px; }
-.price .for { font-size: 14px; color: var(--mute); margin-bottom: 20px; }
-.price .amt { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
-.price .amt small { display: block; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--mute); letter-spacing: 0; }
-.price .amt.t { font-size: 24px; line-height: 40px; }
-.price ul { margin: 24px 0 28px; padding: 0; list-style: none; flex: 1; }
-.price li { display: flex; gap: 10px; padding: 6px 0; font-size: 15px; color: var(--ink2); }
-.price li svg { margin-top: 3px; color: #1f8f4e; }
-.price.hot { background: var(--dark); color: #fff; border-color: var(--dark); }
-.price.hot .for, .price.hot .amt small { color: #b1aea5; }
-.price.hot li { color: #e3e0d8; }
-.price.hot li svg { color: var(--y); }
-.price .btn { width: 100%; }
-.pextra { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
-.pextra > div { display: flex; gap: 16px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 24px; }
-.pextra .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--ytint); color: var(--yink); display: grid; place-items: center; flex: none; }
-.pextra b { display: block; }
-.pextra span { font-size: 14px; color: var(--ink2); }
-.pnote { text-align: center; font-size: 14px; color: var(--mute); margin: 24px 0 0; }
-
-.faq { max-width: 800px; margin: 0 auto; display: grid; gap: 12px; }
-.faq details { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 0 24px; }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 600; font-size: 17px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary::after { content: "+"; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; font-weight: 500; flex: none; transition: transform .2s var(--ease); }
-.faq details[open] summary::after { transform: rotate(45deg); }
-.faq p { margin: 0 0 20px; color: var(--ink2); }
-
-/* závěr s formulářem */
-.final { padding: 0 0 104px; }
-.final .box { background: var(--dark); color: #fff; border-radius: 28px; padding: 64px; display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; position: relative; overflow: hidden; }
-.final .box::before { content: ""; position: absolute; left: -100px; bottom: -120px; width: 320px; height: 320px; border-radius: 50%; border: 48px solid rgba(245,183,0,.12); pointer-events: none; }
-.final h2 { color: #fff; font-size: 44px; }
-.final .box > div > p { color: #c4c1b8; font-size: 18px; margin: 0 0 24px; }
-.final .ticks li { color: #e3e0d8; }
-.final .ticks svg { background: rgba(245,183,0,.16); color: var(--y); }
-.form { position: relative; background: #fff; color: var(--ink); border-radius: 20px; padding: 28px; display: grid; gap: 14px; }
-.form label { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
-.form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; border: 1px solid #cfccc4; border-radius: 10px; padding: 11px 12px; background: #fff; color: var(--ink); width: 100%; }
-.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--y); outline-offset: 1px; border-color: var(--ink); }
+.form { position: relative; }
 .form .bad { border-color: #b3261e; background: #fdf3f2; }
-.form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .form .btn { width: 100%; }
 .form .fmsg { margin: 0; font-size: 14px; background: var(--ytint); border-radius: 10px; padding: 10px 12px; }
 .form .fmsg.ok { background: #e3f4e6; color: #1e5a2b; font-weight: 600; }
 .form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.form .fpriv { margin: 0; font-size: 13px; color: var(--mute); }
 .form .fpriv a { color: inherit; }
 .form button:disabled { opacity: .6; cursor: default; }
-
-footer { border-top: 1px solid var(--line); padding: 40px 0; font-size: 14px; color: var(--ink2); }
-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
-footer nav { display: flex; gap: 24px; margin-left: auto; }
-footer a { text-decoration: none; }
-footer a:hover { color: var(--ink); }
-footer .brand { font-size: 17px; }
-footer .brand svg { width: 24px; height: 24px; }
+.no3d .gl, .no3d .lbl { display: none; }
+@media (max-width: 1340px) { .d-card { right: 32px; } }
 
 @media (max-width: 1060px) {
-  nav.menu, .login, .lsw.big { display: none; }
-  .burger { display: flex; }
+  nav.menu, .login { display: none; }
   header.top > .wrap { gap: 12px; }
-  .hero > .wrap, .show, .final .box { grid-template-columns: 1fr; }
-  .show.rev .txt { order: 0; }
-  .grid, .stats, .prices { grid-template-columns: 1fr 1fr; }
+  .burger { display: flex; }
+  .hero > .wrap, .show, .final > .wrap, .faqw, .head { grid-template-columns: 1fr; }
+  .hero { padding: 56px 0 48px; }
   h1 { font-size: 48px; }
-  .player { margin-top: 16px; }
+  .vis-g { margin: 0; }
+  .d-card { right: 0; bottom: 0; }
+  .stage { background: linear-gradient(var(--d0) calc(100% - 140px), var(--bg) 0); padding-top: 72px; }
+  .chs button small { display: none; }
+  .show.rev .txt { order: 0; }
+  .show { gap: 40px; }
+  .facts, .prices { grid-template-columns: 1fr 1fr; gap: 32px 0; }
+  .facts > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .feat { grid-template-columns: 1fr 1fr; }
+  .feat > div:not(:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
+  .feat > div:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--line); }
+  .prices { gap: 16px; }
+  .final > .wrap { gap: 40px; }
 }
 @media (max-width: 640px) {
   .wrap { padding: 0 16px; }
-  .mmenu.open { padding: 8px 16px 16px; }
   header.top .btn-sm { display: none; }
-  .hero { padding-top: 40px; }
   h1 { font-size: 38px; }
-  h2, .final h2 { font-size: 32px; }
+  h2, .final h2 { font-size: 30px; }
   .show h2 { font-size: 28px; }
+  .lead { font-size: 17px; }
   .cta .btn { flex: 1 1 100%; }
-  .screen { padding: 8px; border-radius: 16px; }
-  .chapter { left: 12px; padding: 5px 10px 5px 5px; }
-  .chapter b { width: 24px; height: 24px; }
-  .chapter span { font-size: 13px; }
-  .chapter small { display: none; }
-  .play { right: 14px; bottom: 14px; width: 38px; height: 38px; }
-  .tabs { grid-template-columns: 1fr 1fr; }
-  .grid, .stats, .vs, .steps, .prices, .pextra, .form .two { grid-template-columns: 1fr; }
   section { padding: 72px 0; }
-  .vs .box, .card, .step { padding: 24px; }
-  .phones2 { height: 360px; gap: 10px; padding: 24px 12px 0; }
-  .phones2 div { width: 46%; border-radius: 22px 22px 0 0; padding: 4px 4px 0; }
-  .phones2 img { border-radius: 18px 18px 0 0; }
-  .frame { padding: 12px; border-radius: 16px; }
-  .final .box { padding: 32px 16px; border-radius: 20px; gap: 32px; }
+  .sec-facts { padding-bottom: 72px; }
+  .vis-g { aspect-ratio: auto; margin: 16px -16px 0; }
+  .vis-g #dioG { position: relative; aspect-ratio: 1 / 1.12; }
+  .d-card { position: relative; width: auto; margin: -8px 16px 0; }
+  .stage { background: linear-gradient(var(--d0) calc(100% - 96px), var(--bg) 0); }
+  .player { padding: 0 6px 6px; border-radius: 12px; }
+  .chs { grid-template-columns: 1fr 1fr; }
+  .chs button { padding: 10px 10px 12px; font-size: 15px; }
+  .chs button:nth-child(3) { border-left: 0; }
+  .chs button:nth-child(n+3) { border-top: 1px solid var(--dline); }
+  .play { right: 14px; bottom: 14px; width: 38px; height: 38px; }
+  .facts, .feat, .vs, .steps, .prices, .pextra, .form .two { grid-template-columns: 1fr; }
+  .facts { gap: 0; }
+  .facts > div { border-left: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+  .facts > div:first-child { border-top: 0; }
+  .feat > div, .feat > div:nth-child(even), .feat > div:not(:nth-child(3n+1)) { padding: 24px 0; border-left: 0; }
+  .feat:not(.all) > div:nth-child(n+6) { display: none; }
+  .more { display: inline-flex; }
+  .feat.all + .more { display: none; }
+  .mbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; position: fixed; z-index: 15; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(20,19,14,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--dline); color: var(--dtxt); font-size: 14px; transform: translateY(100%); transition: transform .3s var(--ease); }
+  .mbar.on { transform: none; }
+  .mbar b { display: block; color: #fff; font-weight: 600; }
+  .d-x { right: 0; bottom: auto; top: calc(100% + 8px); }
+  .hero { padding-bottom: 64px; }
+  .vs .box { padding: 24px; }
+  .zettel { width: 94%; padding: 12px 14px 14px; font-size: 15px; line-height: 32px; gap: 0 8px; }
+  .new .vfig { padding: 0 14px; }
+  .vrow { gap: 8px; }
+  .phones { height: 380px; gap: 12px; padding: 24px 12px 0; }
+  .phones div { width: 46%; border-radius: 24px 24px 0 0; padding: 5px 5px 0; }
+  .phones img { border-radius: 19px 19px 0 0; }
+  .steps { padding: 0 0 0 44px; gap: 32px; }
+  .steps::before { left: 13px; right: auto; top: 0; bottom: 0; width: 1.5px; height: auto; }
+  .step .n { top: 0; left: -44px; }
+  .step::after { display: none; }
+  .pextra > div, .pextra > div + div { padding: 20px 0 0; border-left: 0; }
+  .final { padding: 72px 0; }
   .form { padding: 20px 16px; }
   footer nav { margin-left: 0; }
 }
+@media (prefers-reduced-motion: reduce) { .mq-t { animation: none; } html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
@@ -288,160 +392,191 @@ footer .brand svg { width: 24px; height: 24px; }
 <div class="topbar"><div class="wrap"><span class="flag" aria-hidden="true"></span><span data-i="tb">Software aus der Schweiz – für Isolier- und Brandschutzfirmen</span></div></div>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
-  <nav class="menu"><a href="#funktionen" data-i="n1">Funktionen</a><a href="#export" data-i="n7">Excel und PDF</a><a href="#ablauf" data-i="n2">So funktioniert's</a><a href="#preise" data-i="n3">Preise</a><a href="#faq" data-i="n4">Fragen</a></nav>
+  <a class="brand wh" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
+  <nav class="menu"><a href="#video" data-i="nV">Video</a><a href="#funktionen" data-i="n1">Funktionen</a><a href="#export" data-i="n7">Excel und PDF</a><a href="#ablauf" data-i="n2">So funktioniert's</a><a href="#preise" data-i="n3">Preise</a><a href="#faq" data-i="n4">Fragen</a></nav>
   <span class="sp"></span>
   <div class="lsw" role="group" aria-label="Sprache / Language"><button class="on" data-l="de" lang="de">DE</button><button data-l="en" lang="en">EN</button><button data-l="cs" lang="cs">CZ</button></div>
   <a class="login" href="https://app.isolix.ch/" data-i="n5">Anmelden</a>
   <a class="btn btn-y btn-sm" href="#kontakt" data-i="n6">Gratis testen</a>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
 </div>
-<nav class="mmenu"><a href="#funktionen" data-i="n1m">Funktionen</a><a href="#export" data-i="n7m">Excel und PDF</a><a href="#ablauf" data-i="n2m">So funktioniert's</a><a href="#preise" data-i="n3m">Preise</a><a href="#faq" data-i="n4m">Fragen</a><a href="#kontakt" data-i="n8m">Kontakt</a><a href="https://app.isolix.ch/" data-i="n5m">Anmelden</a></nav>
+<nav class="mmenu"><a href="#video" data-i="nVm">Video</a><a href="#funktionen" data-i="n1m">Funktionen</a><a href="#export" data-i="n7m">Excel und PDF</a><a href="#ablauf" data-i="n2m">So funktioniert's</a><a href="#preise" data-i="n3m">Preise</a><a href="#faq" data-i="n4m">Fragen</a><a href="#kontakt" data-i="n8m">Kontakt</a><a href="https://app.isolix.ch/" data-i="n5m">Anmelden</a></nav>
 </header>
 <div class="lgd" id="lgd" hidden role="dialog" aria-modal="true" aria-labelledby="lgd-t"><div class="lgd-box">
   <h3 id="lgd-t" data-i="lg0">Anmelden</h3>
-  <a class="lgd-opt" id="lgd-app" href="https://app.isolix.ch/"><b><span data-i="lg1">Mitarbeiter-App</span> <em data-i="lg9">Für dieses Gerät</em></b><span data-i="lg1s">Für das Handy: Ausmass, Arbeitszeit, Fotos, Pläne.</span></a>
+  <a class="lgd-opt" id="lgd-app" href="https://app.isolix.ch/"><b><span data-i="lg1">Mitarbeiter-App</span> <em data-i="lg9">Für dieses Gerät</em></b><span data-i="lg1s">Für das Handy: Aufmass, Arbeitszeit, Fotos, Pläne.</span></a>
   <a class="lgd-opt" id="lgd-off" href="https://app.isolix.ch/kancelar/"><b><span data-i="lg2">Büro</span> <em data-i="lg9b">Für dieses Gerät</em></b><span data-i="lg2s">Für den PC: Übersicht, Baustellen, Excel und PDF, Einstellungen.</span></a>
   <button type="button" class="lgd-x" data-i="lgx">Schliessen</button>
 </div></div>
 
-<div class="hero"><div class="wrap">
+<div class="hero dk"><div class="wrap">
   <div>
     <span class="pill"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-5"/></svg></i><span data-i="hp">Gebaut mit Isolierern aus der Praxis</span></span>
-    <h1 data-i="h1">Die smarte App für <span class="u">Isolierer</span></h1>
-    <p class="lead" data-i="h2">Die Isolierer erfassen Meter, Bögen und Stunden auf dem Handy. Das Büro hat das fertige Ausmass als Excel und PDF – ohne Abtippen.</p>
+    <h1 data-i="h1">Aufmass vom Handy direkt ins <span class="u" data-i="lg2">Büro</span></h1>
+    <p class="lead" data-i="h2">Die Isolierer erfassen Meter, Bögen und Stunden auf dem Handy. Das Büro hat das fertige Aufmass als Excel und PDF – ohne Abtippen.</p>
     <div class="cta">
       <a class="btn btn-y" href="#kontakt"><span data-i="h3">30 Tage gratis testen</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <a class="btn btn-w" href="#kontakt"><span data-i="h4">Demo anfragen</span></a>
+      <a class="btn btn-g" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span data-i="hv1">Video ansehen</span></a>
     </div>
-    <ul class="checks">
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="ck1">ab CHF 49 pro Monat</span></li>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="ck2">30 Tage gratis</span></li>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e4">Keine Kreditkarte nötig</span></li>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="ck4">iPhone, Android und PC</span></li>
-    </ul>
+    <p class="quiet" data-i="hq">ab CHF 49 pro Monat · keine Kreditkarte nötig · iPhone, Android und PC</p>
   </div>
-
-  <div class="player" id="player">
-    <div class="screen">
-      <div class="chapter" aria-hidden="true"><b id="ch-n">1</b><span id="ch-t">Baustellen<small>Alles auf einen Blick</small></span></div>
-      <div class="screen-in">
-        <video id="hv" muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" width="1280" height="800" aria-label="Isolix: Baustelle, Ausmass, Arbeitszeit, Brandschutz">
-          <source src="video/hero-de.mp4" type="video/mp4">
-          <source src="video/hero-de.webm" type="video/webm">
-        </video>
-      </div>
-      <button class="play" id="play" type="button" aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg></button>
+  <div class="vis vis-g" aria-label="3D: Technikraum, die Isolierung wächst und das Aufmass zählt mit">
+    <div id="dioG" class="gl grab"></div>
+    <div class="lbl" id="g1">WW 28/40 <small>6.40 m</small></div>
+    <div class="lbl" id="g2"><span data-i="g2t">Hähne</span> <small>4</small></div>
+    <div class="lbl" id="g3"><span data-i="g3t">Bogen 90°</span> <small>6</small></div>
+    <div class="d-card">
+      <div class="d-r"><span class="tg ww">WW</span><span class="n" data-i="dn1">28/40 Speicher</span><b>0.00 m</b></div>
+      <div class="d-r"><span class="tg kw">KW</span><span class="n" data-i="dn2">15/20 Zulauf</span><b>0.00 m</b></div>
+      <div class="d-r"><span class="tg hz">HZ VL</span><span class="n" data-i="dn3">22/30 Steigleitungen</span><b>0.00 m</b></div>
+      <div class="d-r"><span class="tg hz">HZ RL</span><span class="n" data-i="dn4">22/30 Boden</span><b>0.00 m</b></div>
+      <div class="d-t"><span data-i="dT">Total</span><b id="g-total">0.00 m</b></div>
+      <div class="d-x" id="g-done"><i><svg viewBox="0 0 12 12"><path d="M2.5 6.2l2.2 2.2 4.8-5"/></svg></i><span data-i="dX">Excel + PDF fertig</span></div>
     </div>
-    <div class="tabs" id="tabs"></div>
-    <p class="vnote" data-i="b10">Beispielfirma mit erfundenen Daten.</p>
   </div>
 </div></div>
 
-<div class="mq" data-i="h0" aria-label="Sanitärisolationen, Heizungsisolationen, Lüftungsisolationen, Brandschutz"><span class="mq-t"><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span>Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span>Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span>Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span>Brandschutz</span></span></div>
+<div class="mq" data-i="h0" aria-label="Sanitärisolationen, Heizungsisolationen, Lüftungsisolationen, Brandschutz"><span class="mq-t"><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span data-i="f4">Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span data-i="f4">Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span data-i="f4">Brandschutz</span><span>Sanitärisolationen</span><span>Heizungsisolationen</span><span>Lüftungsisolationen</span><span data-i="f4">Brandschutz</span></span></div>
 
-<section><div class="wrap">
-  <div class="stats">
-    <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 2l20 20"/></svg></div><p data-i="t1"><b>Offline</b>auch im Keller ohne Empfang</p></div>
-    <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12l4 5M12 12l-4 5"/></svg></div><p data-i="t2"><b>Excel + PDF</b>mit Ihrem Firmenlogo</p></div>
-    <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><p data-i="t3"><b>5 Sprachen</b>DE · EN · IT · CZ · BHS</p></div>
-    <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><p data-i="t4"><b>Daten in Europa</b>Server in Frankfurt, verschlüsselt übertragen</p></div>
+<div class="stage dk" id="video"><div class="wrap">
+  <div class="head"><span class="dim" data-i="vd0">38 Sekunden</span><h2 data-i="vd1">Isolix im Einsatz: Handy und Büro im gleichen Bild</h2><p data-i="vd2">Was der Isolierer auf der Baustelle erfasst, sieht das Büro sofort. Vier Kapitel aus dem Alltag einer Isolierfirma.</p></div>
+  <div class="player" id="player">
+    <div class="chs" id="chs"></div>
+    <video id="hv" muted loop playsinline preload="metadata" poster="video/hero-poster.jpg" width="1280" height="800" aria-label="Isolix: Baustelle, Aufmass, Arbeitszeit, Brandschutz">
+      <source src="video/hero-de.mp4" type="video/mp4">
+      <source src="video/hero-de.webm" type="video/webm">
+    </video>
+    <button class="play" id="play" type="button" aria-label="Pause"><svg class="i-pause" viewBox="0 0 16 16"><rect x="4" y="3" width="3" height="10" rx="1"/><rect x="9" y="3" width="3" height="10" rx="1"/></svg><svg class="i-play" viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg></button>
+  </div>
+  <p class="vnote" data-i="b10">Beispielfirma mit erfundenen Daten</p>
+</div></div>
+
+<section class="sec-facts"><div class="wrap">
+  <div class="facts">
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 2l20 20"/></svg><p data-i="t1"><b>Offline</b>auch im Keller ohne Empfang</p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12l4 5M12 12l-4 5"/></svg><p data-i="t2"><b>Excel + PDF</b>mit Ihrem Firmenlogo</p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><p data-i="t3"><b>5 Sprachen</b>DE · EN · IT · CZ · BKS</p></div>
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><p data-i="t4"><b>Daten in Europa</b>Server in Frankfurt, verschlüsselt übertragen</p></div>
   </div>
 </div></section>
 
 <section class="soft"><div class="wrap">
-  <div class="head"><span class="eyebrow" data-i="ey1">Vorher / Nachher</span><h2 data-i="v0">Schluss mit Zetteln, Fotos von Notizen und Abtippen im Büro.</h2><p data-i="v1">Isolix ersetzt den Papierkram zwischen Baustelle und Büro – ohne dass sich Ihr Team umstellen muss.</p></div>
+  <div class="head"><span class="dim" data-i="ey1">Vorher / Nachher</span><h2 data-i="v0">Schluss mit Zetteln, Fotos von Notizen und Abtippen im Büro</h2><p data-i="v1">Isolix ersetzt den Papierkram zwischen Baustelle und Büro – ohne dass sich Ihr Team umstellen muss.</p></div>
   <div class="vs">
-    <div class="box old"><h3 data-i="v2">Heute</h3><ul>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v3">Ausmass auf Papier, Wochen später abgetippt</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v4">Stundenzettel gehen verloren oder kommen zu spät</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v5">Pläne per WhatsApp, niemand findet die aktuelle Version</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v6">Ferienanträge mündlich, Überstunden im Kopf</span></li>
+    <div class="box old"><h3 data-i="v2">Heute</h3>
+      <div class="vfig" aria-hidden="true"><div class="zettel"><u>Technikraum UG</u>
+        <span>WW 28/40</span><span>6,4 m</span><span>2 Bog</span>
+        <span>KW 15/20</span><span>3,10</span><span></span>
+        <span>HZ 22/30</span><span><s>12</s> 11 m</span><span>4 Hä ?</span>
+        <span>Boden</span><span>ca. 33,5</span><span></span></div></div>
+      <ul>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v3">Aufmass auf Papier, Wochen später abgetippt</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v4">Stundenzettel gehen verloren oder kommen zu spät</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v5">Pläne per WhatsApp, niemand findet die aktuelle Version</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg><span data-i="v6">Ferienanträge mündlich, Überstunden im Kopf</span></li>
     </ul></div>
-    <div class="box new"><h3 data-i="v7">Mit Isolix</h3><ul>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v8">Ausmass direkt auf der Baustelle erfasst – fertig als Excel und PDF</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v9">Arbeitszeit täglich auf dem Handy, Saldo automatisch</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v10">Pläne und Dokumente pro Baustelle, auch offline</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v11">Ferien beantragen und bewilligen mit einem Klick</span></li>
+    <div class="box new"><h3 data-i="v7">Mit Isolix</h3>
+      <div class="vfig" aria-hidden="true"><div class="vapp">
+        <div class="vrow"><span class="tg ww">WW</span><span class="n" data-i="dn1">28/40 Speicher</span><b>6.40 m</b></div>
+        <div class="vrow"><span class="tg kw">KW</span><span class="n" data-i="dn2">15/20 Zulauf</span><b>3.10 m</b></div>
+        <div class="vrow"><span class="tg hz">HZ VL</span><span class="n" data-i="dn3">22/30 Steigleitungen</span><b>11.00 m</b></div>
+        <div class="vrow"><span class="tg hz">HZ RL</span><span class="n" data-i="dn4">22/30 Boden</span><b>33.55 m</b></div>
+        <div class="vsum"><span data-i="vT">Total · als Excel und PDF</span><b>54.05 m</b></div></div></div>
+      <ul>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v8">Aufmass direkt auf der Baustelle erfasst – fertig als Excel und PDF</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v9">Arbeitszeit täglich auf dem Handy, Saldo automatisch</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v10">Pläne und Dokumente pro Baustelle, auch offline</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="v11">Ferien beantragen und bewilligen mit einem Klick</span></li>
     </ul></div>
   </div>
 </div></section>
 
 <section id="funktionen"><div class="wrap">
-  <div class="head"><span class="eyebrow" data-i="n1">Funktionen</span><h2 data-i="f0">Alles, was eine Isolierfirma braucht.</h2><p data-i="f1">Gebaut zusammen mit Isolierern aus der Praxis – nicht von einem Softwarehaus, das noch nie eine Baustelle gesehen hat.</p></div>
-  <div class="grid">
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg></div><h3 data-i="f2">Ausmass PIR, PVC, Armaflex</h3><p data-i="f3">Systeme, Dimensionen, Meter, Bögen, T-Stücke, Häne – mit Vorschlägen, damit es schnell geht. Positionen, Einheiten und Kopfzeile stellen Sie selbst ein.</p><span class="who" data-i="wB">Baustelle</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z"/></svg></div><h3 data-i="f4">Brandschutz</h3><p data-i="f5">Abschottungen mit Bereich, Lage, Abmessungen und Schott-Nummer. Spalten umbenennen oder ausblenden, wie es Ihr Formular verlangt.</p><span class="who" data-i="wB">Baustelle</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-i="f6">Arbeitszeit und Saldo</h3><p data-i="f7">Standardtag mit einem Tipp, Pausen, Reisezeit, Baustelle. Überstunden-Saldo nach Ihren Regeln, Wochen sperren, Monat abschliessen.</p><span class="who" data-i="wBO">Baustelle und Büro</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3 data-i="f8">Ferien</h3><p data-i="f9">Antrag im Kalender, Bewilligung im Büro mit einem Klick. Restferien rechnet Isolix automatisch.</p><span class="who" data-i="wBOb">Baustelle → Büro</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12h8M8 16h5"/></svg></div><h3 data-i="f10">Pläne und Dokumente</h3><p data-i="f11">Das Büro lädt Pläne hoch, die Isolierer werden benachrichtigt und haben sie offline auf dem Handy.</p><span class="who" data-i="wOB">Büro → Baustelle</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg></div><h3 data-i="f12">Fotos und Regiearbeit</h3><p data-i="f13">Fotos pro Baustelle, Regiearbeiten mit Stunden und Material – sauber dokumentiert für die Abrechnung.</p><span class="who" data-i="wB">Baustelle</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12l4 5M12 12l-4 5"/></svg></div><h3 data-i="f14">Excel und PDF mit Ihrem Logo</h3><p data-i="f15">Ausmass, Brandschutz, Materialbestellung und Übersichten – mit Ihrem Firmenlogo, Kopfzeile und Unterschriftsfeldern.</p><span class="who" data-i="wO">Büro</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 2l20 20"/></svg></div><h3 data-i="f16">Funktioniert ohne Empfang</h3><p data-i="f17">Im Keller, im Technikraum, im Tunnel: Alles wird gespeichert und automatisch übertragen, sobald wieder Netz da ist.</p><span class="who" data-i="wB">Baustelle</span></div>
-    <div class="card"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></div><h3 data-i="f18">Benachrichtigungen</h3><p data-i="f19">Neue Baustelle, Material fehlt, Ferien bewilligt – jeder bekommt nur, was ihn betrifft.</p><span class="who" data-i="wAll">Alle</span></div>
+  <div class="head"><span class="dim" data-i="n1">Funktionen</span><h2 data-i="f0">Alles, was eine Isolierfirma braucht</h2><p data-i="f1">Gebaut zusammen mit Isolierern aus der Praxis – nicht von einem Softwarehaus, das noch nie eine Baustelle gesehen hat.</p></div>
+  <div class="feat">
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h12"/></svg><h3 data-i="f2">Aufmass PIR, PVC, Armaflex</h3><p data-i="f3">Systeme, Dimensionen, Meter, Bögen, T-Stücke, Hähne – mit Vorschlägen, damit es schnell geht. Positionen, Einheiten und Kopfzeile stellen Sie selbst ein.</p><span class="who" data-i="wB">Baustelle</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11z"/></svg><h3 data-i="f4">Brandschutz</h3><p data-i="f5">Abschottungen mit Bereich, Lage, Abmessungen und Schott-Nummer. Spalten umbenennen oder ausblenden, wie es Ihr Formular verlangt.</p><span class="who" data-i="wB">Baustelle</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3 data-i="f6">Arbeitszeit und Saldo</h3><p data-i="f7">Standardtag mit einem Klick, Pausen, Reisezeit, Baustelle. Überstunden-Saldo nach Ihren Regeln, Wochen sperren, Monat abschliessen.</p><span class="who" data-i="wBO">Baustelle und Büro</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><h3 data-i="f8">Ferien</h3><p data-i="f9">Antrag im Kalender, Bewilligung im Büro mit einem Klick. Restferien berechnet Isolix automatisch.</p><span class="who" data-i="wBOb">Baustelle → Büro</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12h8M8 16h5"/></svg><h3 data-i="f10">Pläne und Dokumente</h3><p data-i="f11">Das Büro lädt Pläne hoch, die Isolierer werden benachrichtigt und haben sie offline auf dem Handy.</p><span class="who" data-i="wOB">Büro → Baustelle</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg><h3 data-i="f12">Fotos und Regiearbeit</h3><p data-i="f13">Fotos pro Baustelle, Regiearbeiten mit Stunden und Material – sauber dokumentiert für die Abrechnung.</p><span class="who" data-i="wB">Baustelle</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M4 3h11l5 5v13H4z"/><path d="M8 12l4 5M12 12l-4 5"/></svg><h3 data-i="f14">Excel und PDF mit Ihrem Logo</h3><p data-i="f15">Aufmass, Brandschutz, Materialbestellung und Übersichten – mit Ihrem Firmenlogo, Kopfzeile und Unterschriftsfeldern.</p><span class="who" data-i="lg2">Büro</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M2 2l20 20"/></svg><h3 data-i="f16">Funktioniert ohne Empfang</h3><p data-i="f17">Im Keller, im Technikraum, im Tunnel: Alles wird gespeichert und automatisch übertragen, sobald wieder Netz da ist.</p><span class="who" data-i="wB">Baustelle</span></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><h3 data-i="f18">Benachrichtigungen</h3><p data-i="f19">Neue Baustelle, Material fehlt, Ferien bewilligt – jeder bekommt nur, was ihn betrifft.</p><span class="who" data-i="wAll">Alle</span></div>
+  </div>
+  <button class="btn btn-w more" type="button" id="more" data-i="more">Alle 9 Funktionen zeigen</button>
+</div></section>
+
+<section class="soft" id="baustelle"><div class="wrap">
+  <div class="show">
+    <div class="txt"><span class="dim" data-i="ey3">Auf der Baustelle</span><h2 data-i="m0">So sieht es auf der Baustelle aus</h2><p data-i="m1">Grosse Knöpfe, wenig Tippen – gemacht für Handschuhe, Staub und Keller ohne Empfang.</p>
+      <ul class="ticks">
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="sk1">Dimension, Meter, dann mit + und − zählen</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="sk2">Standardtag mit einem Klick, Pausen inklusive</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="f16">Funktioniert ohne Empfang</span></li>
+      </ul></div>
+    <div class="phones" aria-hidden="true"><div><img src="img/handy-zeile.png" width="1170" height="2532" alt="" loading="lazy"></div><div><img src="img/handy-arbeitszeit.png" width="1170" height="2532" alt="" loading="lazy"></div></div>
   </div>
 </div></section>
 
-<section class="soft" id="export"><div class="wrap">
-  <div class="show">
-    <div class="txt"><span class="eyebrow" data-i="ey3">Auf der Baustelle</span><h2 data-i="m0">So sieht es auf der Baustelle aus.</h2><p data-i="m1">Grosse Knöpfe, wenig Tippen – gemacht für Handschuhe, Staub und Keller ohne Empfang.</p>
-      <ul class="ticks">
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="sk1">Dimension, Meter, dann mit + und − zählen</span></li>
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="sk2">Standardtag mit einem Klick, Pausen inklusive</span></li>
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="f16">Funktioniert ohne Empfang</span></li>
-      </ul></div>
-    <div class="phones2" aria-hidden="true"><div><img src="img/handy-zeile.png" width="1170" height="2532" alt="" loading="lazy"></div><div><img src="img/handy-arbeitszeit.png" width="1170" height="2532" alt="" loading="lazy"></div></div>
-  </div>
+<section class="dark dk" id="export"><div class="wrap">
   <div class="show rev">
-    <div class="txt"><span class="eyebrow" data-i="ey4">Im Büro</span><h2 data-i="x10">Das Ausmass ist fertig, wenn die Baustelle fertig ist.</h2><p data-i="x11">Ein Klick im Büro oder auf dem Handy – und Sie haben das Ausmass als Excel oder PDF, bereit für den Bauleiter.</p>
+    <div class="txt"><span class="dim" data-i="ey4">Im Büro</span><h2 data-i="x10">Das Aufmass ist fertig, wenn die Baustelle fertig ist</h2><p data-i="x11">Ein Klick im Büro oder auf dem Handy – und Sie haben das Aufmass als Excel oder PDF, bereit für den Bauleiter.</p>
       <ul class="ticks">
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x12">Ihr Firmenlogo und Ihre Kopfzeile: Adresse, Objekt, Auftraggeber</span></li>
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x14">Summen pro System und Dimension automatisch</span></li>
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x15">Unterschriftsfelder für Bauleitung und Unternehmer</span></li>
-        <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x16">Brandschutz, Regie und Materialbestellung im gleichen Stil</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x12">Ihr Firmenlogo und Ihre Kopfzeile: Adresse, Objekt, Auftraggeber</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x14">Summen pro System und Dimension automatisch</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x15">Unterschriftsfelder für Bauleitung und Unternehmer</span></li>
+        <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="x16">Brandschutz, Regie und Materialbestellung im gleichen Stil</span></li>
       </ul></div>
-    <div class="frame" aria-hidden="true"><img src="img/buero-ausmass.png" width="2560" height="1680" alt="" loading="lazy"></div>
+    <div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i><span>app.isolix.ch · Büro</span></div><img src="img/buero-ausmass.png" width="2560" height="1680" alt="" loading="lazy"></div>
   </div>
 </div></section>
 
 <section id="ablauf"><div class="wrap">
-  <div class="head"><span class="eyebrow" data-i="ey5">Start</span><h2 data-i="s0">In einem Nachmittag startklar.</h2><p data-i="s1">Keine Installation, kein App Store, keine lange Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p></div>
+  <div class="head"><span class="dim" data-i="ey5">Start</span><h2 data-i="s0">In einem Nachmittag startklar</h2><p data-i="s1">Keine Installation, kein App Store, keine lange Schulung. Isolix läuft im Browser am PC und als App auf jedem Handy – iPhone und Android.</p></div>
   <div class="steps">
-    <div class="step"><div class="n">1</div><h3 data-i="s2">Firma einrichten</h3><p data-i="s3">Wir legen Ihre Firma an. Sie laden Ihr Logo hoch und stellen Ausmass-Positionen und Arbeitszeiten ein.</p></div>
-    <div class="step"><div class="n">2</div><h3 data-i="s4">Team einladen</h3><p data-i="s5">Jeder Isolierer bekommt einen persönlichen Link – per E-Mail oder WhatsApp – und legt die App mit zwei Tipps auf den Startbildschirm.</p></div>
+    <div class="step"><div class="n">1</div><h3 data-i="s2">Firma einrichten</h3><p data-i="s3">Wir legen Ihre Firma an. Sie laden Ihr Logo hoch und stellen Aufmass-Positionen und Arbeitszeiten ein.</p></div>
+    <div class="step"><div class="n">2</div><h3 data-i="s4">Team einladen</h3><p data-i="s5">Jeder Isolierer bekommt einen persönlichen Link – per E-Mail oder WhatsApp – und legt die App mit zweimal Tippen auf den Startbildschirm.</p></div>
     <div class="step"><div class="n">3</div><h3 data-i="s6">Loslegen</h3><p data-i="s7">Baustelle anlegen, Leute zuteilen – ab dann kommt alles von selbst ins Büro.</p></div>
   </div>
 </div></section>
 
 <section class="soft" id="preise"><div class="wrap">
-  <div class="head"><span class="eyebrow" data-i="n3">Preise</span><h2 data-i="c0">Einfache Preise. Monatlich kündbar.</h2><p data-i="c1">Alle Funktionen in jedem Paket. Sie zahlen nur nach Anzahl Benutzer – jeder registrierte Zugang zählt, ob Isolierer oder Büro.</p></div>
+  <div class="head"><span class="dim" data-i="n3">Preise</span><h2 data-i="c0">Einfache Preise, monatlich kündbar</h2><p data-i="c1">Alle Funktionen in jedem Paket. Sie zahlen nur nach Anzahl Benutzer – jeder registrierte Zugang zählt, ob Isolierer oder Büro.</p></div>
   <div class="prices">
-    <div class="price"><h3 data-i="pr1">Klein</h3><div class="for" data-i="pr1f">bis 5 Benutzer</div><div class="amt">CHF&nbsp;49<small data-i="prm1">pro Monat</small></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="prT1">Gratis testen</a></div>
-    <div class="price hot"><h3 data-i="pr2">Mittel</h3><div class="for" data-i="pr2f">bis 15 Benutzer</div><div class="amt">CHF&nbsp;89<small data-i="prm2">pro Monat</small></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA2">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB2">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC2">Excel und PDF mit Logo</span></li></ul><a class="btn btn-y" href="#kontakt" data-i="prT2">Gratis testen</a></div>
-    <div class="price"><h3 data-i="pr3">Gross</h3><div class="for" data-i="pr3f">bis 30 Benutzer</div><div class="amt">CHF&nbsp;149<small data-i="prm3">pro Monat</small></div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA3">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB3">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC3">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="prT3">Gratis testen</a></div>
-    <div class="price"><h3 data-i="pr4">Individuell</h3><div class="for" data-i="pr4f">mehr als 30 Benutzer</div><div class="amt t" data-i="pr4a">nach Absprache</div><ul><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA4">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB4">Einführung vor Ort</span></li><li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC4">Eigene Excel-Vorlagen</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="prT4">Kontakt</a></div>
+    <div class="price"><h3 data-i="pr1">Klein</h3><div class="for" data-i="pr1f">bis 5 Benutzer</div><div class="amt">CHF&nbsp;49<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per1">ab <b>CHF&nbsp;9.80</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n6">Gratis testen</a></div>
+    <div class="price hot"><h3 data-i="pr2">Mittel</h3><div class="for" data-i="pr2f">bis 15 Benutzer</div><div class="amt">CHF&nbsp;89<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per2">ab <b>CHF&nbsp;5.93</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-y" href="#kontakt" data-i="n6">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr3">Gross</h3><div class="for" data-i="pr3f">bis 30 Benutzer</div><div class="amt">CHF&nbsp;149<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per3">ab <b>CHF&nbsp;4.97</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n6">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr4">Individuell</h3><div class="for" data-i="pr4f">mehr als 30 Benutzer</div><div class="amt t"><span data-i="pr4a">nach Absprache</span><small>&nbsp;</small></div><div class="per" data-i="per4">Preis nach Anzahl Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB4">Einführung vor Ort</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC4">Eigene Excel-Vorlagen</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n8m">Kontakt</a></div>
   </div>
   <div class="pextra">
-    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg></span><div><b data-i="prSetT">Einrichtung einmalig CHF 250</b><span data-i="prSet">Wir richten Ihre Firma, Arbeitszeiten und Feiertage ein und schulen Ihr Team.</span></div></div>
-    <div><span class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b data-i="prYearT">Jahresabo: 1 Monat gratis</b><span data-i="prYear">Bei jährlicher Zahlung zahlen Sie nur 11 Monate.</span></div></div>
+    <div><svg class="i" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-2.5z"/></svg><div><b data-i="prSetT">Einrichtung einmalig CHF 250</b><span data-i="prSet">Wir richten Ihre Firma, Arbeitszeiten und Feiertage ein und schulen Ihr Team.</span></div></div>
+    <div><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b data-i="prYearT">Jahresabo: 1 Monat gratis</b><span data-i="prYear">Bei jährlicher Zahlung zahlen Sie nur 11 Monate.</span></div></div>
   </div>
   <p class="pnote" data-i="c18">Preise exkl. MWST. 30 Tage gratis, danach monatlich kündbar. Ihre Daten können Sie jederzeit als Excel exportieren.</p>
 </div></section>
 
-<section id="faq"><div class="wrap">
-  <div class="head"><span class="eyebrow" data-i="n4">Fragen</span><h2 data-i="q0">Häufige Fragen</h2></div>
+<section id="faq"><div class="wrap faqw">
+  <div><span class="dim" data-i="n4">Fragen</span><h2 data-i="q0">Häufige Fragen</h2></div>
   <div class="faq">
-    <details><summary data-i="q1">Brauchen meine Isolierer ein neues Handy?</summary><p data-i="q1a">Nein. Isolix läuft auf jedem iPhone und Android-Handy der letzten Jahre. Installiert wird direkt aus dem Browser – ohne App Store.</p></details>
+    <details open><summary data-i="q1">Brauchen meine Isolierer ein neues Handy?</summary><p data-i="q1a">Nein. Isolix läuft auf jedem iPhone und Android-Handy der letzten Jahre. Installiert wird direkt aus dem Browser – ohne App Store.</p></details>
     <details><summary data-i="q2">Was passiert ohne Empfang?</summary><p data-i="q2a">Alles wird auf dem Handy gespeichert und automatisch übertragen, sobald wieder Netz da ist. Auch Pläne sind offline verfügbar.</p></details>
     <details><summary data-i="q3">Wo liegen unsere Daten?</summary><p data-i="q3a">Auf Servern in Frankfurt (EU), verschlüsselt übertragen. Jede Firma sieht nur ihre eigenen Daten, Isolierer nur ihre eigenen Baustellen und Stunden.</p></details>
-    <details><summary data-i="q4">Können wir unser eigenes Ausmass-Formular verwenden?</summary><p data-i="q4a">Positionen, Einheiten, Systeme, Materialien, Kopfzeile und Unterschriften stellen Sie selbst ein. Für spezielle Vorlagen helfen wir beim Einrichten.</p></details>
-    <details><summary data-i="q6">In welchen Sprachen gibt es Isolix?</summary><p data-i="q6a">Die App gibt es auf Deutsch, Englisch, Italienisch, Tschechisch und Bosnisch/Kroatisch/Serbisch – jeder Mitarbeiter wählt seine Sprache selbst. Ausmass, Excel und PDF bleiben immer Deutsch, damit der Bauleiter alles versteht.</p></details>
+    <details><summary data-i="q4">Können wir unser eigenes Aufmass-Formular verwenden?</summary><p data-i="q4a">Positionen, Einheiten, Systeme, Materialien, Kopfzeile und Unterschriften stellen Sie selbst ein. Für spezielle Vorlagen helfen wir beim Einrichten.</p></details>
+    <details><summary data-i="q6">In welchen Sprachen gibt es Isolix?</summary><p data-i="q6a">Die App gibt es auf Deutsch, Englisch, Italienisch, Tschechisch und Bosnisch/Kroatisch/Serbisch – jeder Mitarbeiter wählt seine Sprache selbst. Aufmass, Excel und PDF bleiben immer auf Deutsch, damit der Bauleiter alles versteht.</p></details>
     <details><summary data-i="q5">Was, wenn wir aufhören wollen?</summary><p data-i="q5a">Monatlich kündbar. Vorher exportieren Sie alles als Excel – Ihre Daten gehören Ihnen.</p></details>
   </div>
 </div></section>
 
-<div class="final" id="kontakt"><div class="wrap"><div class="box">
-  <div>
-    <h2 data-i="e0">Testen Sie Isolix 30 Tage gratis.</h2>
+<div class="final dk" id="kontakt"><div class="wrap">
+  <div class="txt">
+    <span class="dim" data-i="fd0">30 Tage</span>
+    <h2 data-i="e0">Testen Sie Isolix 30 Tage gratis</h2>
     <p data-i="e1">Schreiben Sie uns – wir richten Ihre Firma ein und zeigen Ihnen Isolix in 20 Minuten, am Telefon oder vor Ort.</p>
     <ul class="ticks">
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e4">Keine Kreditkarte nötig</span></li>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e5">Nach 30 Tagen entscheiden Sie – ohne automatische Verlängerung</span></li>
-      <li><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e6">Ihre Daten können Sie jederzeit als Excel exportieren</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e4">Keine Kreditkarte nötig</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e5">Nach 30 Tagen entscheiden Sie – ohne automatische Verlängerung</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e6">Ihre Daten können Sie jederzeit als Excel exportieren</span></li>
     </ul>
   </div>
   <form class="form" novalidate>
@@ -458,10 +593,12 @@ footer .brand svg { width: 24px; height: 24px; }
     <p class="fpriv"><span data-i="k8">Ihre Angaben verwenden wir nur, um Sie wegen des Tests zu kontaktieren.</span> <a href="datenschutz.html" data-i="k9">Datenschutz</a></p>
     <p class="fmsg" hidden></p>
   </form>
-</div></div></div>
+</div></div>
+
+<div class="mbar" id="mbar"><span><b data-i="ck2">30 Tage gratis</b><span data-i="ck1">ab CHF 49 pro Monat</span></span><a class="btn btn-y btn-sm" href="#kontakt" data-i="n6">Gratis testen</a></div>
 
 <footer><div class="wrap">
-  <a class="brand" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
+  <a class="brand wh" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
   <span>© 2026 Isolix · Schweiz · <a href="mailto:kontakt@isolix.ch">kontakt@isolix.ch</a></span>
   <nav><a href="impressum.html" data-i="x1">Impressum</a><a href="datenschutz.html" data-i="x2">Datenschutz</a><a href="agb.html" data-i="x3">AGB</a></nav>
 </div></footer>
@@ -512,7 +649,7 @@ const EN = {
   h2: 'Your installers record metres, bends and hours on their phone. The office gets the finished measurement report as Excel and PDF – no retyping.',
   h3: 'Try 30 days free', h4: 'Request a demo', h5: 'No credit card required · Data stored in Europe (Frankfurt)',
   t1: '<b>Offline</b>even in the basement with no signal', t2: '<b>Excel + PDF</b>with your company logo', t3: '<b>5 languages</b>DE · EN · IT · CZ · BHS',
-  p1: 'Overview', p2: 'Job sites', p3: 'Material', p4: 'Working hours', p5: 'Calendar', p6: 'Employees', p7: 'Active job sites', p8: 'Job site', p9: 'Ausmass', p10: 'Hours', p11: '+ Add row',
+  p1: 'Overview', p2: 'Job sites', p3: 'Material', p4: 'Working hours', p5: 'Calendar', p6: 'Employees', p7: 'Active job sites', p8: 'Job site', p9: 'Aufmass', p10: 'Hours', p11: '+ Add row',
   v0: 'No more paper notes, photos of scribbles and retyping in the office.', v1: 'Isolix replaces the paperwork between job site and office – without your team having to learn anything complicated.',
   v2: 'Today', v3: 'Measurements on paper, typed up weeks later', v4: 'Timesheets get lost or arrive late', v5: 'Plans sent via WhatsApp, nobody knows which version is current', v6: 'Holiday requests by word of mouth, overtime kept in someone’s head',
   v7: 'With Isolix', v8: 'Measurement report recorded right on the job site – ready as Excel and PDF', v9: 'Daily time entry on the phone, overtime balance calculated automatically', v10: 'Plans and documents for every site, available offline', v11: 'Request and approve holidays with one click',
@@ -569,6 +706,38 @@ const EN = {
   sk1: "Dimension, metres, then count with + and −",
   sk2: "Standard day in one tap, breaks included",
   h0: "<span class=\"mq-t\"><span>Plumbing insulation</span><span>Heating insulation</span><span>Ventilation insulation</span><span>Fire stopping</span><span>Plumbing insulation</span><span>Heating insulation</span><span>Ventilation insulation</span><span>Fire stopping</span><span>Plumbing insulation</span><span>Heating insulation</span><span>Ventilation insulation</span><span>Fire stopping</span><span>Plumbing insulation</span><span>Heating insulation</span><span>Ventilation insulation</span><span>Fire stopping</span></span>",
+  // nový vzhled (Vzhled webu, 10. 12.)
+  h1: "Measurements from the phone straight to the <span class=\"u\">office</span>",
+  hv1: "Watch the video",
+  hq: "from CHF 49 per month · no credit card needed · iPhone, Android and PC",
+  g2t: "Valves",
+  g3t: "90° bends",
+  dn1: "28/40 Storage tank",
+  dn2: "15/20 Supply",
+  dn3: "22/30 Risers",
+  dn4: "22/30 Floor",
+  dT: "Total",
+  dX: "Excel + PDF ready",
+  vT: "Total · as Excel and PDF",
+  vd0: "38 seconds",
+  vd1: "Isolix in action: phone and office in one shot",
+  vd2: "What the installer records on site, the office sees instantly. Four chapters from the daily work of an insulation company.",
+  more: "Show all 9 features",
+  per1: "from <b>CHF&nbsp;9.80</b> per user",
+  per2: "from <b>CHF&nbsp;5.93</b> per user",
+  per3: "from <b>CHF&nbsp;4.97</b> per user",
+  per4: "Price based on number of users",
+  fd0: "30 days",
+  nV: "Video",
+  nVm: "Video",
+  v0: "No more paper notes, photos of scribbles and retyping in the office",
+  f0: "Everything an insulation company needs",
+  m0: "This is what the crew sees on site",
+  x10: "The measurement report is done when the job is done",
+  s0: "Up and running in one afternoon",
+  e0: "Try Isolix free for 30 days",
+  c0: "Simple pricing, cancel monthly",
+  t3: "<b>5 languages</b>DE · EN · IT · CZ · BKS",
 };
 const CS = {
   m0: 'Takhle to vidí parta na stavbě.', m1: 'Velká tlačítka, málo psaní – pro rukavice, prach a sklep bez signálu.', m2: '<b>Start</b>Moje stavby na jeden pohled, včetně stavu materiálu.', m3: '<b>Výkaz výměr</b>Řádky po částech a systémech, s metry a tvarovkami.', m4: '<b>Nový řádek</b>Dimenze, metry, pak počítat přes + a −. Hotovo.', m5: '<b>Docházka</b>Standardní den jedním klepnutím, pauzy a cesta domů v ceně.',
@@ -621,7 +790,7 @@ const CS = {
   w7: 'Z praxe',
   e4: 'Bez platební karty', e5: 'Po 30 dnech se rozhodnete – nic se samo neprodlužuje', e6: 'Data si kdykoli vyexportujete do Excelu',
   k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet uživatelů', k6: 'víc než 30', k8: 'Údaje použijeme jen k tomu, abychom vás kvůli testu kontaktovali.', k9: 'Ochrana osobních údajů', k7: 'Zpráva (nepovinné)',
-  p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Ausmass', p10: 'Hodiny', p11: '+ Přidat řádek',
+  p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Aufmass', p10: 'Hodiny', p11: '+ Přidat řádek',
   v0: 'Konec papírků, fotek poznámek a přepisování v kanceláři.', v1: 'Isolix nahradí papírování mezi stavbou a kanceláří – a tým se nemusí nic složitě učit.',
   v2: 'Dnes', v3: 'Výkaz výměr na papíře, přepsaný o týdny později', v4: 'Výkazy hodin se ztrácí nebo chodí pozdě', v5: 'Plány přes WhatsApp, nikdo neví, která verze platí', v6: 'Dovolená ústně, přesčasy v hlavě',
   v7: 'S Isolixem', v8: 'Výkaz výměr zapsaný přímo na stavbě – hotový Excel a PDF', v9: 'Docházka denně v mobilu, saldo automaticky', v10: 'Plány a dokumenty u každé stavby, i offline', v11: 'Žádost o dovolenou a schválení jedním klikem',
@@ -650,7 +819,7 @@ const CS = {
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
   e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
   x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
-  lg0: 'Přihlásit', lg1: 'Appka pro zaměstnance', lg1s: 'Do mobilu: Ausmass, docházka, fotky, plány.', lg2: 'Kancelář', lg2s: 'Na počítač: přehled, stavby, Excel a PDF, nastavení.', lg9: 'Pro toto zařízení', lg9b: 'Pro toto zařízení', lgx: 'Zavřít',
+  lg0: 'Přihlásit', lg1: 'Appka pro zaměstnance', lg1s: 'Do mobilu: Aufmass, docházka, fotky, plány.', lg2: 'Kancelář', lg2s: 'Na počítač: přehled, stavby, Excel a PDF, nastavení.', lg9: 'Pro toto zařízení', lg9b: 'Pro toto zařízení', lgx: 'Zavřít',
   // nový vzhled (návrh 3)
   tb: "Software ze Švýcarska – pro izolatérské a protipožární firmy",
   hp: "Vytvořeno s izolatéry z praxe",
@@ -672,6 +841,39 @@ const CS = {
   sk1: "Dimenze, metry, pak počítat + a −",
   sk2: "Standardní den jedním klepnutím, včetně přestávek",
   h0: "<span class=\"mq-t\"><span>Izolace sanity</span><span>Izolace topení</span><span>Izolace vzduchotechniky</span><span>Protipožární ochrana</span><span>Izolace sanity</span><span>Izolace topení</span><span>Izolace vzduchotechniky</span><span>Protipožární ochrana</span><span>Izolace sanity</span><span>Izolace topení</span><span>Izolace vzduchotechniky</span><span>Protipožární ochrana</span><span>Izolace sanity</span><span>Izolace topení</span><span>Izolace vzduchotechniky</span><span>Protipožární ochrana</span></span>",
+  // nový vzhled (Vzhled webu, 10. 12.)
+  h1: "Výkaz výměr z mobilu rovnou do <span class=\"u\">kanceláře</span>",
+  hv1: "Přehrát video",
+  hq: "od CHF 49 měsíčně · bez platební karty · iPhone, Android a PC",
+  g2t: "Kohouty",
+  g3t: "Oblouky 90°",
+  dn1: "28/40 Zásobník",
+  dn2: "15/20 Přívod",
+  dn3: "22/30 Stoupačky",
+  dn4: "22/30 Podlaha",
+  dT: "Celkem",
+  dX: "Excel + PDF hotovo",
+  vT: "Celkem · jako Excel a PDF",
+  vd0: "38 sekund",
+  vd1: "Isolix v akci: mobil a kancelář v jednom záběru",
+  vd2: "Co izolatér zapíše na stavbě, kancelář hned vidí. Čtyři kapitoly z běžného dne izolatérské firmy.",
+  more: "Zobrazit všech 9 funkcí",
+  per1: "od <b>CHF&nbsp;9.80</b> za uživatele",
+  per2: "od <b>CHF&nbsp;5.93</b> za uživatele",
+  per3: "od <b>CHF&nbsp;4.97</b> za uživatele",
+  per4: "Cena podle počtu uživatelů",
+  fd0: "30 dní",
+  nV: "Video",
+  nVm: "Video",
+  v0: "Konec papírků, fotek poznámek a přepisování v kanceláři",
+  f0: "Všechno, co izolatérská firma potřebuje",
+  m0: "Takhle to vidí parta na stavbě",
+  x10: "Výkaz výměr je hotový, když je hotová stavba",
+  s0: "Připraveno za jedno odpoledne",
+  e0: "Vyzkoušejte Isolix 30 dní zdarma",
+  c0: "Jednoduché ceny, měsíční výpověď",
+  t3: "<b>5 jazyků</b>DE · EN · IT · CZ · BKS",
+  f3: "Systémy, dimenze, metry, oblouky, T-kusy, Hähne – s našeptáváním, ať to jde rychle. Položky, jednotky a hlavičku si nastavíte sami.",
 };
 const DE = { title: document.title };
 document.querySelectorAll('[data-i]').forEach(el => { DE[el.dataset.i] = el.innerHTML; });
@@ -691,33 +893,25 @@ let setLang = function (l) {
 document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => setLang(b.dataset.l));
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
-// úvodní video: kapitoly podle času videa (video/chapters.json)
+// video z appky: kapitoly podle času videa (video/chapters.json)
 const CH = [0, 6.8, 19.4, 27.6], CH_END = 38.5;
 const CHT = {
-  de: [['Baustellen', 'Alles auf einen Blick'], ['Ausmass', 'Direkt von der Baustelle'], ['Arbeitszeit', 'Stunden und Saldo'], ['Brandschutz', 'Abschottungen erfassen']],
+  de: [['Baustellen', 'Alles auf einen Blick'], ['Aufmass', 'Direkt von der Baustelle'], ['Arbeitszeit', 'Stunden und Saldo'], ['Brandschutz', 'Abschottungen erfassen']],
   en: [['Job sites', 'Everything at a glance'], ['Measurements', 'Straight from the job site'], ['Working time', 'Hours and balance'], ['Fire stopping', 'Record penetration seals']],
   cs: [['Stavby', 'Vše na jeden pohled'], ['Výkaz výměr', 'Přímo ze stavby'], ['Docházka', 'Hodiny a saldo'], ['Protipožární ochrana', 'Zápis ucpávek']],
 };
 const PLAYL = { de: ['Pause', 'Abspielen'], en: ['Pause', 'Play'], cs: ['Pozastavit', 'Přehrát'] };
-const hv = document.getElementById('hv'), player = document.getElementById('player'), tabsEl = document.getElementById('tabs'), playBtn = document.getElementById('play');
-let chCur = -1;
+const hv = document.getElementById('hv'), player = document.getElementById('player'), chs = document.getElementById('chs'), playBtn = document.getElementById('play');
 function chRender() {
-  tabsEl.innerHTML = CHT[LANG].map((c, i) => `<button type="button" data-k="${i}"><small>${i + 1}</small>${c[0]}<i></i></button>`).join('');
-  tabsEl.querySelectorAll('button').forEach(b => b.onclick = () => { hv.currentTime = CH[+b.dataset.k] + 0.05; vPlay(); });
-  chCur = -1; chTick();
-  playBtn.setAttribute('aria-label', PLAYL[LANG][hv.paused ? 1 : 0]);
+  chs.innerHTML = CHT[LANG].map((c, i) => `<button type="button" data-k="${i}"><b>0${i + 1}</b>${c[0]}<small>${c[1]}</small><i></i></button>`).join('');
+  chs.querySelectorAll('button').forEach(b => b.onclick = () => { hv.currentTime = CH[+b.dataset.k] + 0.05; vPlay(); });
+  chTick(); vSync();
 }
 function chTick() {
   const tm = hv.currentTime || 0;
   let k = 0; for (let i = 0; i < CH.length; i++) if (tm >= CH[i]) k = i;
   const end = CH[k + 1] || CH_END, p = Math.min(1, Math.max(0, (tm - CH[k]) / (end - CH[k])));
-  const bs = tabsEl.querySelectorAll('button');
-  bs.forEach((b, i) => { b.classList.toggle('on', i === k); b.querySelector('i').style.width = (i === k ? p * 100 : 0) + '%'; });
-  if (k !== chCur) {
-    chCur = k;
-    document.getElementById('ch-n').textContent = k + 1;
-    document.getElementById('ch-t').innerHTML = CHT[LANG][k][0] + '<small>' + CHT[LANG][k][1] + '</small>';
-  }
+  chs.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === k); b.querySelector('i').style.width = (i === k ? p * 100 : 0) + '%'; });
 }
 function vSync() { player.classList.toggle('paused', hv.paused); playBtn.setAttribute('aria-label', PLAYL[LANG][hv.paused ? 1 : 0]); }
 function vPlay() { const p = hv.play(); if (p && p.catch) p.catch(vSync); }
@@ -729,11 +923,17 @@ hv.addEventListener('seeked', chTick);
 playBtn.onclick = () => hv.paused ? vPlay() : hv.pause();
 const _setLang = setLang;
 setLang = l => { _setLang(l); chRender(); };
-chRender(); vSync();
+chRender();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   // přehrávat jen když je video vidět
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vPlay() : hv.pause()), { threshold: .25 }).observe(hv);
+  new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? vPlay() : hv.pause()), { threshold: .3 }).observe(hv);
 }
+
+// mobil: všechny funkce na klik, spodní lišta „Gratis testen“ mimo úvod a formulář
+document.getElementById('more').onclick = () => document.querySelector('.feat').classList.add('all');
+const mbar = document.getElementById('mbar'), seen = new Set();
+const mio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); mbar.classList.toggle('on', !seen.size); });
+mio.observe(document.querySelector('.hero')); mio.observe(document.getElementById('kontakt'));
 
 // mobilní menu
 const burger = document.querySelector('.burger'), mmenu = document.querySelector('.mmenu');
@@ -795,5 +995,6 @@ try { start = localStorage.getItem('isolix.web.lang'); } catch (e) {}
 if (!start) { const n = (navigator.language || '').slice(0, 2); start = (n === 'cs' || n === 'sk') ? 'cs' : n === 'en' ? 'en' : 'de'; }
 if (start !== 'de') setLang(start);
 </script>
+<script type="module" src="hero-3d.js"></script>
 </body>
 </html>
