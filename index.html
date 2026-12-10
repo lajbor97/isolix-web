@@ -888,9 +888,9 @@ let setLang = function (l) {
   document.documentElement.lang = HTML_LANG[l];
   document.querySelectorAll('.lsw button').forEach(x => x.classList.toggle('on', x.dataset.l === l));
   if (fState >= 0) fShow(fState);
-  try { localStorage.setItem('isolix.web.lang', l); } catch (e) {}
 }
-document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => setLang(b.dataset.l));
+// volbu ukládáme jen po kliknutí návštěvníka (nový klíč: starý web ukládal i jazyk odhadnutý z prohlížeče)
+document.querySelectorAll('.lsw button').forEach(b => b.onclick = () => { setLang(b.dataset.l); try { localStorage.setItem('isolix.web.lang2', b.dataset.l); } catch (e) {} });
 document.querySelectorAll('a[href="#"]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 
 // video z appky: kapitoly podle času videa (video/chapters.json)
@@ -989,11 +989,11 @@ form.onsubmit = async e => {
   finally { sending = false; if (fState !== 1) fbtn.disabled = false; }
 };
 
-// výchozí jazyk: uložená volba, jinak jazyk prohlížeče (cs/sk → CZ, en → EN), jinak DE
+// výchozí jazyk: volba návštěvníka (jen po kliknutí), jinak jazyk prohlížeče (cs/sk → CZ, en → EN), jinak DE
 let start = null;
-try { start = localStorage.getItem('isolix.web.lang'); } catch (e) {}
-if (!start) { const n = (navigator.language || '').slice(0, 2); start = (n === 'cs' || n === 'sk') ? 'cs' : n === 'en' ? 'en' : 'de'; }
-if (start !== 'de') setLang(start);
+try { start = localStorage.getItem('isolix.web.lang2'); localStorage.removeItem('isolix.web.lang'); } catch (e) {}
+if (!start) { const n = (navigator.language || '').slice(0, 2).toLowerCase(); start = (n === 'cs' || n === 'sk') ? 'cs' : n === 'en' ? 'en' : 'de'; }
+if (start === 'en' || start === 'cs') setLang(start);
 </script>
 <script type="module" src="hero-3d.js"></script>
 </body>
