@@ -1,6 +1,6 @@
 # Isolix
 
-> Isolix ist eine App für Isolier- und Brandschutzfirmen in der Schweiz (Sanitär-, Heizungs- und Lüftungsisolationen, Brandschutz). Isolierer erfassen Aufmass, Arbeitszeit und Fotos auf dem Handy, auch ohne Empfang. Das Büro sieht alles sofort und erhält Aufmass, Stunden und Brandschutz-Dokumentation als Excel und PDF mit eigenem Logo. Entwickelt in der Schweiz, zusammen mit Isolierern aus der Praxis.
+> Isolix ist eine App für Isolier- und Brandschutzfirmen in der Schweiz (Sanitär-, Heizungs- und Lüftungsisolationen, Brandschutz). Isolierer erfassen Aufmass, Arbeitszeit und Fotos auf dem Handy, auch ohne Empfang. Das Büro sieht alles sofort und erhält Aufmass, Stunden und Brandschutz-Dokumentation als Excel und PDF mit eigenem Logo. Software aus der Schweiz, gebaut zusammen mit Isolierern aus der Praxis.
 
 ## Funktionen
 
