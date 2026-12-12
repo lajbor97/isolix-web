@@ -13,6 +13,7 @@
 - Excel und PDF mit Firmenlogo, Kopfzeile und Unterschriftsfeldern (Aufmass, Brandschutz, Materialbestellung, Übersichten).
 - Funktioniert ohne Empfang (Keller, Technikraum, Tunnel): Daten werden automatisch übertragen, sobald wieder Netz da ist.
 - Benachrichtigungen, zum Beispiel bei neuer Baustelle, fehlendem Material oder bewilligten Ferien.
+- Individuelle Einrichtung: Isolix wird auf die Firma eingestellt (Positionen, Vorlagen, Arbeitszeiten, Feiertage). Spezielle Wünsche wie zusätzliche Funktionen oder eigene Exporte werden besprochen, grössere Anpassungen separat offeriert.
 
 ## Technik und Sprachen
 

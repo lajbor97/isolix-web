@@ -599,6 +599,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <details><summary data-i="q2">Was passiert ohne Empfang?</summary><p data-i="q2a">Alles wird auf dem Handy gespeichert und automatisch übertragen, sobald wieder Netz da ist. Auch Pläne sind offline verfügbar.</p></details>
     <details><summary data-i="q3">Wo liegen unsere Daten?</summary><p data-i="q3a">Auf Servern in Frankfurt (EU), verschlüsselt übertragen. Jede Firma sieht nur ihre eigenen Daten, Isolierer nur ihre eigenen Baustellen und Stunden.</p></details>
     <details><summary data-i="q4">Können wir unser eigenes Aufmass-Formular verwenden?</summary><p data-i="q4a">Positionen, Einheiten, Systeme, Materialien, Kopfzeile und Unterschriften stellen Sie selbst ein. Für spezielle Vorlagen helfen wir beim Einrichten.</p></details>
+    <details><summary data-i="q7">Lässt sich Isolix an unsere Firma anpassen?</summary><p data-i="q7a">Ja. Beim Einrichten stellen wir Aufmass-Positionen, Excel- und PDF-Vorlagen, Logo, Arbeitszeiten und Feiertage für Ihre Firma ein. Braucht Ihre Firma etwas Spezielles (zum Beispiel eine zusätzliche Funktion oder einen eigenen Export), besprechen wir das gemeinsam. Grössere Anpassungen offerieren wir separat.</p></details>
     <details><summary data-i="q6">In welchen Sprachen gibt es Isolix?</summary><p data-i="q6a">Die App gibt es auf Deutsch, Englisch, Italienisch, Tschechisch und Bosnisch/Kroatisch/Serbisch – jeder Mitarbeiter wählt seine Sprache selbst. Aufmass, Excel und PDF bleiben immer auf Deutsch, damit der Bauleiter alles versteht.</p></details>
     <details><summary data-i="q5">Was, wenn wir aufhören wollen?</summary><p data-i="q5a">Monatlich kündbar. Vorher exportieren Sie alles als Excel – Ihre Daten gehören Ihnen.</p></details>
   </div>
@@ -613,6 +614,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
       <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e4">Keine Kreditkarte nötig</span></li>
       <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e5">Nach 30 Tagen entscheiden Sie – ohne automatische Verlängerung</span></li>
       <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e6">Ihre Daten können Sie jederzeit als Excel exportieren</span></li>
+      <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e7">Wir richten Isolix für Ihre Firma ein – und passen es bei Bedarf an</span></li>
     </ul>
   </div>
   <form class="form" novalidate>
@@ -716,9 +718,10 @@ const EN = {
   q3: 'Where is our data stored?', q3a: 'On servers in Frankfurt (EU), with encrypted transfer. Each company sees only its own data, installers only their own job sites and hours.',
   q4: 'Can we use our own measurement report form?', q4a: 'You set up items, units, systems, materials, header and signatures yourself. We help with special templates.',
   q6: 'Which languages does Isolix support?', q6a: 'The app is available in German, English, Italian, Czech and Bosnian/Croatian/Serbian – each employee picks their own. Measurement reports, Excel and PDF always stay in German so the site manager understands everything.',
+  q7: 'Can Isolix be adapted to our company?', q7a: 'Yes. During setup we configure measurement items, Excel and PDF templates, logo, working hours and holidays for your company. If you need something special (for example an extra feature or your own export), we work it out together. Larger customizations are quoted separately.',
   q5: 'What if we want to stop?', q5a: 'Cancel monthly. Before that, export everything to Excel – your data belongs to you.',
   e0: 'Try Isolix free for 30 days.', e1: 'Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.', e2: 'Request free trial',
-  e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time',
+  e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time', e7: 'We set Isolix up for your company – and adapt it if needed',
   k1: 'Company', k2: 'Name', k3: 'Phone', k4: 'Email', k5: 'Number of users', k6: 'more than 30', k8: 'We only use your details to contact you about the trial.', k9: 'Privacy policy', k7: 'Message (optional)',
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
   // nový vzhled (návrh 3)
@@ -824,7 +827,7 @@ const CS = {
   x15: 'Políčka pro podpis stavbyvedoucího a firmy', x16: 'Brandschutz, Regie a objednávka materiálu ve stejném stylu',
   x17: 'Vaše logo', x18: 'Celkem', x19: 'Stavbyvedoucí', x20: 'Firma',
   w7: 'Z praxe',
-  e4: 'Bez platební karty', e5: 'Po 30 dnech se rozhodnete – nic se samo neprodlužuje', e6: 'Data si kdykoli vyexportujete do Excelu',
+  e4: 'Bez platební karty', e5: 'Po 30 dnech se rozhodnete – nic se samo neprodlužuje', e6: 'Data si kdykoli vyexportujete do Excelu', e7: 'Isolix nastavíme pro vaši firmu – a když je třeba, upravíme ho',
   k1: 'Firma', k2: 'Jméno', k3: 'Telefon', k4: 'E-mail', k5: 'Počet uživatelů', k6: 'víc než 30', k8: 'Údaje použijeme jen k tomu, abychom vás kvůli testu kontaktovali.', k9: 'Ochrana osobních údajů', k7: 'Zpráva (nepovinné)',
   p1: 'Přehled', p2: 'Stavby', p3: 'Materiál', p4: 'Docházka', p5: 'Kalendář', p6: 'Zaměstnanci', p7: 'Stavby v práci', p8: 'Stavba', p9: 'Aufmass', p10: 'Hodiny', p11: '+ Přidat řádek',
   v0: 'Konec papírků, fotek poznámek a přepisování v kanceláři.', v1: 'Isolix nahradí papírování mezi stavbou a kanceláří – a tým se nemusí nic složitě učit.',
@@ -852,6 +855,7 @@ const CS = {
   q2: 'Co když není signál?', q2a: 'Vše se uloží v mobilu a samo odešle, jakmile je signál. I plány jsou dostupné offline.',
   q3: 'Kde jsou naše data?', q3a: 'Na serverech ve Frankfurtu (EU), přenos šifrovaný. Každá firma vidí jen svá data, izolatér jen své stavby a hodiny.',
   q4: 'Můžeme použít vlastní formulář výkazu výměr?', q4a: 'Položky, jednotky, systémy, materiály, hlavičku a podpisy si nastavíte sami. Se speciálními šablonami pomůžeme.',
+  q7: 'Dá se Isolix přizpůsobit naší firmě?', q7a: 'Ano. Při nastavení vám připravíme položky výkazu výměr, šablony Excelu a PDF, logo, pracovní dobu a svátky. Když vaše firma potřebuje něco speciálního (třeba funkci navíc nebo vlastní export), domluvíme se. Větší úpravy naceníme zvlášť.',
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
   e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
   x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
