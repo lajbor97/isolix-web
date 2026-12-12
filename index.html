@@ -308,6 +308,9 @@ section.dark { background: var(--d0); color: #fff; }
 .final .txt > p { color: var(--dtxt); font-size: 18px; margin: 16px 0 24px; max-width: 30rem; }
 .final .ticks li { border-color: var(--dline); color: #e3e0d8; } .final .ticks svg { color: var(--y); }
 .form { background: #fff; color: var(--ink); border-radius: 16px; padding: 28px; display: grid; gap: 14px; }
+.final .fcta { margin-bottom: 28px; }
+.form .fhead { margin: 0 0 4px; color: var(--ink2); font-size: 15px; }
+.form .fhead b { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
 .form label { display: grid; gap: 6px; font-weight: 500; font-size: 14px; }
 .form input, .form select, .form textarea { font: inherit; font-weight: 400; font-size: 16px; border: 1px solid #cfccc4; border-radius: 10px; padding: 11px 12px; background: #fff; color: var(--ink); width: 100%; }
 .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--y); outline-offset: 1px; border-color: var(--ink); }
@@ -433,7 +436,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <span class="sp"></span>
   <div class="lsw" role="group" aria-label="Sprache / Language"><button class="on" data-l="de" lang="de">DE</button><button data-l="en" lang="en">EN</button><button data-l="cs" lang="cs">CZ</button></div>
   <a class="login" href="https://app.isolix.ch/" data-i="n5">Anmelden</a>
-  <a class="btn btn-y btn-sm" href="#kontakt" data-i="n6">Gratis testen</a>
+  <a class="btn btn-y btn-sm reg" href="https://app.isolix.ch/registrace/" data-i="n6">Gratis testen</a>
   <button class="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
 </div>
 <nav class="mmenu"><a href="#video" data-i="nVm">Video</a><a href="#funktionen" data-i="n1m">Funktionen</a><a href="#export" data-i="n7m">Excel und PDF</a><a href="#ablauf" data-i="n2m">So funktioniert's</a><a href="#preise" data-i="n3m">Preise</a><a href="#faq" data-i="n4m">Fragen</a><a href="#kontakt" data-i="n8m">Kontakt</a><a href="https://app.isolix.ch/" data-i="n5m">Anmelden</a></nav>
@@ -451,7 +454,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <h1 data-i="h1">Aufmass vom Handy direkt ins <span class="u" data-i="lg2">Büro</span></h1>
     <p class="lead" data-i="h2">Die Isolierer erfassen Meter, Bögen und Stunden auf dem Handy. Das Büro hat das fertige Aufmass als Excel und PDF – ohne Abtippen.</p>
     <div class="cta">
-      <a class="btn btn-y" href="#kontakt"><span data-i="h3">30 Tage gratis testen</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn btn-y reg" href="https://app.isolix.ch/registrace/"><span data-i="h3">30 Tage gratis testen</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-g" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg><span data-i="hv1">Video ansehen</span></a>
     </div>
     <p class="quiet" data-i="hq">ab CHF 49 pro Monat · keine Kreditkarte nötig · iPhone, Android und PC</p>
@@ -580,9 +583,9 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 <section class="soft" id="preise"><div class="wrap">
   <div class="head"><span class="dim" data-i="n3">Preise</span><h2 data-i="c0">Einfache Preise, monatlich kündbar</h2><p data-i="c1">Alle Funktionen in jedem Paket. Sie zahlen nur nach Anzahl Benutzer – jeder registrierte Zugang zählt, ob Isolierer oder Büro.</p></div>
   <div class="prices">
-    <div class="price"><h3 data-i="pr1">Klein</h3><div class="for" data-i="pr1f">bis 5 Benutzer</div><div class="amt">CHF&nbsp;49<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per1">ab <b>CHF&nbsp;9.80</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n6">Gratis testen</a></div>
-    <div class="price hot"><h3 data-i="pr2">Mittel</h3><div class="for" data-i="pr2f">bis 15 Benutzer</div><div class="amt">CHF&nbsp;89<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per2">ab <b>CHF&nbsp;5.93</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-y" href="#kontakt" data-i="n6">Gratis testen</a></div>
-    <div class="price"><h3 data-i="pr3">Gross</h3><div class="for" data-i="pr3f">bis 30 Benutzer</div><div class="amt">CHF&nbsp;149<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per3">ab <b>CHF&nbsp;4.97</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n6">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr1">Klein</h3><div class="for" data-i="pr1f">bis 5 Benutzer</div><div class="amt">CHF&nbsp;49<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per1">ab <b>CHF&nbsp;9.80</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w reg" href="https://app.isolix.ch/registrace/" data-i="n6">Gratis testen</a></div>
+    <div class="price hot"><h3 data-i="pr2">Mittel</h3><div class="for" data-i="pr2f">bis 15 Benutzer</div><div class="amt">CHF&nbsp;89<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per2">ab <b>CHF&nbsp;5.93</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-y reg" href="https://app.isolix.ch/registrace/" data-i="n6">Gratis testen</a></div>
+    <div class="price"><h3 data-i="pr3">Gross</h3><div class="for" data-i="pr3f">bis 30 Benutzer</div><div class="amt">CHF&nbsp;149<small data-i="prm1">pro Monat</small></div><div class="per" data-i="per3">ab <b>CHF&nbsp;4.97</b> pro Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB1">Unbegrenzt Baustellen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC1">Excel und PDF mit Logo</span></li></ul><a class="btn btn-w reg" href="https://app.isolix.ch/registrace/" data-i="n6">Gratis testen</a></div>
     <div class="price"><h3 data-i="pr4">Individuell</h3><div class="for" data-i="pr4f">mehr als 30 Benutzer</div><div class="amt t"><span data-i="pr4a">nach Absprache</span><small>&nbsp;</small></div><div class="per" data-i="per4">Preis nach Anzahl Benutzer</div><ul><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prA1">Alle Funktionen</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prB4">Einführung vor Ort</span></li><li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="prC4">Eigene Excel-Vorlagen</span></li></ul><a class="btn btn-w" href="#kontakt" data-i="n8m">Kontakt</a></div>
   </div>
   <div class="pextra">
@@ -610,7 +613,8 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <div class="txt">
     <span class="dim" data-i="fd0">30 Tage</span>
     <h2 data-i="e0">Testen Sie Isolix 30 Tage gratis</h2>
-    <p data-i="e1">Schreiben Sie uns – wir richten Ihre Firma ein und zeigen Ihnen Isolix in 20 Minuten, am Telefon oder vor Ort.</p>
+    <p data-i="e1">Registrieren Sie Ihre Firma selbst und legen Sie gleich los.</p>
+    <a class="btn btn-y reg fcta" href="https://app.isolix.ch/registrace/"><span data-i="e8">Jetzt registrieren</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <ul class="ticks">
       <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e4">Keine Kreditkarte nötig</span></li>
       <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="e5">Nach 30 Tagen entscheiden Sie – ohne automatische Verlängerung</span></li>
@@ -619,6 +623,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     </ul>
   </div>
   <form class="form" novalidate>
+    <p class="fhead" data-i="e9"><b>Lieber mit Hilfe?</b> Schreiben Sie uns – wir richten Ihre Firma ein und zeigen Ihnen Isolix in 20 Minuten, am Telefon oder vor Ort.</p>
     <label><span data-i="k1">Firma</span><input name="firma" required maxlength="120" autocomplete="organization"></label>
     <label><span data-i="k2">Name</span><input name="name" required maxlength="120" autocomplete="name"></label>
     <div class="two">
@@ -628,13 +633,13 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <label><span data-i="k5">Anzahl Benutzer</span><select name="size"><option value="1–5">1–5</option><option value="6–15" selected>6–15</option><option value="16–30">16–30</option><option value="31+" data-i="k6">mehr als 30</option></select></label>
     <label><span data-i="k7">Nachricht (optional)</span><textarea name="msg" rows="3" maxlength="2000"></textarea></label>
     <label class="hp" aria-hidden="true">Bitte leer lassen<input name="url2" tabindex="-1" autocomplete="off"></label>
-    <button class="btn btn-dark" type="submit" data-i="e2">Gratis-Test anfragen</button>
+    <button class="btn btn-dark" type="submit" data-i="e2">Anfrage senden</button>
     <p class="fpriv"><span data-i="k8">Ihre Angaben verwenden wir nur, um Sie wegen des Tests zu kontaktieren.</span> <a href="/datenschutz" data-i="k9">Datenschutz</a></p>
     <p class="fmsg" hidden></p>
   </form>
 </div></div>
 
-<div class="mbar" id="mbar"><span><b data-i="ck2">30 Tage gratis</b><span data-i="ck1">ab CHF 49 pro Monat</span></span><a class="btn btn-y btn-sm" href="#kontakt" data-i="n6">Gratis testen</a></div>
+<div class="mbar" id="mbar"><span><b data-i="ck2">30 Tage gratis</b><span data-i="ck1">ab CHF 49 pro Monat</span></span><a class="btn btn-y btn-sm reg" href="https://app.isolix.ch/registrace/" data-i="n6">Gratis testen</a></div>
 
 <footer><div class="wrap">
   <a class="brand wh" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
@@ -722,7 +727,7 @@ const EN = {
   q7: 'Can Isolix be adapted to our company?', q7a: 'Yes. During setup we configure measurement items, Excel and PDF templates, logo, working hours and holidays for your company. If you need something special (for example an extra feature or your own export), we work it out together. Larger customizations are quoted separately.',
   q8: 'What happens after the 30 days?', q8a: 'You choose a plan and receive an invoice – nothing is charged automatically. Without payment Isolix stays read-only: you see all data and can export it to Excel, but cannot record anything new. Without a contract we delete the data 90 days after the trial ends – you get an email one week before.',
   q5: 'What if we want to stop?', q5a: 'Cancel monthly. Before that, export everything to Excel – your data belongs to you.',
-  e0: 'Try Isolix free for 30 days.', e1: 'Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.', e2: 'Request free trial',
+  e0: 'Try Isolix free for 30 days.', e1: 'Register your company yourself and get started right away.', e2: 'Send request', e8: 'Register now', e9: '<b>Prefer some help?</b> Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.',
   e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time', e7: 'We set Isolix up for your company – and adapt it if needed',
   k1: 'Company', k2: 'Name', k3: 'Phone', k4: 'Email', k5: 'Number of users', k6: 'more than 30', k8: 'We only use your details to contact you about the trial.', k9: 'Privacy policy', k7: 'Message (optional)',
   x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
@@ -860,7 +865,7 @@ const CS = {
   q7: 'Dá se Isolix přizpůsobit naší firmě?', q7a: 'Ano. Při nastavení vám připravíme položky výkazu výměr, šablony Excelu a PDF, logo, pracovní dobu a svátky. Když vaše firma potřebuje něco speciálního (třeba funkci navíc nebo vlastní export), domluvíme se. Větší úpravy naceníme zvlášť.',
   q8: 'Co se stane po 30 dnech?', q8a: 'Vyberete si balíček a dostanete fakturu – nic se automaticky nestrhává. Bez zaplacení zůstane Isolix v režimu jen pro čtení: data vidíte a můžete je vyexportovat do Excelu, ale nic nového nezapíšete. Bez smlouvy data smažeme 90 dní po konci zkoušky – týden předem vám přijde e-mail.',
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď. Předtím si vše vyexportujete do Excelu – data patří vám.',
-  e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.', e2: 'Chci vyzkoušet zdarma',
+  e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Zaregistrujte firmu sami a hned začněte.', e2: 'Odeslat poptávku', e8: 'Zaregistrovat se', e9: '<b>Raději s pomocí?</b> Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.',
   x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
   lg0: 'Přihlásit', lg1: 'Appka pro zaměstnance', lg1s: 'Do mobilu: Aufmass, docházka, fotky, plány.', lg2: 'Kancelář', lg2s: 'Na počítač: přehled, stavby, Excel a PDF, nastavení.', lg9: 'Pro toto zařízení', lg9b: 'Pro toto zařízení', lgx: 'Zavřít',
   // nový vzhled (návrh 3)
@@ -929,6 +934,7 @@ let setLang = function (l) {
   document.querySelectorAll('[data-i]').forEach(el => { el.innerHTML = L[el.dataset.i] !== undefined ? L[el.dataset.i] : DE[el.dataset.i]; });
   document.title = L.title || DE.title;
   document.documentElement.lang = HTML_LANG[l];
+  document.querySelectorAll('a.reg').forEach(a => { a.href = 'https://app.isolix.ch/registrace/' + (l === 'de' ? '' : '?l=en'); });
   document.querySelectorAll('.lsw button').forEach(x => x.classList.toggle('on', x.dataset.l === l));
   if (fState >= 0) fShow(fState);
 }

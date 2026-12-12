@@ -27,12 +27,13 @@
 - Mittel: bis 15 Benutzer, CHF 89 pro Monat
 - Gross: bis 30 Benutzer, CHF 149 pro Monat
 - Individuell: mehr als 30 Benutzer, nach Absprache
-- Einrichtung einmalig CHF 250 (Firma, Arbeitszeiten und Feiertage einrichten, Team schulen)
-- Jahresabo: 1 Monat gratis. 30 Tage gratis testen.
+- Einrichtung durch uns: freiwillig, einmalig CHF 250 (Firma, Positionen, Vorlagen, Arbeitszeiten und Feiertage einrichten, Team schulen)
+- Jahresabo: 1 Monat gratis. 30 Tage gratis testen, ohne Kreditkarte: Firmen registrieren sich selbst; ohne Bezahlung danach nur noch Lesen und Excel-Export.
 
 ## Links
 
-- [Website](https://isolix.ch/): Funktionen, Video, Preise, Kontaktformular für einen Gratis-Test
+- [Registrierung](https://app.isolix.ch/registrace/): Firma selbst registrieren, 30 Tage gratis
+- [Website](https://isolix.ch/): Funktionen, Video, Preise, Kontaktformular für Einrichtung und Vorführung
 - [Impressum](https://isolix.ch/impressum)
 - [Datenschutz](https://isolix.ch/datenschutz)
 - [AGB](https://isolix.ch/agb)
