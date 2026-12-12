@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /video/record/
+
+Sitemap: https://isolix.ch/sitemap.xml
