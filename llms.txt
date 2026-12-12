@@ -1,0 +1,41 @@
+# Isolix
+
+> Isolix ist eine App für Isolier- und Brandschutzfirmen in der Schweiz (Sanitär-, Heizungs- und Lüftungsisolationen, Brandschutz). Isolierer erfassen Aufmass, Arbeitszeit und Fotos auf dem Handy, auch ohne Empfang. Das Büro sieht alles sofort und erhält Aufmass, Stunden und Brandschutz-Dokumentation als Excel und PDF mit eigenem Logo. Entwickelt in der Schweiz, zusammen mit Isolierern aus der Praxis.
+
+## Funktionen
+
+- Aufmass für PIR, PVC und Armaflex: Systeme, Dimensionen, Meter, Bögen, T-Stücke, Hähne, mit Vorschlägen. Positionen, Einheiten und Kopfzeile stellt die Firma selbst ein.
+- Brandschutz: Abschottungen mit Bereich, Lage, Abmessungen und Schott-Nummer. Spalten lassen sich umbenennen oder ausblenden.
+- Arbeitszeit und Saldo: Standardtag mit einem Klick, Pausen, Reisezeit, Baustelle, Überstunden-Saldo nach eigenen Regeln, Monatsabschluss.
+- Ferien: Antrag im Kalender, Bewilligung im Büro, Restferien werden automatisch berechnet.
+- Pläne und Dokumente pro Baustelle, offline auf dem Handy verfügbar.
+- Fotos und Regiearbeiten mit Stunden und Material.
+- Excel und PDF mit Firmenlogo, Kopfzeile und Unterschriftsfeldern (Aufmass, Brandschutz, Materialbestellung, Übersichten).
+- Funktioniert ohne Empfang (Keller, Technikraum, Tunnel): Daten werden automatisch übertragen, sobald wieder Netz da ist.
+- Benachrichtigungen, zum Beispiel bei neuer Baustelle, fehlendem Material oder bewilligten Ferien.
+
+## Technik und Sprachen
+
+- Läuft im Browser am PC und als App auf iPhone und Android, ohne App Store.
+- App-Sprachen: Deutsch, Englisch, Italienisch, Tschechisch, Bosnisch/Kroatisch/Serbisch. Jeder Mitarbeiter wählt seine Sprache, Aufmass, Excel und PDF bleiben auf Deutsch.
+- Daten auf Servern in Frankfurt (EU), verschlüsselt übertragen. Jede Firma sieht nur ihre eigenen Daten.
+
+## Preise (exkl. MWST, monatlich kündbar)
+
+- Klein: bis 5 Benutzer, CHF 49 pro Monat
+- Mittel: bis 15 Benutzer, CHF 89 pro Monat
+- Gross: bis 30 Benutzer, CHF 149 pro Monat
+- Individuell: mehr als 30 Benutzer, nach Absprache
+- Einrichtung einmalig CHF 250 (Firma, Arbeitszeiten und Feiertage einrichten, Team schulen)
+- Jahresabo: 1 Monat gratis. 30 Tage gratis testen.
+
+## Links
+
+- [Website](https://isolix.ch/): Funktionen, Video, Preise, Kontaktformular für einen Gratis-Test
+- [Impressum](https://isolix.ch/impressum)
+- [Datenschutz](https://isolix.ch/datenschutz)
+- [AGB](https://isolix.ch/agb)
+
+## Kontakt
+
+E-Mail: kontakt@isolix.ch
