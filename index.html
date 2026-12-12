@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Isolix – App für Isolierfirmen: Aufmass, Arbeitszeit, Baustellen</title>
+<title>Isolix – App für Isolierfirmen: Aufmass und Arbeitszeit</title>
 <meta name="description" content="Isolix: Aufmass, Arbeitszeit, Ferien und Baustellendokumente für Isolier- und Brandschutzfirmen. Auf dem Handy, auch ohne Empfang. Excel und PDF auf Knopfdruck.">
 <link rel="canonical" href="https://isolix.ch/">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -42,9 +42,9 @@
       "description": "App für Isolier- und Brandschutzfirmen: Aufmass, Arbeitszeit, Ferien, Pläne und Fotos auf dem Handy, auch ohne Empfang. Excel und PDF für das Büro.",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "iOS, Android, Web",
-      "inLanguage": ["de", "en", "it", "cs", "bs"],
+      "inLanguage": ["de", "en", "it", "cs", "bs", "hr", "sr"],
       "publisher": { "@id": "https://isolix.ch/#org" },
-      "offers": { "@type": "AggregateOffer", "priceCurrency": "CHF", "lowPrice": "49", "highPrice": "149", "offerCount": "3" }
+      "offers": { "@type": "AggregateOffer", "priceCurrency": "CHF", "lowPrice": "49", "highPrice": "149", "offerCount": "3", "priceSpecification": { "@type": "UnitPriceSpecification", "priceCurrency": "CHF", "minPrice": "49", "maxPrice": "149", "unitCode": "MON", "unitText": "Monat", "valueAddedTaxIncluded": false } }
     }
   ]
 }
@@ -551,7 +551,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
         <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="sk2">Standardtag mit einem Klick, Pausen inklusive</span></li>
         <li><svg class="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span data-i="f16">Funktioniert ohne Empfang</span></li>
       </ul></div>
-    <div class="phones" aria-hidden="true"><div><img src="img/handy-zeile.png" width="1170" height="2532" alt="Isolix App: Aufmass-Zeile auf dem Handy erfassen" loading="lazy"></div><div><img src="img/handy-arbeitszeit.png" width="1170" height="2532" alt="Isolix App: Arbeitszeit auf dem Handy erfassen" loading="lazy"></div></div>
+    <div class="phones" aria-hidden="true"><div><img src="img/handy-zeile.png" width="1170" height="2532" alt="Isolix-App: Aufmass-Zeile auf dem Handy erfassen" loading="lazy"></div><div><img src="img/handy-arbeitszeit.png" width="1170" height="2532" alt="Isolix-App: Arbeitszeit auf dem Handy erfassen" loading="lazy"></div></div>
   </div>
 </div></section>
 
@@ -626,7 +626,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <label><span data-i="k7">Nachricht (optional)</span><textarea name="msg" rows="3" maxlength="2000"></textarea></label>
     <label class="hp" aria-hidden="true">Bitte leer lassen<input name="url2" tabindex="-1" autocomplete="off"></label>
     <button class="btn btn-dark" type="submit" data-i="e2">Gratis-Test anfragen</button>
-    <p class="fpriv"><span data-i="k8">Ihre Angaben verwenden wir nur, um Sie wegen des Tests zu kontaktieren.</span> <a href="datenschutz.html" data-i="k9">Datenschutz</a></p>
+    <p class="fpriv"><span data-i="k8">Ihre Angaben verwenden wir nur, um Sie wegen des Tests zu kontaktieren.</span> <a href="/datenschutz" data-i="k9">Datenschutz</a></p>
     <p class="fmsg" hidden></p>
   </form>
 </div></div>
@@ -636,7 +636,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 <footer><div class="wrap">
   <a class="brand wh" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
   <span>© 2026 Isolix · Schweiz · <a href="mailto:kontakt@isolix.ch">kontakt@isolix.ch</a></span>
-  <nav><a href="impressum.html" data-i="x1">Impressum</a><a href="datenschutz.html" data-i="x2">Datenschutz</a><a href="agb.html" data-i="x3">AGB</a></nav>
+  <nav><a href="/impressum" data-i="x1">Impressum</a><a href="/datenschutz" data-i="x2">Datenschutz</a><a href="/agb" data-i="x3">AGB</a></nav>
 </div></footer>
 
 <script>
@@ -677,7 +677,7 @@ const EN = {
   prSet: 'We set up your company, working hours and public holidays and train your team.',
   prYearT: 'Annual plan: 1 month free',
   prYear: 'Pay yearly and you only pay for 11 months.',
-  title: 'Isolix – Measurements, time tracking and job sites for insulation companies',
+  title: 'Isolix – App for insulation companies: measurements and time tracking',
   lg0: 'Log in', lg1: 'Crew app', lg1s: 'For the phone: measurements, hours, photos, plans.', lg2: 'Office', lg2s: 'For the PC: overview, job sites, Excel and PDF, settings.', lg9: 'For this device', lg9b: 'For this device', lgx: 'Close',
   n1: 'Features', n2: 'How it works', n3: 'Pricing', n4: 'FAQ', n5: 'Log in', n6: 'Try for free', n7: 'Excel and PDF',
   n1m: 'Features', n2m: 'How it works', n3m: 'Pricing', n4m: 'FAQ', n5m: 'Log in', n7m: 'Excel and PDF', n8m: 'Contact',
@@ -818,7 +818,7 @@ const CS = {
   h3: '30 dní zdarma', h4: 'Domluvit ukázku', h5: 'Bez platební karty · Data v Evropě (Frankfurt)',
   t1: '<b>Offline</b>i ve sklepě bez signálu', t2: '<b>Excel + PDF</b>s logem vaší firmy', t3: '<b>5 jazyků</b>DE · EN · IT · CZ · BHS',
   q6: 'V jakých jazycích Isolix je?', q6a: 'Aplikace je v němčině, angličtině, italštině, češtině a bosenštině/chorvatštině/srbštině – každý si jazyk vybere sám. Výkaz výměr, Excel a PDF zůstávají vždy německy, aby jim stavbyvedoucí rozuměl.',
-  title: 'Isolix – výkaz výměr, docházka a stavby pro izolatérské firmy',
+  title: 'Isolix – aplikace pro izolatérské firmy: výkaz výměr a docházka',
   x10: 'Výkaz výměr je hotový, když je hotová stavba.', x11: 'Jeden klik v kanceláři nebo v mobilu – a máte výkaz výměr v Excelu nebo PDF, připravený pro stavbyvedoucího.',
   x12: 'Vaše logo a hlavička: adresa, objekt, zadavatel', x13: 'Jen položky, které opravdu používáte', x14: 'Součty po systémech a dimenzích automaticky',
   x15: 'Políčka pro podpis stavbyvedoucího a firmy', x16: 'Brandschutz, Regie a objednávka materiálu ve stejném stylu',
