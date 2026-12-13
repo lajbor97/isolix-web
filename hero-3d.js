@@ -158,7 +158,7 @@ function diorama(o) {
   body.position.z = -.1; body.castShadow = true;
   const sw = PW - .1, sh = PH - .1, scrG = new THREE.ShapeGeometry(rr(sw, sh, .15), 12), uv = scrG.attributes.uv, pos = scrG.attributes.position;
   for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / sw + .5, pos.getY(i) / sh + .5);
-  const tex = new THREE.TextureLoader().load('img/handy-ausmass.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const tex = new THREE.TextureLoader().load('img/handy-ausmass-2026-12.png'); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const scr = new THREE.Mesh(scrG, new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.position.z = .012;
   phone.add(body, scr); phone.scale.setScalar(1.22); scene.add(phone);
   const lb = [
