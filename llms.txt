@@ -21,14 +21,15 @@
 - App-Sprachen: Deutsch, Englisch, Italienisch, Tschechisch, Bosnisch/Kroatisch/Serbisch. Jeder Mitarbeiter wählt seine Sprache, Aufmass, Excel und PDF bleiben auf Deutsch.
 - Daten auf Servern in Frankfurt (EU), verschlüsselt übertragen. Jede Firma sieht nur ihre eigenen Daten.
 
-## Preise (exkl. MWST, monatlich kündbar)
+## Preise (exkl. MWST, monatlich oder jährlich)
 
 - Klein: bis 5 Benutzer, CHF 49 pro Monat
 - Mittel: bis 15 Benutzer, CHF 89 pro Monat
 - Gross: bis 30 Benutzer, CHF 149 pro Monat
 - Individuell: mehr als 30 Benutzer, nach Absprache
 - Einrichtung durch uns: freiwillig, einmalig CHF 250 (Firma, Positionen, Vorlagen, Arbeitszeiten und Feiertage einrichten, Team schulen)
-- Jahresabo: 1 Monat gratis. 30 Tage gratis testen, ohne Kreditkarte: Firmen registrieren sich selbst; ohne Bezahlung danach nur noch Lesen und Excel-Export.
+- Jahresabo: 12 Monate nutzen, 11 bezahlen – Klein CHF 539, Mittel CHF 979, Gross CHF 1’639 pro Jahr. Jährliche Rechnung im Voraus, kündbar auf Ende der Laufzeit; das Monatsabo ist monatlich kündbar.
+- 30 Tage gratis testen, ohne Kreditkarte: Firmen registrieren sich selbst; ohne Bezahlung danach nur noch Lesen und Excel-Export.
 
 ## Links
 
