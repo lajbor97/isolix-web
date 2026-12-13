@@ -1,0 +1,23 @@
+# Bezpečnostní hlavičky pro celý web.
+# HSTS zatím bez "preload" a bez "includeSubDomains" – obojí se roky nedá vzít zpět.
+# app.isolix.ch a admin.isolix.ch si vlastní HSTS posílají samy.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://siuwsxziurmncxjduswm.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# Písmo, three.js, obrázky a video: týden místo dnešních 4 hodin.
+# Delší ne – soubory nemají ve jméně verzi, takže by se nová podoba
+# k návštěvníkovi dostala až po vypršení.
+/fonts/*
+  Cache-Control: public, max-age=604800
+/vendor/*
+  Cache-Control: public, max-age=604800
+/img/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800

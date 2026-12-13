@@ -29,6 +29,7 @@ Statický prodejní web pro appku Isolix (software pro švýcarské izolatérsk�
 | `video/chapters.json` | časy kapitol videa, ale **web je má natvrdo v `index.html`** (`CH`, `CH_END`, `CHT`) – při novém videu upravit obojí |
 | `video/record/` | nástroje na nahrávání videa (Playwright), nejde na web – blokuje `_redirects` i `robots.txt` |
 | `_redirects` | pravidla Cloudflare Pages |
+| `_headers` | bezpečnostní hlavičky (HSTS, CSP, X-Frame-Options) a jak dlouho si prohlížeč smí soubory pamatovat |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | SEO (sitemap obsahuje jen `/`) |
 | `img/` | snímky mobilu a kanceláře + `og.jpg` (obrázek pro sdílení odkazu) |
 
@@ -73,6 +74,8 @@ Vlastní mini řešení v `index.html`, žádná knihovna:
 - Neopravovat „Ausmass“ ve videu a v `video/record/`.
 - Nepřidávat build krok, bundler ani node_modules do kořene.
 - Neodstraňovat pruh ENTWURF, dokud právní texty nezkontroluje odborník a nejsou doplněná žlutá místa.
+- Nezapínat Cloudflare Web Analytics v nastavení Pages – Cloudflare by do stránky vložil svůj skript a CSP v `_headers` ho zablokuje (musel by se tam doplnit `static.cloudflareinsights.com`).
+- Pokud se někdy vymění `fonts/InterVariable.woff2` nebo soubory ve `vendor/three/` pod stejným jménem, počítat s tím, že návštěvník může mít starou verzi až týden (`_headers`). Při větší změně dát souboru nové jméno.
 - Neměnit klíč `isolix.web.lang2` (starý klíč `isolix.web.lang` se při načtení maže schválně).
 
 ## Kontrola před nasazením
