@@ -46,7 +46,7 @@ Vlastní mini řešení v `index.html`, žádná knihovna:
 
 ## Slovník (nepřepisovat!)
 - Web: švýcarsky **„Aufmass“** – bez ß, ne „Ausmass“, ne „Aufmaß“.
-- Appka, exporty a **video**: „Ausmass“ – tam se to **neopravuje** (platí i pro `video/record/*`, `img/buero-ausmass.png`, `img/handy-ausmass.png`).
+- Appka, exporty a **video**: „Ausmass“ – tam se to **neopravuje** (platí i pro `video/record/*`, `img/buero-ausmass-2026-12.png`, `img/handy-ausmass-2026-12.png`).
 - Spisovně **„Hähne“** (ne „Häne“).
 - Hlavní nadpis webu: **„Aufmass vom Handy direkt ins Büro“**.
 - Švýcarská němčina: všude „ss“ místo „ß“ (Grösse, Mass, Strasse…).
