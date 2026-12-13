@@ -1,3 +1,5 @@
 # Cloudflare Pages: nástroje na záznam videa nejsou pro návštěvníky
 /video/record/* / 302
 /video/record / 302
+# poznámky pro Claude nejsou pro návštěvníky
+/CLAUDE.md / 302
