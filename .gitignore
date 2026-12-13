@@ -1,3 +1,4 @@
 video/record/demo.env
 video/record/out/
 node_modules/
+.claude/
