@@ -6,7 +6,7 @@
 
 - Aufmass für PIR, PVC und Armaflex: Systeme, Dimensionen, Meter, Bögen, T-Stücke, Hähne, mit Vorschlägen. Positionen, Einheiten und Kopfzeile stellt die Firma selbst ein.
 - Brandschutz: Abschottungen mit Bereich, Lage, Abmessungen und Schott-Nummer. Spalten lassen sich umbenennen oder ausblenden.
-- Arbeitszeit und Saldo: Standardtag mit einem Klick, Pausen, Reisezeit, Baustelle, Überstunden-Saldo nach eigenen Regeln, Monatsabschluss.
+- Arbeitszeit und Saldo: Standardtag mit einem Klick, Pausen, Heimfahrt, Baustelle, Überstunden-Saldo nach eigenen Regeln, Monatsabschluss.
 - Ferien: Antrag im Kalender, Bewilligung im Büro, Restferien werden automatisch berechnet.
 - Pläne und Dokumente pro Baustelle, offline auf dem Handy verfügbar.
 - Fotos und Regiearbeiten mit Stunden und Material.
