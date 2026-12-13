@@ -333,7 +333,7 @@ section.dark { background: var(--d0); color: #fff; }
 footer { background: var(--d0); color: var(--dmute); border-top: 1px solid var(--dline); padding: 32px 0 40px; font-size: 14px; }
 footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; }
 footer .brand { color: #fff; font-size: 17px; } footer .brand svg { width: 24px; height: 24px; }
-footer nav { display: flex; gap: 24px; margin-left: auto; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-left: auto; } footer nav a { white-space: nowrap; }
 footer a { text-decoration: none; } footer a:hover { color: #fff; }
 .wh path[fill="#1A1A1A"] { fill: #fff; }
 
@@ -661,7 +661,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 <footer><div class="wrap">
   <a class="brand wh" href="#"><svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#1A1A1A" d="M40 40H107V104H40Z"/><path fill="#1A1A1A" d="M112 40A104 104 0 0 1 157.63 50.54L129.55 108.05A40 40 0 0 0 112 104Z"/><path fill="#F5B700" d="M170.12 57.76A104 104 0 0 1 198.24 85.88L145.17 121.64A40 40 0 0 0 134.36 110.83Z"/><path fill="#1A1A1A" d="M205.46 98.37A104 104 0 0 1 216 144L152 144A40 40 0 0 0 147.95 126.45Z"/><path fill="#1A1A1A" d="M152 149H216V216H152Z"/></svg>Isolix</a>
   <span>© 2026 Isolix · Schweiz · <a href="mailto:kontakt@isolix.ch">kontakt@isolix.ch</a></span>
-  <nav><a href="/impressum" data-i="x1">Impressum</a><a href="/datenschutz" data-i="x2">Datenschutz</a><a href="/agb" data-i="x3">AGB</a></nav>
+  <nav><a href="/impressum" data-i="x1">Impressum</a><a href="/datenschutz" data-i="x2">Datenschutz</a><a href="/agb" data-i="x3">AGB</a><a href="/avv" data-i="x5">AVV</a></nav>
 </div></footer>
 
 <script>
@@ -750,7 +750,7 @@ const EN = {
   e0: 'Try Isolix free for 30 days.', e1: 'Register your company yourself and get started right away.', e2: 'Send request', e8: 'Register now', e9: '<b>Prefer some help?</b> Write to us – we set up your company and show you Isolix in 20 minutes, by phone or on site.',
   e4: 'No credit card required', e5: 'After 30 days you decide – no automatic renewal', e6: 'Export your data to Excel at any time', e7: 'On request we set Isolix up for your company – and adapt it if needed',
   k1: 'Company', k2: 'Name', k3: 'Phone', k4: 'Email', k5: 'Number of users', k6: 'more than 30', k8: 'We only use your details to contact you about your request.', k9: 'Privacy policy', k7: 'Message (optional)',
-  x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact',
+  x1: 'Legal notice', x2: 'Privacy', x3: 'Terms', x4: 'Contact', x5: 'Data processing (AVV)',
   // nový vzhled (návrh 3)
   tb: "Software from Switzerland – for insulation and fire-stopping contractors",
   hp: "Built together with working insulators",
@@ -889,7 +889,7 @@ const CS = {
   q8: 'Co se stane po 30 dnech?', q8a: 'Vyberete si balíček a dostanete fakturu – nic se automaticky nestrhává. Bez zaplacení zůstane Isolix v režimu jen pro čtení: data vidíte a můžete je vyexportovat do Excelu, ale nic nového nezapíšete. Bez smlouvy data smažeme 90 dní po konci zkoušky – týden předem vám přijde e-mail.',
   q5: 'Co když budeme chtít skončit?', q5a: 'Měsíční výpověď; roční předplatné se prodlouží, jen když zaplatíte novou fakturu. Předtím si vše vyexportujete do Excelu – data patří vám.',
   e0: 'Vyzkoušejte Isolix 30 dní zdarma.', e1: 'Zaregistrujte firmu sami a hned začněte.', e2: 'Odeslat poptávku', e8: 'Zaregistrovat se', e9: '<b>Raději s pomocí?</b> Napište nám – firmu vám nastavíme a za 20 minut Isolix ukážeme, po telefonu nebo u vás.',
-  x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt',
+  x1: 'Impressum', x2: 'Ochrana dat', x3: 'Obchodní podmínky', x4: 'Kontakt', x5: 'Zpracování dat (AVV)',
   lg0: 'Přihlásit', lg1: 'Appka pro zaměstnance', lg1s: 'Do mobilu: Aufmass, docházka, fotky, plány.', lg2: 'Kancelář', lg2s: 'Na počítač: přehled, stavby, Excel a PDF, nastavení.', lg9: 'Pro toto zařízení', lg9b: 'Pro toto zařízení', lgx: 'Zavřít',
   // nový vzhled (návrh 3)
   tb: "Software ze Švýcarska – pro izolatérské a protipožární firmy",
