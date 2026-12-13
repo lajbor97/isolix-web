@@ -41,7 +41,8 @@ Vlastní mini řešení v `index.html`, žádná knihovna:
 4. **Nový text = nový `data-i` v HTML (DE) + stejný klíč do `EN` i `CS`.** Chybějící klíč spadne zpět na němčinu – tiše, bez chyby.
 5. Výchozí jazyk: uložená volba návštěvníka (`localStorage` klíč `isolix.web.lang2`, ukládá se **jen po kliknutí** na přepínač) → jinak jazyk prohlížeče (`cs`/`sk` → CZ, `en` → EN) → jinak DE.
 6. Texty mimo `data-i` (kapitoly videa `CHT`, hlášky formuláře `FM`, popisky `PLAYL`, `BILL_L`) mají vlastní objekty se třemi jazyky – na ty se zapomíná nejčastěji.
-7. **Právní stránky se nepřekládají** – jsou jen německy (švýcarské právo).
+7. **Past: některé klíče jsou v `EN`/`CS` dvakrát.** Na konci obou slovníků je blok pozdějších oprav (`s0`, `c0`, `e0`, `f0`, `h0`, `h1`, `m0`, `t3`, `v0`, `x10`, v češtině i `f3`). V JavaScriptu vyhraje **poslední** zápis, takže ten první je mrtvý. Kdo opraví jen ten první, nezmění na webu nic. Před úpravou textu si klíč vždy vyhledej **ve všech výskytech** a měň ten poslední (nebo oba).
+8. **Právní stránky se nepřekládají** – jsou jen německy (švýcarské právo).
 
 ## Slovník (nepřepisovat!)
 - Web: švýcarsky **„Aufmass“** – bez ß, ne „Ausmass“, ne „Aufmaß“.
